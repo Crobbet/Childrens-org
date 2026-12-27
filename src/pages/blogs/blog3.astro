@@ -1,0 +1,171 @@
+---
+// src/pages/articles/maternal-care-during-pregnancy.astro
+import "../../styles/global.css";
+import Header from "../../components/Header.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (path: string) => `${base}${path}`;
+
+const article = {
+    category: "মাতৃস্বাস্থ্য",
+    title: "গর্ভকালীন সময়ে মায়ের যত্ন কেন গুরুত্বপূর্ণ?",
+    dateLabel: "২৯ নভেম্বর, ২০২৬",
+    readTime: "৪ মিনিট পড়তে সময়",
+    description:
+        "গর্ভাবস্থায় পুষ্টি, নিয়মিত স্বাস্থ্য পরীক্ষা, মানসিক প্রশান্তি এবং নিরাপদ প্রসব প্রস্তুতির মাধ্যমে মা ও শিশুর সুস্থ ভবিষ্যৎ নিশ্চিত করার বিস্তারিত নির্দেশিকা।",
+};
+---
+
+<!doctype html>
+<html lang="bn">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={article.description} />
+        <title>{article.title} | {article.category}</title>
+    </head>
+    <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+        <Header />
+
+        <!-- Hero Section -->
+        <header class="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-800 to-cyan-600 px-6 py-16 text-white">
+            <div class="mx-auto max-w-4xl">
+                <a
+                    href={withBase("/projects")}
+                    data-astro-prefetch
+                    class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-sky-100 ring-1 ring-white/25 transition hover:bg-white/25"
+                >
+                    <span aria-hidden="true">←</span>
+                    প্রকল্প ও নিবন্ধে ফিরে যান
+                </a>
+
+                <p class="mt-5 text-xs font-bold tracking-widest text-sky-200 uppercase">
+                    {article.category}
+                </p>
+
+                <h1 class="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+                    {article.title}
+                </h1>
+
+                <p class="mt-4 text-sm font-medium text-blue-100">
+                    {article.dateLabel} · {article.readTime}
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Article Body -->
+        <main class="mx-auto max-w-4xl px-6 py-12">
+            <article class="rounded-3xl bg-white p-7 shadow-sm ring-1 ring-slate-200/80 sm:p-11">
+                <p class="text-lg leading-relaxed font-medium text-slate-800">
+                    গর্ভাবস্থা একটি নারীর জীবনের সবচেয়ে সংবেদনশীল ও রূপান্তরমূলক সময়।
+                    এই নয় মাসে মায়ের শরীরে যেমন দ্রুত হরমোনাল ও শারীরিক পরিবর্তন
+                    ঘটে, তেমনি গর্ভস্থ শিশুর মস্তিষ্ক, অঙ্গপ্রত্যঙ্গ এবং রোগপ্রতিরোধ
+                    ব্যবস্থার ভিত্তিও তৈরি হয়। তাই গর্ভকালীন সময়ে মায়ের সঠিক যত্ন
+                    কেবল একজন নারীর সুস্থতার বিষয় নয়; এটি একটি সুস্থ প্রজন্ম ও নিরাপদ
+                    সমাজ গঠনের প্রথম শর্ত।
+                </p>
+
+                <section class="mt-9">
+                    <h2 class="text-2xl font-bold text-blue-950">
+                        ১. গর্ভস্থ শিশুর সুস্থ বিকাশ ও দীর্ঘমেয়াদী প্রভাব
+                    </h2>
+                    <p class="mt-3 leading-relaxed text-slate-700">
+                        গর্ভাবস্থার প্রথম ত্রৈমাসিক থেকেই শিশুর স্নায়ুতন্ত্র ও প্রধান
+                        অঙ্গগুলো গঠিত হতে শুরু করে। মায়ের অপুষ্টি, রক্তস্বল্পতা বা
+                        অনিয়ন্ত্রিত সংক্রমণের প্রভাব সরাসরি গর্ভস্থ শিশুর ওজন ও বিকাশে
+                        পড়তে পারে। সময়মতো ফলিক অ্যাসিড, আয়রন ও সুষম খাবার গ্রহণ
+                        করলে জন্মগত ত্রুটির ঝুঁকি অনেকটাই কমে এবং জন্মের পর শিশুর রোগ
+                        প্রতিরোধ ক্ষমতা শক্তিশালী হয়।
+                    </p>
+                </section>
+
+                <section class="mt-9">
+                    <h2 class="text-2xl font-bold text-blue-950">
+                        ২. মায়ের শারীরিক সুরক্ষা ও জটিলতা প্রতিরোধ
+                    </h2>
+                    <p class="mt-3 leading-relaxed text-slate-700">
+                        গর্ভাবস্থায় উচ্চ রক্তচাপ (প্রি-এক্লাম্পসিয়া), জেস্টেশনাল
+                        ডায়াবেটিস এবং রক্তস্বল্পতার মতো জটিলতা নীরবে বাড়তে পারে।
+                        নিয়মিত অ্যান্টিনেটাল চেকআপ (ANC) এসব সমস্যা শুরুতেই শনাক্ত
+                        করতে সাহায্য করে। চিকিৎসকের পরামর্শ অনুযায়ী রক্তচাপ, রক্তে
+                        শর্করা এবং হিমোগ্লোবিনের মাত্রা পর্যবেক্ষণ করলে নিরাপদ প্রসবের
+                        সম্ভাবনা বহুগুণ বেড়ে যায়।
+                    </p>
+                </section>
+
+                <section class="mt-9">
+                    <h2 class="text-2xl font-bold text-blue-950">
+                        ৩. পুষ্টি ও হাইড্রেশনের ভারসাম্য
+                    </h2>
+                    <p class="mt-3 leading-relaxed text-slate-700">
+                        গর্ভকালীন খাদ্যাভ্যাসে “দুইজনের হয়ে খাওয়া” নয়, বরং “গুণগত
+                        মানসম্পন্ন খাবার খাওয়া” বেশি জরুরি। দৈনন্দিন খাদ্যতালিকায়
+                        নিচের উপাদানগুলো রাখা উপকারী:
+                    </p>
+                    <ul class="mt-4 list-disc space-y-2 pl-6 text-slate-700">
+                        <li>
+                            <strong>প্রোটিন ও আয়রন:</strong> ডাল, মাছ, মাংস, ডিম,
+                            কলিজা ও গাঢ় সবুজ শাকসবজি রক্তস্বল্পতা রোধে সহায়ক।
+                        </li>
+                        <li>
+                            <strong>ক্যালসিয়াম ও ভিটামিন ডি:</strong> দুধ, দই, ছোট
+                            মাছ এবং পরিমিত সূর্যালোক শিশুর হাড় ও দাঁত গঠনে কাজ করে।
+                        </li>
+                        <li>
+                            <strong>আঁশ ও পর্যাপ্ত পানি:</strong> ফলমূল, শাকসবজি ও
+                            পর্যাপ্ত পানি কোষ্ঠকাঠিন্য ও মূত্রনালির সংক্রমণ কমাতে
+                            সাহায্য করে।
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="mt-9">
+                    <h2 class="text-2xl font-bold text-blue-950">
+                        ৪. মানসিক স্বাস্থ্য ও পারিবারিক সহায়তা
+                    </h2>
+                    <p class="mt-3 leading-relaxed text-slate-700">
+                        শারীরিক যত্নের পাশাপাশি মানসিক প্রশান্তিও সমান গুরুত্বপূর্ণ।
+                        ভবিষ্যৎ নিয়ে দুশ্চিন্তা, ঘুমের ব্যাঘাত বা একাকীত্ব গর্ভকালীন
+                        বিষণ্নতার দিকে গড়াতে পারে। পরিবারের সদস্যদের সহানুভূতিশীল
+                        আচরণ, কাজের চাপ ভাগাভাগি করা, হালকা হাঁটা বা
+                        শ্বাস-প্রশ্বাসের অনুশীলন এবং প্রয়োজন হলে পেশাদার কাউন্সেলিং
+                        মাকে মানসিকভাবে স্থিতিশীল রাখে।
+                    </p>
+                </section>
+
+                <section class="mt-9">
+                    <h2 class="text-2xl font-bold text-blue-950">
+                        ৫. টিকাদান, স্বাস্থ্যবিধি ও সতর্কতামূলক সংকেত
+                    </h2>
+                    <p class="mt-3 leading-relaxed text-slate-700">
+                        নির্ধারিত টিটি/টিডি (Td) টিকা, ব্যক্তিগত পরিচ্ছন্নতা এবং
+                        অপ্রয়োজনীয় ওষুধ এড়িয়ে চলা সংক্রমণের ঝুঁকি কমায়। একই সঙ্গে
+                        নিচের যেকোনো লক্ষণ দেখা দিলে দেরি না করে দ্রুত চিকিৎসক বা
+                        নিকটস্থ স্বাস্থ্যকেন্দ্রে যোগাযোগ করা উচিত:
+                    </p>
+                    <ul class="mt-4 list-disc space-y-2 pl-6 text-slate-700">
+                        <li>
+                            তীব্র মাথাব্যথা, চোখে ঝাপসা দেখা বা হাত-পা-মুখ হঠাৎ ফুলে
+                            যাওয়া।
+                        </li>
+                        <li>যোনিপথে রক্তপাত বা অস্বাভাবিক তরল নিঃসরণ।</li>
+                        <li>
+                            উচ্চ জ্বর, তীব্র তলপেটে ব্যথা বা শিশুর নড়াচড়া
+                            উল্লেখযোগ্যভাবে কমে যাওয়া।
+                        </li>
+                    </ul>
+                </section>
+
+                <section class="mt-9 rounded-2xl border border-sky-200 bg-sky-50/70 p-6">
+                    <h2 class="text-lg font-bold text-blue-950">উপসংহার</h2>
+                    <p class="mt-2 leading-relaxed text-slate-700">
+                        গর্ভকালীন যত্ন একটি যৌথ দায়িত্ব—যেখানে মা, পরিবার, সমাজ এবং
+                        স্বাস্থ্যসেবা ব্যবস্থা একসাথে কাজ করে। সচেতনতা, সময়মতো পরীক্ষা
+                        ও মানবিক সহমর্মিতার মাধ্যমে প্রতিটি গর্ভাবস্থাকে নিরাপদ ও
+                        আনন্দময় করে তোলা সম্ভব।
+                    </p>
+                </section>
+            </article>
+        </main>
+    </body>
+</html>
