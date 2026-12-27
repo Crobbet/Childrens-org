@@ -21,6 +21,9 @@ interface Props {
     heading?: string;
     subheading?: string;
     lang?: "bn" | "en";
+    videoTitle?: string;
+    videoCaption?: string;
+    videoPosition?: "start" | "end";
 }
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -50,6 +53,30 @@ export const ARTICLES: readonly ArticleItem[] = [
         tags: ["শিশুর পুষ্টি", "শিশু", "স্বাস্থ্য"],
         lang: "bn",
     },
+    {
+        title: "গর্ভকালীন সময়ে মায়ের যত্ন কেন গুরুত্বপূর্ণ?",
+        description:
+            "গর্ভাবস্থায় পুষ্টি, নিয়মিত স্বাস্থ্য পরীক্ষা, মানসিক প্রশান্তি এবং নিরাপদ প্রসব প্রস্তুতির মাধ্যমে মা ও শিশুর সুস্থ ভবিষ্যৎ নিশ্চিত করার বিস্তারিত নির্দেশিকা।",
+        path: `/blogs/blog3`,
+        publishDate: "2026-12-26",
+        category: "শিশুর পুষ্টি",
+        readingTime: "৪ মিনিট পঠন",
+        author: "Baized Kabir",
+        tags: ["মা", "শিশু", "স্বাস্থ্য"],
+        lang: "bn",
+    },
+    {
+        title: "চিকিৎসাসেবা: শিশুর সুস্থ জীবনের প্রথম পদক্ষেপ",
+        description:
+            "শিশুর সুস্থ ও সুন্দর ভবিষ্যৎ গড়ে তুলতে প্রয়োজন সঠিক সময়ে মানসম্মত চিকিৎসাসেবা, পুষ্টি এবং সচেতনতা।",
+        path: `/blogs/blog4`,
+        publishDate: "2026-12-26",
+        category: "চিকিৎসাসেবা",
+        readingTime: "৪ মিনিট পঠন",
+        author: "Baized Kabir",
+        tags: ["চিকিৎসাসেবা", "শিশু", "স্বাস্থ্য"],
+        lang: "bn",
+    },
 ] as const;
 
 const {
@@ -57,6 +84,9 @@ const {
     heading,
     subheading,
     lang = "bn",
+    videoTitle = "NO CHILD BELONGS HERE",
+    videoCaption = "",
+    videoPosition = "start",
 } = Astro.props;
 
 const toHref = (path: string) => {
@@ -76,7 +106,7 @@ const formatDate = (iso: string, itemLang: "bn" | "en") =>
     lang={lang}
     class="relative overflow-x-clip bg-gradient-to-b from-sky-50 via-blue-50/70 to-indigo-50/60 px-5 py-14 text-slate-900 sm:px-8"
 >
-    <div class="mx-auto max-w-5xl">
+    <div class="mx-auto max-w-6xl">
         {(heading || subheading) && (
             <header class="mb-10">
                 {heading && (
@@ -91,82 +121,98 @@ const formatDate = (iso: string, itemLang: "bn" | "en") =>
                 )}
             </header>
         )}
-        <div class="grid items-start gap-8 lg:grid-cols-[300px_1fr]">
-            <!-- Portrait video column -->
-            <div class="mx-auto w-full max-w-[300px] lg:sticky lg:top-6 lg:mx-0">
-                <VideoPlayer
-                    lang="bn"
-                    title="NO CHILD BELONGS HERE"
-                    caption=""
-                />
-            </div>
 
-            <!-- Articles column -->
-            <ul class="grid gap-5">
-                {articles.map((article) => {
-                    const itemLang = article.lang ?? lang;
-                    const href = toHref(article.path);
+        <ul class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4 lg:grid-flow-dense">
+            {videoPosition === "start" && (
+                <li class="flex items-stretch justify-center md:col-span-2 lg:col-span-1 lg:row-span-2">
+                    <div class="w-full max-w-[320px] lg:max-w-none">
+                        <VideoPlayer
+                            lang={lang}
+                            title={videoTitle}
+                            caption={videoCaption}
+                        />
+                    </div>
+                </li>
+            )}
 
-                    return (
-                        <li lang={itemLang} class="group">
-                            <a
-                                href={href}
-                                class="flex h-full flex-col justify-between rounded-2xl border border-blue-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500 hover:shadow-md hover:shadow-blue-900/10"
-                            >
-                                <div>
-                                    <div class="mb-4 flex items-center justify-between gap-3">
-                                        <span class="rounded-full bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 px-3 py-0.5 text-xs font-bold text-white">
-                                            {article.category}
-                                        </span>
-                                        <time
-                                            datetime={article.publishDate}
-                                            class="text-xs font-semibold text-blue-800/75"
-                                        >
-                                            {formatDate(
-                                                article.publishDate,
-                                                itemLang,
-                                            )}
-                                        </time>
-                                    </div>
+            {articles.map((article, idx) => {
+                const itemLang = article.lang ?? lang;
+                const href = toHref(article.path);
+                const spanClass =
+                    articles.length === 3 && idx === 0
+                        ? "md:col-span-2 lg:col-span-2"
+                        : "lg:col-span-1";
 
-                                    <h3 class="text-xl leading-snug font-bold text-blue-950 transition-colors group-hover:text-blue-600">
-                                        {article.title}
-                                    </h3>
-
-                                    <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
-                                        {article.description}
-                                    </p>
-                                </div>
-
-                                <div class="mt-6 border-t border-blue-100 pt-4">
-                                    <div class="flex items-center justify-between text-xs font-semibold text-blue-700">
-                                        <span>{article.author}</span>
-                                        <span class="inline-flex items-center gap-1 transition-transform group-hover:translate-x-0.5">
-                                            {article.readingTime ??
-                                                (itemLang === "bn"
-                                                    ? "পড়ুন"
-                                                    : "Read")}
-                                            <span aria-hidden="true">→</span>
-                                        </span>
-                                    </div>
-
-                                    {article.tags &&
-                                        article.tags.length > 0 && (
-                                            <div class="mt-3 flex flex-wrap gap-1.5">
-                                                {article.tags.map((tag) => (
-                                                    <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
-                                                        #{tag}
-                                                    </span>
-                                                ))}
-                                            </div>
+                return (
+                    <li lang={itemLang} class:list={["group", spanClass]}>
+                        <a
+                            href={href}
+                            class="flex h-full flex-col justify-between rounded-2xl border border-blue-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500 hover:shadow-md hover:shadow-blue-900/10"
+                        >
+                            <div>
+                                <div class="mb-4 flex items-center justify-between gap-3">
+                                    <span class="rounded-full bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 px-3 py-0.5 text-xs font-bold text-white">
+                                        {article.category}
+                                    </span>
+                                    <time
+                                        datetime={article.publishDate}
+                                        class="text-xs font-semibold text-blue-800/75"
+                                    >
+                                        {formatDate(
+                                            article.publishDate,
+                                            itemLang,
                                         )}
+                                    </time>
                                 </div>
-                            </a>
-                        </li>
-                    );
-                })}
-            </ul>
-        </div>
+
+                                <h3 class="text-xl leading-snug font-bold text-blue-950 transition-colors group-hover:text-blue-600">
+                                    {article.title}
+                                </h3>
+
+                                <p class="mt-2.5 text-sm leading-relaxed text-slate-700">
+                                    {article.description}
+                                </p>
+                            </div>
+
+                            <div class="mt-6 border-t border-blue-100 pt-4">
+                                <div class="flex items-center justify-between text-xs font-semibold text-blue-700">
+                                    <span>{article.author}</span>
+                                    <span class="inline-flex items-center gap-1 transition-transform group-hover:translate-x-0.5">
+                                        {article.readingTime ??
+                                            (itemLang === "bn"
+                                                ? "পড়ুন"
+                                                : "Read")}
+                                        <span aria-hidden="true">→</span>
+                                    </span>
+                                </div>
+
+                                {article.tags && article.tags.length > 0 && (
+                                    <div class="mt-3 flex flex-wrap gap-1.5">
+                                        {article.tags.map((tag) => (
+                                            <span class="rounded-full border border-blue-200 bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
+                                                #{tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </a>
+                    </li>
+                );
+            })}
+
+            {videoPosition === "end" && (
+                <li class="flex items-stretch justify-center md:col-span-2 lg:col-span-1 lg:row-span-2">
+                    <div class="w-full max-w-[320px] lg:max-w-none">
+                        <VideoPlayer
+                            lang={lang}
+                            title={videoTitle}
+                            caption={videoCaption}
+                        />
+                    </div>
+                </li>
+            )}
+        </ul>
     </div>
 </section>
 
