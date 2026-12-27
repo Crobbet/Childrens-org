@@ -1,0 +1,463 @@
+---
+import "../../styles/global.css";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const pageTitle = "প্রকল্প প্রস্তাবনা: সুবিধাবঞ্চিত শিশুদের শিক্ষা সহায়তা";
+const pageDescription =
+    "আর্থিকভাবে অসচ্ছল ও সুবিধাবঞ্চিত শিশুদের শিক্ষার মৌলিক অধিকার নিশ্চিতকরণে আমাদের সমন্বিত শিক্ষা সহায়তা প্রকল্পের বিস্তারিত প্রস্তাবনা।";
+
+const projectMeta = [
+    { label: "প্রকল্পের ধরন", value: "শিক্ষা ও সামাজিক উন্নয়ন" },
+    { label: "বিভাগ", value: "শিক্ষা" },
+    { label: "প্রকল্পের অবস্থা", value: "সম্পন্ন", highlight: true },
+    { label: "সম্ভাব্য উপকারভোগী", value: "নির্ধারণ করা হবে" },
+    { label: "প্রস্তাবিত বাজেট", value: "প্রায় ৫০,০০০ টাকা" },
+    { label: "বাস্তবায়নকারী সংস্থা", value: "Children &s Oraganization সম্পন্ন" },
+];
+
+const budgetItems = [
+    {
+        category: "খাতা, কলম ও অন্যান্য শিক্ষা উপকরণ",
+        amount: "১২,০০০ টাকা",
+        share: "২৪%",
+    },
+    { category: "স্কুল ব্যাগ ও ইউনিফর্ম", amount: "১৫,০০০ টাকা", share: "৩০%" },
+    { category: "শিক্ষা উপবৃত্তি", amount: "১৫,০০০ টাকা", share: "৩০%" },
+    { category: "জরিপ ও উপকারভোগী নির্বাচন", amount: "৩,০০০ টাকা", share: "৬%" },
+    { category: "পরিবহন ও বিতরণ ব্যবস্থাপনা", amount: "২,০০০ টাকা", share: "৪%" },
+    { category: "অন্যান্য আনুষঙ্গিক ব্যয়", amount: "৩,০০০ টাকা", share: "৬%" },
+];
+
+const phases = [
+    {
+        step: "০১",
+        title: "প্রস্তুতিমূলক পর্যায়",
+        desc: "প্রকল্প এলাকা নির্ধারণ, স্থানীয় পরিস্থিতি পর্যবেক্ষণ, সংশ্লিষ্ট বিদ্যালয় ও কমিউনিটি নেতৃবৃন্দের সাথে সমন্বয় এবং প্রয়োজনীয় তথ্য সংগ্রহ।",
+    },
+    {
+        step: "০২",
+        title: "উপকারভোগী নির্বাচন",
+        desc: "বাড়ি বাড়ি জরিপ ও প্রাথমিক যাচাই-বাছাইয়ের মাধ্যমে প্রকৃত সুবিধাবঞ্চিত ও অগ্রাধিকারপ্রাপ্ত শিশুদের চূড়ান্ত তালিকা প্রস্তুত।",
+    },
+    {
+        step: "০৩",
+        title: "সহায়তা বিতরণ",
+        desc: "নির্বাচিত শিশুদের মাঝে সুশৃঙ্খলভাবে শিক্ষা উপকরণ, স্কুল ব্যাগ, ইউনিফর্ম এবং নির্ধারিত মাসিক উপবৃত্তি হস্তান্তর।",
+    },
+    {
+        step: "০৪",
+        title: "পর্যবেক্ষণ ও মূল্যায়ন",
+        desc: "সহায়তা পাওয়ার পর শিশুদের শিক্ষার অগ্রগতি, বিদ্যালয়ে নিয়মিত উপস্থিতির হার এবং প্রকল্পের সামগ্রিক প্রভাব পর্যবেক্ষণ ও মূল্যায়ন।",
+    },
+];
+---
+
+<ProjectLayout description="{pageDescription}" title="{pageTitle}">
+    <article class="min-h-screen bg-slate-50 text-slate-800 font-sans">
+        <!-- Hero Header -->
+        <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-16 md:py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 text-emerald-100 text-sm font-medium px-3.5 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    প্রকল্প প্রস্তাবনা • পরিকল্পনাধীন
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-5">
+                    সুবিধাবঞ্চিত শিশুদের শিক্ষা সহায়তা
+                </h1>
+                <p class="text-emerald-100 text-lg md:text-xl leading-relaxed max-w-2xl">
+                    আর্থিক অসচ্ছলতা যেন কোনো শিশুর শিক্ষাজীবন ও সম্ভাবনাময় ভবিষ্যতের
+                    পথে বাধা না হয়ে দাঁড়ায়—সেই লক্ষ্যে আমাদের একটি সমন্বিত সামাজিক
+                    উন্নয়ন উদ্যোগ।
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-4xl mx-auto px-6 -mt-8 pb-20">
+            <!-- Project Metadata Card -->
+            <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 md:p-8 mb-12">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-700 mb-5">
+                    প্রকল্পের সংক্ষিপ্ত পরিচিতি
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {projectMeta.map((item) => (
+                        <div class="border-l-2 border-emerald-600/30 pl-4">
+                            <p class="text-xs text-slate-500 mb-1">
+                                {item.label}
+                            </p>
+                            <p
+                                class={`font-semibold ${item.highlight ? "text-amber-700 bg-amber-50 inline-block px-2.5 py-0.5 rounded-md text-sm border border-amber-200" : "text-slate-900"}`}
+                            >
+                                {item.value}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Article Body -->
+            <div class="space-y-12 leading-relaxed text-[1.0625rem]">
+                <!-- Section 1: Background -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ১
+                        </span>
+                        প্রকল্পের পটভূমি
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            শিক্ষা প্রতিটি শিশুর মৌলিক অধিকার এবং একটি সমৃদ্ধ ও
+                            বৈষম্যহীন সমাজ গঠনের প্রধান ভিত্তি। কিন্তু আর্থিক অসচ্ছলতা,
+                            পারিবারিক অসচেতনতা এবং সামাজিক প্রতিকূলতার কারণে এখনো
+                            অনেক শিশু প্রাথমিক ও মাধ্যমিক শিক্ষার পূর্ণ সুযোগ থেকে
+                            বঞ্চিত হচ্ছে। বিশেষ করে পথশিশু, নিম্ন আয়ের পরিবারের
+                            সন্তান এবং সুবিধাবঞ্চিত এলাকার শিশুরা প্রয়োজনীয় শিক্ষা
+                            উপকরণের অভাবে নিয়মিত পড়াশোনা চালিয়ে যেতে পারে না।
+                        </p>
+                        <p>
+                            বাস্তব অভিজ্ঞতায় দেখা যায়, অনেক ক্ষেত্রে একটি খাতা,
+                            কয়েকটি কলম কিংবা একটি স্কুল ব্যাগের অভাবও একজন শিশুর
+                            বিদ্যালয়ে যাওয়ার আগ্রহ কমিয়ে দেয় এবং ধীরে ধীরে তাদের
+                            মধ্যে মানসিক হীনমন্যতা তৈরি করে। আবার দরিদ্র পরিবারের
+                            অনেক অভিভাবকের পক্ষে সন্তানদের স্কুলের পোশাক, শিক্ষা
+                            উপকরণ ও অন্যান্য আনুষঙ্গিক খরচ বহন করা কঠিন হয়ে পড়ে, যার
+                            ফলে অনেক মেধাবী শিশু অকালেই শিক্ষাজীবন থেকে ঝরে পড়ে।
+                        </p>
+                        <p>
+                            এই বাস্তবতা বিবেচনায় সুবিধাবঞ্চিত শিশুদের শিক্ষার সুযোগ
+                            বৃদ্ধি, তাদের বিদ্যালয়মুখী করা এবং ঝরে পড়ার হার কমিয়ে
+                            আনতে একটি সমন্বিত ও টেকসই শিক্ষা সহায়তা কার্যক্রম গ্রহণের
+                            পরিকল্পনা করা হয়েছে। আমাদের বিশ্বাস, সঠিক সময়ে সামান্য
+                            সহায়তাও একজন শিশুর শিক্ষাজীবনকে বদলে দিতে পারে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 2: Objectives -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ২
+                        </span>
+                        প্রকল্পের মূল উদ্দেশ্য
+                    </h2>
+                    <p class="text-slate-700 mb-5">
+                        এই প্রকল্পের প্রধান উদ্দেশ্য হলো আর্থিকভাবে অসচ্ছল ও সুবিধাবঞ্চিত
+                        শিশুদের শিক্ষার প্রাথমিক উপকরণ ও আনুষঙ্গিক সহায়তা সরবরাহের
+                        মাধ্যমে তাদের নিয়মিত পড়াশোনা চালিয়ে যেতে এবং একটি নিরাপদ
+                        শিক্ষাবান্ধব পরিবেশে বেড়ে উঠতে সহায়তা করা।
+                    </p>
+                    <h3 class="font-semibold text-slate-900 mb-3">
+                        নির্দিষ্ট উদ্দেশ্যসমূহ:
+                    </h3>
+                    <ul class="space-y-3 text-slate-700">
+                        {[
+                            "দরিদ্র ও সুবিধাবঞ্চিত শিশুদের মাঝে বিনামূল্যে মানসম্মত শিক্ষা উপকরণ বিতরণ।",
+                            "শিশুদের বিদ্যালয়ে ভর্তি এবং শ্রেণিকক্ষে নিয়মিত উপস্থিতি উৎসাহিত করা।",
+                            "আর্থিক সংকটের কারণে পড়াশোনা বন্ধ হয়ে যাওয়া বা ঝরে পড়ার ঝুঁকি কমানো।",
+                            "অসচ্ছল পরিবারের শিক্ষা-সংক্রান্ত ন্যূনতম ব্যয় কিছুটা লাঘব করা।",
+                            "শিশুদের শিক্ষার প্রতি আগ্রহ, মনোযোগ ও আত্মবিশ্বাস বৃদ্ধি করা।",
+                            "স্থানীয় পরিবার ও সমাজের মাঝে শিশুশিক্ষার গুরুত্ব সম্পর্কে ইতিবাচক সচেতনতা তৈরি করা।",
+                        ].map((item) => (
+                            <li class="flex items-start gap-3">
+                                <svg
+                                    class="w-5 h-5 text-emerald-600 shrink-0 mt-1"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M5 13l4 4L19 7"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 3: Activities -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৩
+                        </span>
+                        প্রকল্পের আওতাভুক্ত কার্যক্রম
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পটির লক্ষ্য অর্জন নিশ্চিত করতে নিচের চারটি প্রধান
+                        কার্যক্রমের মাধ্যমে এটি বাস্তবায়নের পরিকল্পনা করা হয়েছে:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ক. শিক্ষা উপকরণ বিতরণ
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                নির্বাচিত শিশুদের শ্রেণি ও প্রয়োজন অনুযায়ী খাতা, কলম,
+                                পেন্সিল, রাবার, শার্পনার, জ্যামিতি বক্স এবং অন্যান্য
+                                প্রয়োজনীয় শিক্ষা উপকরণ প্রদান করা হবে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                খ. স্কুল ব্যাগ ও ইউনিফর্ম প্রদান
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                যেসব শিশুর স্কুল ব্যাগ বা নির্ধারিত পোশাক কেনার
+                                সামর্থ্য নেই, তাদের এসব উপকরণ সরবরাহ করা হবে। এতে
+                                শিশুদের বিদ্যালয়ে যাওয়ার প্রস্তুতি সহজ ও আনন্দদায়ক
+                                হবে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                গ. মাসিক শিক্ষা উপবৃত্তি
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                প্রকল্পের আওতায় নির্বাচিত অতি দরিদ্র শিক্ষার্থীদের জন্য
+                                সীমিত পরিসরে মাসিক শিক্ষা উপবৃত্তি চালুর পরিকল্পনা
+                                রয়েছে। উপবৃত্তির পরিমাণ ও উপকারভোগীর সংখ্যা বাজেট ও
+                                প্রয়োজন যাচাইয়ের পর নির্ধারণ করা হবে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ঘ. উপকারভোগী নির্বাচন ও যাচাই
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                স্থানীয় পর্যায়ে নিরপেক্ষ জরিপের মাধ্যমে প্রকৃত
+                                সুবিধাবঞ্চিত শিশুদের চিহ্নিত করা হবে। পরিবারের আর্থিক
+                                অবস্থা, শিশুর শিক্ষাগত পরিস্থিতি ও সহায়তার
+                                প্রয়োজনীয়তা বিবেচনা করে চূড়ান্ত নির্বাচন সম্পন্ন হবে।
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Beneficiaries -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৪
+                        </span>
+                        সম্ভাব্য উপকারভোগী
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের প্রথম ধাপে উপকারভোগীর সুনির্দিষ্ট সংখ্যা এখনো
+                        নির্ধারিত হয়নি। মাঠপর্যায়ের জরিপ ও চূড়ান্ত বাজেটের ভিত্তিতে
+                        এই সংখ্যা নির্ধারণ করা হবে। প্রাথমিক পর্যায়ে নিম্নোক্ত শিশুদের
+                        সর্বোচ্চ অগ্রাধিকার দেওয়ার পরিকল্পনা রয়েছে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {[
+                            "পথশিশু ও ছিন্নমূল শিশু।",
+                            "নিম্ন আয়ের পরিবারের স্কুলগামী শিশু।",
+                            "শিক্ষা উপকরণ কেনার সামর্থ্য নেই এমন শিক্ষার্থী।",
+                            "আর্থিক সংকটের কারণে পড়াশোনা ছেড়ে দেওয়ার ঝুঁকিতে থাকা শিশু।",
+                        ].map((item) => (
+                            <li class="flex items-center gap-2.5 bg-emerald-50/70 border border-emerald-100 rounded-lg px-4 py-3 text-sm font-medium text-emerald-950">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-600 italic border-l-4 border-emerald-600 pl-4 py-1">
+                        উপকারভোগী নির্বাচনের প্রতিটি ধাপে স্বচ্ছতা, ন্যায্যতা এবং প্রকৃত
+                        প্রয়োজনকে সর্বোচ্চ গুরুত্ব দেওয়া হবে।
+                    </p>
+                </section>
+
+                <!-- Section 5: Budget -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৫
+                        </span>
+                        প্রস্তাবিত বাজেট
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পের প্রথম ধাপ সুষ্ঠুভাবে বাস্তবায়নের জন্য আনুমানিক{" "}
+                        <strong>৫০,০০০ টাকা</strong> বরাদ্দের প্রস্তাব করা হয়েছে।
+                        সম্ভাব্য ব্যয়ের খাতসমূহের বিবরণ নিচে দেওয়া হলো:
+                    </p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-sm">
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200">
+                                        ব্যয়ের খাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-center">
+                                        অনুপাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-right">
+                                        সম্ভাব্য বরাদ্দ
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                {budgetItems.map((row) => (
+                                    <tr class="hover:bg-slate-50/80 transition-colors">
+                                        <td class="py-3.5 px-5">
+                                            {row.category}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-center text-sm text-slate-500">
+                                            {row.share}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-right font-medium">
+                                            {row.amount}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                    <td class="py-4 px-5" colspan="2">
+                                        সর্বমোট
+                                    </td>
+                                    <td class="py-4 px-5 text-right text-lg">
+                                        ৫০,০০০ টাকা
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-lg p-3.5">
+                        <strong>দ্রষ্টব্য:</strong> বাজেটটি সম্পূর্ণ প্রাথমিক ও
+                        আনুমানিক। উপকারভোগীর সংখ্যা, স্থানীয় বাজারদর, অনুদানের
+                        পরিমাণ এবং প্রকল্পের চূড়ান্ত পরিকল্পনার ভিত্তিতে খাতওয়ারি
+                        বরাদ্দ কিছুটা পরিবর্তিত হতে পারে।
+                    </p>
+                </section>
+
+                <!-- Section 6: Implementation Plan -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৬
+                        </span>
+                        বাস্তবায়ন পরিকল্পনা
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        সর্বোচ্চ কার্যকারিতা নিশ্চিত করতে প্রকল্পটি প্রাথমিকভাবে নিচের
+                        চারটি সুশৃঙ্খল ধাপে বাস্তবায়নের পরিকল্পনা করা হয়েছে:
+                    </p>
+                    <div class="space-y-4">
+                        {phases.map((phase) => (
+                            <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="shrink-0 w-10 h-10 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                                    {phase.step}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 mb-1">
+                                        {phase.title}
+                                    </h3>
+                                    <p class="text-sm text-slate-700">
+                                        {phase.desc}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <!-- Section 7: Expected Outcomes -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৭
+                        </span>
+                        প্রত্যাশিত ফলাফল
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        এই প্রকল্পটি সফলভাবে বাস্তবায়িত হলে স্থানীয় পর্যায়ে
+                        সুবিধাবঞ্চিত শিশুদের শিক্ষার ক্ষেত্রে দীর্ঘমেয়াদি ও ইতিবাচক
+                        পরিবর্তন আসবে বলে আশা করা হচ্ছে:
+                    </p>
+                    <ul class="space-y-2.5 text-slate-700 list-disc list-inside">
+                        <li>
+                            শিশুদের প্রয়োজনীয় শিক্ষা উপকরণের অভাব উল্লেখযোগ্যভাবে
+                            কমবে।
+                        </li>
+                        <li>
+                            বিদ্যালয়ে যাওয়ার প্রতি শিশুদের আগ্রহ ও নিয়মিত উপস্থিতি
+                            বৃদ্ধি পাবে।
+                        </li>
+                        <li>
+                            দরিদ্র পরিবারের শিক্ষা-সংক্রান্ত আর্থিক চাপ কিছুটা কমবে।
+                        </li>
+                        <li>
+                            ঝরে পড়ার ঝুঁকিতে থাকা শিশুদের পড়াশোনা চালিয়ে যাওয়ার
+                            সুযোগ তৈরি হবে।
+                        </li>
+                        <li>
+                            স্থানীয় পর্যায়ে শিশুদের শিক্ষা অধিকার ও গুরুত্ব সম্পর্কে
+                            সামাজিক সচেতনতা বৃদ্ধি পাবে।
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Monitoring & Accountability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৮
+                        </span>
+                        পর্যবেক্ষণ ও জবাবদিহিতা
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            প্রকল্পের প্রতিটি কার্যক্রম সর্বোচ্চ স্বচ্ছতা ও
+                            জবাবদিহিমূলকভাবে পরিচালনা করা হবে। দাতা, শুভাকাঙ্ক্ষী
+                            এবং সংশ্লিষ্ট সকলের আস্থা অক্ষুণ্ন রাখতে শিক্ষা উপকরণ
+                            বিতরণের স্বাক্ষরিত তালিকা, প্রতিটি ব্যয়ের ভাউচার ও হিসাব
+                            এবং উপকারভোগীদের প্রাথমিক তথ্য সুশৃঙ্খলভাবে সংরক্ষণ করা
+                            হবে।
+                        </p>
+                        <p>
+                            এছাড়া প্রকল্পের প্রথম ধাপ শেষে একটি সংক্ষিপ্ত মূল্যায়ন ও
+                            আর্থিক প্রতিবেদন তৈরি করা হবে, যেখানে প্রকল্পের অগ্রগতি,
+                            ব্যয়ের বিস্তারিত বিবরণ, মাঠপর্যায়ের অভিজ্ঞতা এবং অর্জিত
+                            ফলাফল তুলে ধরা হবে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 9: Conclusion -->
+                <section class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white rounded-2xl p-8 md:p-12 shadow-md">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-700 text-emerald-100 text-base font-bold">
+                            ৯
+                        </span>
+                        উপসংহার
+                    </h2>
+                    <div class="space-y-4 text-emerald-50/95 leading-relaxed mb-8">
+                        <p>
+                            শিশুদের জন্য শিক্ষার সুযোগ তৈরি করা মানে একটি সুন্দর,
+                            সচেতন ও সম্ভাবনাময় ভবিষ্যতের ভিত্তি গড়ে তোলা। আর্থিক
+                            অসচ্ছলতার কারণে কোনো শিশুর শিক্ষাজীবন যেন বাধাগ্রস্ত না
+                            হয়, সেই লক্ষ্যেই আমাদের এই প্রকল্প গ্রহণের পরিকল্পনা করা
+                            হয়েছে।
+                        </p>
+                        <p>
+                            আমাদের বিশ্বাস, সমাজের বিত্তবান, সচেতন নাগরিক ও
+                            স্বেচ্ছাসেবীদের সম্মিলিত প্রচেষ্টা ও যথাযথ সহযোগিতার
+                            মাধ্যমে সুবিধাবঞ্চিত শিশুদের শিক্ষার পথ আরও সহজ করা সম্ভব।
+                            একটি খাতা, একটি কলম কিংবা সামান্য আর্থিক সহায়তাও একটি
+                            শিশুর জীবনে বড় পরিবর্তনের সূচনা করতে পারে।
+                        </p>
+                    </div>
+                    <blockquote class="border-l-4 border-amber-400 pl-5 py-1 text-lg md:text-xl font-semibold text-amber-100 italic">
+                        “প্রতিটি শিশুর শিক্ষার অধিকার নিশ্চিত হোক, গড়ে উঠুক বৈষম্যহীন
+                        আগামীর বাংলাদেশ।”
+                    </blockquote>
+                </section>
+            </div>
+        </main>
+    </article>
+</ProjectLayout>

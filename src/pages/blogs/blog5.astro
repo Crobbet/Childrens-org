@@ -1,0 +1,336 @@
+---
+// src/pages/annual-plan.astro
+import "../../styles/global.css";
+import Header from "../../components/Header.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const withBase = (path: string) => `${base}${path}`;
+
+const coreProjects = [
+    {
+        id: "০১",
+        title: "আলোকিত পাঠশালা (বিনামূল্যে শিক্ষা ও উপকরণ বিতরণ)",
+        description:
+            "সুবিধাবঞ্চিত ও ঝরে পড়া শিশুদের জন্য বিনামূল্যে পাঠদান কর্মসূচি। এর আওতায় শিশুদের স্কুল ব্যাগ, খাতা, কলম, পেন্সিল এবং পাঠ্যবই বিতরণ করা হবে।",
+        gradient: "from-blue-700 to-sky-500",
+        tag: "শিক্ষা",
+    },
+    {
+        id: "০২",
+        title: "একবেলা পুষ্টিকর আহার (খাদ্য ও পুষ্টি সহায়তা)",
+        description:
+            "অপুষ্টিতে ভোগা শিশুদের জন্য সপ্তাহে অন্তত ২ থেকে ৩ দিন খিচুড়ি, ডিম, দুধ ও ফলের মতো পুষ্টিকর খাবার পরিবেশন এবং স্বাস্থ্যকর খাদ্যাভ্যাস গড়ে তোলার উদ্যোগ।",
+        gradient: "from-teal-700 to-blue-600",
+        tag: "পুষ্টি ও খাদ্য",
+    },
+    {
+        id: "০৩",
+        title: "শিশু স্বাস্থ্য ও পরিচ্ছন্নতা ক্যাম্প",
+        description:
+            "নিয়মিত ফ্রি মেডিকেল চেকআপ, কৃমিনাশক ও ভিটামিন বিতরণ, দাঁতের যত্ন এবং হাত ধোয়া ও ব্যক্তিগত পরিচ্ছন্নতা বিষয়ে সচেতনতা বৃদ্ধি।",
+        gradient: "from-cyan-700 to-blue-500",
+        tag: "স্বাস্থ্য",
+    },
+    {
+        id: "০৪",
+        title: "নিরাপদ আশ্রয় ও মৌসুমি বস্ত্র বিতরণ",
+        description:
+            "শীতকালে শিশুদের জন্য সোয়েটার, জ্যাকেট ও কম্বল এবং ঈদ বা পূজার মতো উৎসবের সময় নতুন পোশাক বিতরণ।",
+        gradient: "from-sky-700 to-indigo-600",
+        tag: "মৌসুমি ও ত্রাণ",
+    },
+    {
+        id: "০৫",
+        title: "সৃজনশীল বিকাশ ও ক্রীড়া উৎসব",
+        description:
+            "শিশুদের মানসিক বিকাশের লক্ষ্যে চিত্রাঙ্কন প্রতিযোগিতা, আবৃত্তি, খেলাধুলা, ক্রীড়া সামগ্রী বিতরণ ও বার্ষিক সাংস্কৃতিক অনুষ্ঠান আয়োজন।",
+        gradient: "from-blue-600 to-cyan-500",
+        tag: "সংস্কৃতি ও ক্রীড়া",
+    },
+    {
+        id: "০৬",
+        title: "শিশু সুরক্ষা ও অভিভাবক সচেতনতা সভা",
+        description:
+            "বাল্যবিবাহ প্রতিরোধ, শিশুশ্রম নিরসন এবং শিশুদের মানসিক ও শারীরিক সুরক্ষার বিষয়ে অভিভাবক ও স্থানীয় জনগণকে সচেতন করা।",
+        gradient: "from-indigo-700 to-cyan-400",
+        tag: "শিশু সুরক্ষা",
+    },
+];
+
+const budgetItems = [
+    {
+        sl: "০১",
+        name: "আলোকিত পাঠশালা (শিক্ষা)",
+        details: "খাতা, কলম, ব্যাগ, স্লেট, পাঠ্যবই ও স্বেচ্ছাসেবক সম্মানী",
+        amount: "৬০,০০০ ৳",
+        percent: "২৪%",
+    },
+    {
+        sl: "০২",
+        name: "একবেলা পুষ্টিকর আহার",
+        details: "চাল, ডাল, ডিম, দুধ, ফল, রান্নার জ্বালানি ও পরিবেশন সামগ্রী",
+        amount: "৭০,০০০ ৳",
+        percent: "২৮%",
+    },
+    {
+        sl: "০৩",
+        name: "স্বাস্থ্য ও পরিচ্ছন্নতা ক্যাম্প",
+        details: "প্রাথমিক ওষুধ, স্যালাইন, সাবান, টুথপেস্ট, ব্রাশ ও ডাক্তার ফি",
+        amount: "৩০,০০০ ৳",
+        percent: "১২%",
+    },
+    {
+        sl: "০৪",
+        name: "মৌসুমি ও উৎসব বস্ত্র বিতরণ",
+        details: "শীতবস্ত্র (সোয়েটার, জ্যাকেট) ও উৎসবের নতুন পোশাক",
+        amount: "৪০,০০০ ৳",
+        percent: "১৬%",
+    },
+    {
+        sl: "০৫",
+        name: "সৃজনশীল বিকাশ ও ক্রীড়া",
+        details: "খেলার সামগ্রী, রঙ-তুলি, পুরস্কার ও অনুষ্ঠান আয়োজন",
+        amount: "২০,০০০ ৳",
+        percent: "৮%",
+    },
+    {
+        sl: "০৬",
+        name: "শিশু সুরক্ষা ও সচেতনতা",
+        details: "ব্যানার, লিফলেট, মাইকিং, আপ্যায়ন ও সভা ব্যবস্থাপনা",
+        amount: "১৫,০০০ ৳",
+        percent: "৬%",
+    },
+    {
+        sl: "০৭",
+        name: "প্রশাসনিক ও জরুরি তহবিল",
+        details: "যাতায়াত, ডকুমেন্টেশন, ফটোগ্রাফি ও আকস্মিক প্রয়োজন",
+        amount: "১৫,০০০ ৳",
+        percent: "৬%",
+    },
+];
+
+const documentationItems = [
+    {
+        slot: "ছবি সংযোজনের স্থান ১",
+        title: "শিক্ষা উপকরণ বিতরণ",
+        caption:
+            "নতুন স্কুল ব্যাগ, খাতা ও কলম হাতে নিয়ে লাইন ধরে দাঁড়ানো আনন্দিত শিশুদের ছবি ও স্বেচ্ছাসেবকদের পাঠদানের মুহূর্ত।",
+    },
+    {
+        slot: "ছবি সংযোজনের স্থান ২",
+        title: "পুষ্টিকর আহার কর্মসূচি",
+        caption:
+            "পরিষ্কার-পরিচ্ছন্ন পরিবেশে শিশুদের একসাথে বসে পুষ্টিকর খিচুড়ি, ডিম ও ফল খাওয়ার আন্তরিক মুহূর্তের ছবি।",
+    },
+    {
+        slot: "ছবি সংযোজনের স্থান ৩",
+        title: "স্বাস্থ্য ও পরিচ্ছন্নতা ক্যাম্প",
+        caption:
+            "ডাক্তার কর্তৃক শিশুদের স্বাস্থ্য পরীক্ষা, ওষুধ বিতরণ এবং সাবান দিয়ে সঠিক নিয়মে হাত ধোয়ার ব্যবহারিক প্রশিক্ষণের ছবি।",
+    },
+    {
+        slot: "ছবি সংযোজনের স্থান ৪",
+        title: "বস্ত্র বিতরণ ও ক্রীড়া উৎসব",
+        caption:
+            "শীতবস্ত্র বা উৎসবের নতুন পোশাক হাতে শিশুদের উচ্ছ্বাস এবং চিত্রাঙ্কন ও খেলাধুলায় বিজয়ীদের হাতে পুরস্কার তুলে দেওয়ার ছবি।",
+    },
+];
+
+const pageTitle = "বার্ষিক কর্মপরিকল্পনা ও বাজেট | Children &s Organization";
+const pageDescription =
+    "Children &s Organization-এর সুবিধাবঞ্চিত শিশুদের শিক্ষা, স্বাস্থ্য, পুষ্টি ও সুরক্ষার লক্ষ্যে সমন্বিত ৬টি প্রকল্পের রূপরেখা ও বার্ষিক বাজেট।";
+---
+
+<!doctype html>
+<html lang="bn">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={pageDescription} />
+        <title>{pageTitle}</title>
+    </head>
+    <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+        <!-- Hero Header -->
+        <header class="relative overflow-hidden bg-gradient-to-br from-blue-950 via-blue-800 to-cyan-600 px-6 pt-14 pb-24 text-white">
+            <Header />
+            <div class="relative mx-auto max-w-5xl">
+                <a
+                    href={withBase("/projects")}
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-100 transition-colors hover:text-white hover:underline"
+                >
+                    ← সব প্রকল্পে ফিরুন
+                </a>
+                <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
+                    বার্ষিক কর্মপরিকল্পনা ও প্রকল্প প্রস্তাবনা
+                </h1>
+                <p class="mt-4 max-w-3xl text-base leading-relaxed text-blue-100 sm:text-lg">
+                    সুবিধাবঞ্চিত শিশুদের শিক্ষা, স্বাস্থ্য, পুষ্টি ও সুরক্ষা নিশ্চিত করার
+                    লক্ষ্যে
+                    <strong>Children &s Organization</strong> একটি সমন্বিত বার্ষিক
+                    কর্মপরিকল্পনা প্রণয়ন করেছে। ১০০–১৫০ জন শিশুকে সরাসরি সেবা দেওয়ার
+                    লক্ষ্য নিয়ে এক বছরে মোট ৬টি মূল প্রকল্প বাস্তবায়নের রূপরেখা ও বাজেট
+                    নিচে তুলে ধরা হলো।
+                </p>
+            </div>
+        </header>
+
+        <main class="relative z-10 mx-auto -mt-12 max-w-5xl space-y-12 px-6 pb-20">
+            <!-- Section 1: 6 Core Projects -->
+            <section class="rounded-3xl bg-white p-6 shadow-lg shadow-blue-950/10 ring-1 ring-slate-200/80 sm:p-8">
+                <h2 class="text-2xl font-bold text-slate-900">
+                    ১. মূল ৬টি প্রকল্পের রূপরেখা
+                </h2>
+                <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+                    {coreProjects.map((project) => (
+                        <article
+                            class:list={[
+                                "flex flex-col justify-between rounded-2xl bg-gradient-to-br p-5 text-white shadow-md ring-1 ring-white/20",
+                                project.gradient,
+                            ]}
+                        >
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="rounded-full bg-white/20 px-3 py-1 text-xs font-bold text-white ring-1 ring-white/30">
+                                        {project.tag}
+                                    </span>
+                                    <span class="text-xs font-semibold text-sky-100">
+                                        প্রকল্প {project.id}
+                                    </span>
+                                </div>
+                                <h3 class="mt-3 text-lg font-bold leading-snug">
+                                    {project.title}
+                                </h3>
+                                <p class="mt-2 text-sm leading-relaxed text-blue-50/95">
+                                    {project.description}
+                                </p>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Section 2: Budget Table -->
+            <section class="rounded-3xl bg-white p-6 shadow-lg shadow-blue-950/10 ring-1 ring-slate-200/80 sm:p-8">
+                <h2 class="text-2xl font-bold text-slate-900">
+                    ২. আনুমানিক বার্ষিক বাজেট (১০০–১৫০ জন শিশুর জন্য)
+                </h2>
+                <p class="mt-2 text-sm text-slate-600">
+                    সংগঠনের তহবিলের পরিমাণ অনুযায়ী এই বাজেট কমবেশি করা যাবে।
+                </p>
+
+                <div class="mt-6 overflow-x-auto rounded-2xl ring-1 ring-slate-200">
+                    <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+                        <thead class="bg-blue-950 text-white">
+                            <tr>
+                                <th class="px-4 py-3 font-semibold">ক্র.</th>
+                                <th class="px-4 py-3 font-semibold">
+                                    প্রকল্প / খাতের নাম
+                                </th>
+                                <th class="px-4 py-3 font-semibold">
+                                    ব্যয়ের প্রধান খাতসমূহ
+                                </th>
+                                <th class="px-4 py-3 text-right font-semibold">
+                                    আনুমানিক টাকা
+                                </th>
+                                <th class="px-4 py-3 text-right font-semibold">
+                                    শতাংশ
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            {budgetItems.map((item) => (
+                                <tr class="transition-colors hover:bg-slate-50">
+                                    <td class="px-4 py-3 font-medium text-slate-600">
+                                        {item.sl}
+                                    </td>
+                                    <td class="px-4 py-3 font-semibold text-slate-900">
+                                        {item.name}
+                                    </td>
+                                    <td class="px-4 py-3 text-slate-600">
+                                        {item.details}
+                                    </td>
+                                    <td class="px-4 py-3 text-right font-medium text-slate-900">
+                                        {item.amount}
+                                    </td>
+                                    <td class="px-4 py-3 text-right font-medium text-slate-700">
+                                        {item.percent}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                        <tfoot class="bg-sky-50 font-bold text-blue-950">
+                            <tr>
+                                <td class="px-4 py-3.5" colspan="3">
+                                    সর্বমোট আনুমানিক বার্ষিক বাজেট
+                                </td>
+                                <td class="px-4 py-3.5 text-right">
+                                    ২,৫০,০০০ ৳
+                                </td>
+                                <td class="px-4 py-3.5 text-right">১০০%</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <!-- Strategy Callout -->
+                <div class="mt-6 rounded-2xl border border-sky-200 bg-sky-50/80 p-5 text-sm leading-relaxed text-blue-950">
+                    <h3 class="font-bold text-blue-900">
+                        ৩. বাস্তবায়ন কৌশল ও স্বচ্ছতা
+                    </h3>
+                    <p class="mt-1.5">
+                        সবগুলো প্রকল্প একসাথে শুরু না করে প্রথম ৩ মাসে{" "}
+                        <strong>শিক্ষা উপকরণ বিতরণ</strong>
+                        এবং <strong>একবেলা পুষ্টিকর আহার</strong> দিয়ে যাত্রা শুরু
+                        করুন। স্বচ্ছতা বজায় রাখতে প্রতিটি খরচের রশিদ সংরক্ষণ করুন এবং
+                        দাতাদের কাছে মাসিক আর্থিক প্রতিবেদন প্রকাশ করুন।
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 3: Documentation & Photography Guidelines -->
+            <section class="rounded-3xl bg-white p-6 shadow-lg shadow-blue-950/10 ring-1 ring-slate-200/80 sm:p-8">
+                <h2 class="text-2xl font-bold text-slate-900">
+                    ৪. ডকুমেন্টেশন ও নৈতিক ফটোগ্রাফি নীতিমালা
+                </h2>
+                <p class="mt-2 text-sm text-slate-600">
+                    দাতাদের আস্থা অর্জন, সোশ্যাল মিডিয়া প্রচার এবং বার্ষিক প্রতিবেদনের
+                    জন্য প্রকল্প বাস্তবায়নের বাস্তব চিত্র সংরক্ষণের চারটি মূল ক্ষেত্র:
+                </p>
+
+                <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {documentationItems.map((doc) => (
+                        <div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-5">
+                            <span class="inline-block rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-semibold text-blue-900">
+                                {doc.slot}
+                            </span>
+                            <h3 class="mt-2.5 text-base font-bold text-slate-900">
+                                {doc.title}
+                            </h3>
+                            <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                                {doc.caption}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+
+                <ul class="mt-6 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+                    <li>
+                        <strong>শিশুর মর্যাদা রক্ষা:</strong> কোনো অবস্থাতেই শিশুদের
+                        অসহায়, কান্নারত বা বিব্রতকর ছবি তোলা যাবে না; সবসময় তাদের
+                        আত্মবিশ্বাসী ও হাসিমুখের ছবি তুলুন।
+                    </li>
+                    <li>
+                        <strong>আগে ও পরের চিত্র:</strong> প্রকল্পের শুরুতে এবং শেষের
+                        পরিবর্তনের তুলনামূলক ছবি (যেমন—পড়াশোনায় অগ্রগতি বা পরিচ্ছন্ন
+                        পরিবেশ) সংরক্ষণ করুন।
+                    </li>
+                    <li>
+                        <strong>ব্যানার ও তারিখ:</strong> প্রতিটি অনুষ্ঠানের গ্রুপ
+                        ছবিতে Children &s Organization-এর ব্যানার এবং তারিখ যেন
+                        স্পষ্টভাবে দেখা যায়।
+                    </li>
+                </ul>
+            </section>
+        </main>
+    </body>
+</html>

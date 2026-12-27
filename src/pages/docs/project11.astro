@@ -1,0 +1,471 @@
+---
+// src/pages/projects/tree-plantation/article.astro
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const metaItems = [
+    { label: "প্রকল্পের ধরন", value: "পরিবেশ" },
+    { label: "প্রকল্পের অবস্থা", value: "পরিকল্পনাধীন" },
+    { label: "অনুমোদিত বাজেট", value: "১০,০০০ টাকা" },
+    { label: "সম্ভাব্য উপকারভোগী", value: "নির্ধারিত হবে (ধাপ ১)" },
+];
+
+const budgetItems = [
+    { category: "ফলদ ও বনজ গাছের চারা সংগ্রহ", amount: "৩,০০০ টাকা" },
+    { category: "মাটি প্রস্তুতি ও রোপণ সামগ্রী", amount: "১,৫০০ টাকা" },
+    { category: "প্রাথমিক পরিচর্যা ও পানি সরবরাহ", amount: "১,৫০০ টাকা" },
+    { category: "চারার সুরক্ষা ও চিহ্নিতকরণ", amount: "১,০০০ টাকা" },
+    { category: "পরিবেশ সচেতনতামূলক উপকরণ", amount: "১,০০০ টাকা" },
+    { category: "পরিবহন ও স্থানীয় সমন্বয়", amount: "১,০০০ টাকা" },
+    { category: "অন্যান্য ও জরুরি ব্যয়", amount: "১,০০০ টাকা" },
+];
+
+const phases = [
+    {
+        step: "প্রথম পর্যায়",
+        title: "প্রস্তুতি ও অংশীদার নির্বাচন",
+        items: [
+            "সম্ভাব্য শিক্ষাপ্রতিষ্ঠান ও বৃক্ষরোপণের স্থান নির্বাচন।",
+            "স্থানীয় কর্তৃপক্ষ ও শিক্ষাপ্রতিষ্ঠানের অনুমতি সংগ্রহ।",
+            "পরিবেশবিষয়ক অলাভজনক সংস্থা ও স্থানীয় সংগঠনের সঙ্গে যোগাযোগ।",
+            "স্থানীয় পরিবেশের উপযোগী ফলদ ও বনজ গাছের প্রজাতি নির্বাচন।",
+            "চারা ও অন্যান্য উপকরণের প্রয়োজনীয়তা নির্ধারণ।",
+        ],
+    },
+    {
+        step: "দ্বিতীয় পর্যায়",
+        title: "বৃক্ষরোপণ ও সচেতনতা কার্যক্রম",
+        items: [
+            "নির্ধারিত স্থানে চারা রোপণ।",
+            "শিশু ও শিক্ষার্থীদের অংশগ্রহণে সচেতনতামূলক আলোচনা।",
+            "গাছের পরিচর্যা ও পরিবেশ সংরক্ষণ সম্পর্কে ব্যবহারিক শিক্ষা।",
+            "রোপিত চারাগুলোর জন্য পরিচর্যাকারী নির্ধারণ।",
+        ],
+    },
+    {
+        step: "তৃতীয় পর্যায়",
+        title: "পরিচর্যা ও পর্যবেক্ষণ",
+        items: [
+            "রোপিত চারাগুলো নিয়মিত পর্যবেক্ষণ।",
+            "প্রয়োজন অনুযায়ী পানি দেওয়া ও সুরক্ষার ব্যবস্থা।",
+            "শিক্ষার্থী ও স্থানীয় স্বেচ্ছাসেবকদের অংশগ্রহণ নিশ্চিত করা।",
+            "চারার টিকে থাকার হার ও পরিচর্যার অগ্রগতি নথিভুক্ত করা।",
+        ],
+    },
+];
+---
+
+<ProjectLayout
+    title="বৃক্ষরোপণ ও পরিবেশ সচেতনতা"
+    description="সুবিধাবঞ্চিত শিশুদের অংশগ্রহণে বৃক্ষরোপণ, পরিবেশ সংরক্ষণ ও সচেতনতা তৈরির পরিকল্পনাধীন প্রকল্প প্রস্তাবনা।"
+>
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+        <!-- Hero / Header -->
+        <header class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-10">
+            <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200/70 px-3.5 py-1 text-xs sm:text-sm font-semibold text-emerald-800 mb-4">
+                <span
+                    class="w-2 h-2 rounded-full bg-emerald-600"
+                    aria-hidden="true"
+                ></span>
+                প্রকল্প প্রস্তাবনা
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+                বৃক্ষরোপণ ও পরিবেশ সচেতনতা
+            </h1>
+
+            <!-- Meta Grid -->
+            <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {metaItems.map((item) => (
+                    <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-4">
+                        <dt class="text-xs font-medium text-slate-500">
+                            {item.label}
+                        </dt>
+                        <dd class="mt-1 text-base font-semibold text-slate-900">
+                            {item.value}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+
+            <div class="mt-4 rounded-xl bg-emerald-50/60 border border-emerald-100 p-4 text-sm text-emerald-950">
+                <span class="font-semibold">সহযোগিতা:</span> পরিবেশবিষয়ক অলাভজনক
+                সংস্থা ও স্থানীয় স্বেচ্ছাসেবক সংগঠন
+            </div>
+        </header>
+
+        <!-- ১. প্রকল্পের পটভূমি -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ১. প্রকল্পের পটভূমি
+            </h2>
+            <div class="space-y-4 text-slate-700 leading-relaxed">
+                <p>
+                    পরিবেশের ভারসাম্য রক্ষা, বায়ুদূষণ কমানো এবং ভবিষ্যৎ প্রজন্মের জন্য
+                    একটি বাসযোগ্য পৃথিবী নিশ্চিত করতে বৃক্ষরোপণের গুরুত্ব অপরিসীম। কিন্তু
+                    অপরিকল্পিত নগরায়ণ, গাছ কাটা, সবুজ জায়গার সংকোচন এবং পরিবেশ
+                    সম্পর্কে পর্যাপ্ত সচেতনতার অভাবে অনেক এলাকায় সবুজের পরিমাণ ক্রমশ
+                    কমে যাচ্ছে।
+                </p>
+                <p>
+                    শিশুরা ভবিষ্যৎ সমাজের গুরুত্বপূর্ণ অংশ। ছোটবেলা থেকেই তাদের মধ্যে
+                    গাছের প্রতি যত্ন, প্রকৃতির প্রতি ভালোবাসা এবং পরিবেশ রক্ষার অভ্যাস
+                    গড়ে তোলা প্রয়োজন। শুধু গাছ লাগানোই যথেষ্ট নয়; রোপণ করা গাছের
+                    পরিচর্যা এবং সেগুলো বাঁচিয়ে রাখার দায়িত্বও সমান গুরুত্বপূর্ণ।
+                </p>
+                <p>
+                    এই বাস্তবতা বিবেচনায় “বৃক্ষরোপণ ও পরিবেশ সচেতনতা” প্রকল্পটি
+                    গ্রহণের পরিকল্পনা করা হয়েছে। প্রকল্পের মাধ্যমে শিক্ষাপ্রতিষ্ঠান ও
+                    উপযুক্ত রাস্তার পাশের নির্দিষ্ট স্থানে ফলদ ও বনজ গাছের চারা রোপণ
+                    করা হবে। পাশাপাশি শিশুদের পরিবেশ সংরক্ষণ, গাছের যত্ন এবং
+                    পরিচ্ছন্নতার গুরুত্ব সম্পর্কে সচেতন করা হবে।
+                </p>
+                <p>
+                    প্রকল্পটির সীমিত বাজেটের কারণে পরিবেশবিষয়ক অলাভজনক সংস্থা,
+                    স্থানীয় সংগঠন এবং স্বেচ্ছাসেবকদের সঙ্গে সহযোগিতার মাধ্যমে কার্যক্রম
+                    পরিচালনার পরিকল্পনা রয়েছে।
+                </p>
+            </div>
+        </section>
+
+        <!-- ২. প্রকল্পের মূল উদ্দেশ্য -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ২. প্রকল্পের মূল উদ্দেশ্য
+            </h2>
+            <ul class="space-y-2.5 text-slate-700 leading-relaxed list-disc list-inside marker:text-emerald-600">
+                <li>শিক্ষাপ্রতিষ্ঠান ও উপযুক্ত জনসাধারণের স্থানে নতুন গাছ লাগানো।</li>
+                <li>
+                    ফলদ ও বনজ গাছের চারা রোপণের মাধ্যমে স্থানীয় সবুজায়নে অবদান
+                    রাখা।
+                </li>
+                <li>
+                    শিশুদের মধ্যে পরিবেশ সংরক্ষণ ও বৃক্ষ পরিচর্যার অভ্যাস গড়ে তোলা।
+                </li>
+                <li>গাছের পরিবেশগত ও সামাজিক গুরুত্ব সম্পর্কে সচেতনতা বৃদ্ধি করা।</li>
+                <li>
+                    স্থানীয় অলাভজনক সংস্থা ও স্বেচ্ছাসেবকদের পরিবেশ রক্ষার উদ্যোগে
+                    সম্পৃক্ত করা।
+                </li>
+                <li>
+                    রোপণ করা গাছের প্রাথমিক পরিচর্যা ও টিকে থাকার বিষয়টি নিশ্চিত
+                    করার ব্যবস্থা করা।
+                </li>
+            </ul>
+        </section>
+
+        <!-- ৩. প্রকল্পের প্রধান কার্যক্রম -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ৩. প্রকল্পের প্রধান কার্যক্রম
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/70 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        ক. ফলদ ও বনজ গাছের চারা রোপণ
+                    </h3>
+                    <ul class="space-y-2 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>
+                            স্থানীয় পরিবেশ ও মাটির উপযোগী ফলদ ও বনজ গাছের চারা
+                            নির্বাচন।
+                        </li>
+                        <li>
+                            শিক্ষাপ্রতিষ্ঠানের অনুমতি নিয়ে উপযুক্ত স্থানে চারা রোপণ।
+                        </li>
+                        <li>
+                            প্রয়োজনীয় অনুমতি ও স্থানীয় কর্তৃপক্ষের সমন্বয়ে রাস্তার পাশের
+                            উপযুক্ত স্থানে গাছ লাগানো।
+                        </li>
+                        <li>
+                            প্রতিটি রোপিত চারার অবস্থান ও পরিচর্যার দায়িত্ব নির্ধারণ।
+                        </li>
+                        <li>
+                            সম্ভব হলে স্থানীয় নার্সারি বা পরিবেশবিষয়ক সংগঠনের কাছ
+                            থেকে চারা সংগ্রহ।
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/70 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        খ. শিশুদের পরিবেশ সচেতনতা কার্যক্রম
+                    </h3>
+                    <ul class="space-y-2 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>
+                            শিক্ষার্থীদের নিয়ে ছোট পরিসরে পরিবেশ সচেতনতামূলক
+                            আলোচনা।
+                        </li>
+                        <li>
+                            গাছের উপকারিতা, বায়ুদূষণ এবং পরিবেশের ভারসাম্য সম্পর্কে
+                            সহজ ভাষায় ধারণা প্রদান।
+                        </li>
+                        <li>
+                            গাছের যত্ন নেওয়া, পানি দেওয়া এবং গাছের ক্ষতি না করার
+                            অভ্যাস শেখানো।
+                        </li>
+                        <li>পরিচ্ছন্নতা ও বর্জ্য ব্যবস্থাপনা সম্পর্কে সচেতনতা তৈরি।</li>
+                        <li>শিশুদের অংশগ্রহণে ছোট বৃক্ষরোপণ কার্যক্রম পরিচালনা।</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/70 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        গ. স্থানীয় সংগঠনের সঙ্গে সহযোগিতা
+                    </h3>
+                    <ul class="space-y-2 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>
+                            পরিবেশবিষয়ক অলাভজনক সংস্থা ও স্থানীয় সংগঠনের সঙ্গে
+                            যোগাযোগ।
+                        </li>
+                        <li>
+                            চারা, প্রশিক্ষণ উপকরণ বা স্বেচ্ছাসেবক সহায়তা সংগ্রহের
+                            চেষ্টা।
+                        </li>
+                        <li>
+                            অভিজ্ঞ পরিবেশকর্মীদের মাধ্যমে শিশুদের জন্য সচেতনতামূলক
+                            সেশন পরিচালনা।
+                        </li>
+                        <li>
+                            স্থানীয় পর্যায়ে বৃক্ষরোপণ ও পরিচর্যার জন্য স্বেচ্ছাসেবক দল
+                            গঠন।
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/70 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        ঘ. রোপিত গাছের পরিচর্যা
+                    </h3>
+                    <ul class="space-y-2 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>রোপিত চারাগুলোর জন্য পানি দেওয়ার ব্যবস্থা করা।</li>
+                        <li>প্রয়োজন অনুযায়ী চারার চারপাশে সুরক্ষা ব্যবস্থা তৈরি।</li>
+                        <li>
+                            শিক্ষার্থী, শিক্ষক ও স্থানীয় স্বেচ্ছাসেবকদের মধ্যে পরিচর্যার
+                            দায়িত্ব ভাগ করে দেওয়া।
+                        </li>
+                        <li>নির্দিষ্ট সময় পর চারাগুলোর অবস্থা পর্যবেক্ষণ করা।</li>
+                        <li>
+                            কোনো চারা নষ্ট হয়ে গেলে সম্ভব হলে নতুন চারা লাগানোর
+                            ব্যবস্থা করা।
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৪. সম্ভাব্য উপকারভোগী -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ৪. সম্ভাব্য উপকারভোগী
+            </h2>
+            <p class="text-slate-700">প্রকল্পের প্রধান উপকারভোগী হবে:</p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-slate-700 list-disc list-inside marker:text-emerald-600">
+                <li>শিক্ষাপ্রতিষ্ঠানের শিক্ষার্থী।</li>
+                <li>সুবিধাবঞ্চিত শিশু ও কিশোর-কিশোরী।</li>
+                <li>স্থানীয় এলাকার বাসিন্দা।</li>
+                <li>পরিবেশ সংরক্ষণে আগ্রহী স্বেচ্ছাসেবক।</li>
+                <li>শিক্ষাপ্রতিষ্ঠানের শিক্ষক ও সংশ্লিষ্ট কর্মীরা।</li>
+            </ul>
+            <p class="text-sm text-slate-600 bg-slate-50 rounded-lg p-3.5 border border-slate-200/60">
+                চূড়ান্ত অংশগ্রহণকারী ও উপকারভোগীর সংখ্যা প্রকল্প এলাকা এবং সংশ্লিষ্ট
+                শিক্ষাপ্রতিষ্ঠানের সঙ্গে আলোচনা করে নির্ধারণ করা হবে।
+            </p>
+        </section>
+
+        <!-- ৫. প্রকল্পের প্রস্তাবিত বাজেট -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+                <h2 class="text-2xl font-bold text-emerald-950">
+                    ৫. প্রকল্পের প্রস্তাবিত বাজেট
+                </h2>
+                <p class="mt-2 text-slate-700 leading-relaxed">
+                    প্রকল্পের মোট অনুমোদিত বাজেট ১০,০০০ টাকা। সীমিত অর্থের সর্বোত্তম
+                    ব্যবহার নিশ্চিত করতে স্থানীয় সংগঠন ও অলাভজনক প্রতিষ্ঠানের
+                    সহযোগিতায় কার্যক্রম পরিচালনার প্রস্তাব করা হয়েছে।
+                </p>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-emerald-900 text-white">
+                        <tr>
+                            <th
+                                scope="col"
+                                class="px-5 py-3.5 text-sm font-semibold"
+                            >
+                                ব্যয়ের খাত
+                            </th>
+                            <th
+                                scope="col"
+                                class="px-5 py-3.5 text-sm font-semibold text-right"
+                            >
+                                বরাদ্দ
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                        {budgetItems.map((item) => (
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="px-5 py-3.5 text-slate-700">
+                                    {item.category}
+                                </td>
+                                <td class="px-5 py-3.5 text-slate-900 font-medium text-right whitespace-nowrap">
+                                    {item.amount}
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                    <tfoot class="bg-emerald-50 border-t-2 border-emerald-200">
+                        <tr>
+                            <td class="px-5 py-3.5 font-bold text-emerald-950">
+                                সর্বমোট
+                            </td>
+                            <td class="px-5 py-3.5 font-bold text-emerald-950 text-right whitespace-nowrap">
+                                ১০,০০০ টাকা
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <p class="text-sm text-slate-600 bg-amber-50/70 border border-amber-200/70 rounded-lg p-3.5">
+                <strong class="text-amber-900">দ্রষ্টব্য:</strong> এটি প্রস্তাবিত
+                বাজেট বিভাজন। বাইরের সংস্থা থেকে বিনামূল্যে চারা, প্রশিক্ষণ বা
+                স্বেচ্ছাসেবক সহায়তা পাওয়া গেলে সেই অনুযায়ী অর্থের ব্যবহার সমন্বয় করা
+                হবে।
+            </p>
+        </section>
+
+        <!-- ৬. বাস্তবায়ন পরিকল্পনা -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+                <h2 class="text-2xl font-bold text-emerald-950">
+                    ৬. বাস্তবায়ন পরিকল্পনা
+                </h2>
+                <p class="mt-2 text-slate-700">
+                    প্রকল্পটি তিনটি পর্যায়ে বাস্তবায়নের পরিকল্পনা করা হয়েছে।
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                {phases.map((phase) => (
+                    <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 p-5 flex flex-col gap-3">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                                {phase.step}
+                            </span>
+                            <h3 class="mt-1 text-lg font-bold text-slate-900">
+                                {phase.title}
+                            </h3>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside marker:text-emerald-600">
+                            {phase.items.map((item) => (
+                                <li>{item}</li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </section>
+
+        <!-- ৭. প্রত্যাশিত ফলাফল ও ৮. পর্যবেক্ষণ -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                    ৭. প্রত্যাশিত ফলাফল
+                </h2>
+                <p class="text-slate-700">প্রকল্পটি সফলভাবে বাস্তবায়িত হলে:</p>
+                <ul class="space-y-2.5 text-slate-700 list-disc list-inside marker:text-emerald-600">
+                    <li>
+                        শিক্ষাপ্রতিষ্ঠান ও উপযুক্ত স্থানগুলোতে নতুন ফলদ ও বনজ গাছ রোপণ
+                        করা সম্ভব হবে।
+                    </li>
+                    <li>
+                        শিশুদের মধ্যে গাছের যত্ন ও পরিবেশ সংরক্ষণের অভ্যাস গড়ে উঠবে।
+                    </li>
+                    <li>
+                        স্থানীয় জনগণের মধ্যে সবুজায়ন ও পরিবেশ সচেতনতা বৃদ্ধি পাবে।
+                    </li>
+                    <li>
+                        শিক্ষার্থী ও স্বেচ্ছাসেবকদের পরিবেশ সংরক্ষণমূলক কাজে অংশগ্রহণের
+                        সুযোগ তৈরি হবে।
+                    </li>
+                    <li>
+                        স্থানীয় অলাভজনক সংস্থার সঙ্গে সহযোগিতার মাধ্যমে ভবিষ্যতে আরও
+                        বড় পরিবেশ উদ্যোগ গ্রহণের ভিত্তি তৈরি হবে।
+                    </li>
+                </ul>
+            </section>
+
+            <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+                <h2 class="text-xl sm:text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                    ৮. পর্যবেক্ষণ ও জবাবদিহিতা
+                </h2>
+                <p class="text-slate-700">
+                    প্রকল্পের স্বচ্ছতা ও কার্যকারিতা নিশ্চিত করতে:
+                </p>
+                <ul class="space-y-2.5 text-slate-700 list-disc list-inside marker:text-emerald-600">
+                    <li>সংগৃহীত ও রোপিত চারার সংখ্যা নথিভুক্ত করা হবে।</li>
+                    <li>রোপণের স্থান ও তারিখ সংরক্ষণ করা হবে।</li>
+                    <li>চারা ক্রয়ের রসিদ ও অন্যান্য ব্যয়ের হিসাব রাখা হবে।</li>
+                    <li>রোপণের পর চারাগুলোর অবস্থা পর্যবেক্ষণ করা হবে।</li>
+                    <li>
+                        সচেতনতামূলক কার্যক্রমে অংশগ্রহণকারী শিশু ও শিক্ষার্থীর সংখ্যা
+                        নথিভুক্ত করা হবে।
+                    </li>
+                    <li>
+                        সহযোগী সংগঠনের অবদান ও সহায়তার বিবরণ সংরক্ষণ করা হবে।
+                    </li>
+                    <li>
+                        প্রকল্প শেষে কার্যক্রম ও ফলাফল নিয়ে একটি সংক্ষিপ্ত প্রতিবেদন
+                        তৈরি করা হবে।
+                    </li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- ৯. প্রকল্পের স্থায়িত্ব ও সীমাবদ্ধতা -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ৯. প্রকল্পের স্থায়িত্ব ও সীমাবদ্ধতা
+            </h2>
+            <div class="space-y-4 text-slate-700 leading-relaxed">
+                <p>
+                    ১০,০০০ টাকার বাজেটে বৃহৎ পরিসরে বৃক্ষরোপণ বা দীর্ঘমেয়াদি পরিবেশ
+                    উন্নয়ন কার্যক্রম পরিচালনা করা সম্ভব নয়। তাই প্রকল্পটি ছোট পরিসরে
+                    শুরু করে স্থানীয় সহযোগিতার মাধ্যমে কার্যক্রম সম্প্রসারণের পরিকল্পনা
+                    করা হয়েছে।
+                </p>
+                <p>
+                    প্রকল্পের স্থায়িত্ব নিশ্চিত করতে শুধু চারা রোপণ নয়, সেগুলোর পরিচর্যার
+                    দায়িত্বও আগে থেকে নির্ধারণ করা হবে। শিক্ষাপ্রতিষ্ঠানের শিক্ষক,
+                    শিক্ষার্থী ও স্থানীয় স্বেচ্ছাসেবকদের সম্পৃক্ত করে চারাগুলোর দেখাশোনার
+                    ব্যবস্থা করা হবে।
+                </p>
+                <p>
+                    এছাড়া পরিবেশবিষয়ক অলাভজনক সংস্থার সহযোগিতা পাওয়া গেলে চারা,
+                    পরিচর্যা, প্রশিক্ষণ ও সচেতনতামূলক উপকরণের ক্ষেত্রে অতিরিক্ত সহায়তা
+                    পাওয়ার সুযোগ তৈরি হবে।
+                </p>
+            </div>
+        </section>
+
+        <!-- ১০. উপসংহার -->
+        <section class="rounded-2xl bg-emerald-900 text-emerald-50 p-6 sm:p-10 space-y-4 shadow-sm">
+            <h2 class="text-2xl font-bold text-white">১০. উপসংহার</h2>
+            <p class="leading-relaxed text-emerald-100">
+                পরিবেশ রক্ষার দায়িত্ব শুধু কোনো একটি প্রতিষ্ঠান বা সংগঠনের নয়; এটি
+                সমাজের প্রত্যেক মানুষের সম্মিলিত দায়িত্ব। শিশুদের মধ্যে ছোটবেলা থেকেই
+                প্রকৃতির প্রতি ভালোবাসা এবং পরিবেশ সংরক্ষণের অভ্যাস গড়ে তুলতে পারলে
+                ভবিষ্যতে আরও সচেতন সমাজ গড়ে তোলা সম্ভব।
+            </p>
+            <p class="leading-relaxed text-emerald-100">
+                “বৃক্ষরোপণ ও পরিবেশ সচেতনতা” প্রকল্পের মাধ্যমে সীমিত বাজেটেও বৃক্ষরোপণ,
+                পরিচর্যা এবং শিশুদের পরিবেশ শিক্ষা কার্যক্রম পরিচালনার পরিকল্পনা করা
+                হয়েছে। স্থানীয় জনগণ, শিক্ষাপ্রতিষ্ঠান ও পরিবেশবিষয়ক অলাভজনক সংস্থার
+                সহযোগিতায় এই উদ্যোগ একটি সবুজ ও পরিবেশবান্ধব সমাজ গড়ে তোলার পথে ছোট
+                কিন্তু অর্থবহ অবদান রাখতে পারবে।
+            </p>
+        </section>
+    </article>
+</ProjectLayout>

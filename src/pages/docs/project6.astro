@@ -1,0 +1,517 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const pageTitle = "প্রকল্প প্রস্তাবনা: শীতবস্ত্র ও ঈদ উপহার বিতরণ";
+const pageDescription =
+    "সুবিধাবঞ্চিত শিশুদের শীতের কষ্ট লাঘব ও ঈদের আনন্দ নিশ্চিতকরণে গরম পোশাক, কম্বল, নতুন জামাকাপড় ও খাদ্যসামগ্রী বিতরণের মৌসুমি ত্রাণ প্রকল্প প্রস্তাবনা।";
+
+const projectMeta = [
+    { label: "প্রকল্পের ধরন", value: "মৌসুমি ও ত্রাণ" },
+    { label: "প্রকল্পের অবস্থা", value: "সম্পন্ন", highlight: true },
+    { label: "অনুমোদিত বাজেট", value: "৫০,০০০ টাকা" },
+    { label: "সম্ভাব্য উপকারভোগী", value: "নির্ধারিত হবে" },
+    { label: "অর্থায়নের উৎস", value: "অস্থায়ী উৎসবকালীন তহবিল" },
+    { label: "বাস্তবায়নকারী সংস্থা", value: "Children &s Oraganization" },
+];
+
+const budgetItems = [
+    {
+        category: "শীতবস্ত্র ও গরম পোশাক ক্রয়",
+        amount: "১২,০০০ টাকা",
+        share: "২৪%",
+    },
+    { category: "কম্বল ক্রয়", amount: "৮,০০০ টাকা", share: "১৬%" },
+    { category: "ঈদের নতুন পোশাক ক্রয়", amount: "১২,০০০ টাকা", share: "২৪%" },
+    {
+        category: "সেমাই, চিনি ও খাদ্যসামগ্রী",
+        amount: "৮,০০০ টাকা",
+        share: "১৬%",
+    },
+    { category: "প্যাকেজিং ও বিতরণ সামগ্রী", amount: "২,৫০০ টাকা", share: "৫%" },
+    { category: "পরিবহন ও সরবরাহ ব্যয়", amount: "৩,৫০০ টাকা", share: "৭%" },
+    { category: "অন্যান্য ও জরুরি ব্যয়", amount: "৪,০০০ টাকা", share: "৮%" },
+];
+
+const accountabilityItems = [
+    "উপকারভোগীদের নাম, বয়স ও প্রকৃত প্রয়োজন অনুযায়ী তালিকা সংরক্ষণ।",
+    "ক্রয়কৃত প্রতিটি পণ্য ও আনুষঙ্গিক ব্যয়ের রসিদ সংগ্রহ ও নথিভুক্তকরণ।",
+    "বিতরণকৃত পোশাক, কম্বল ও খাদ্যসামগ্রীর সুনির্দিষ্ট হিসাব রাখা।",
+    "বিতরণ কার্যক্রম শেষে একটি সংক্ষিপ্ত মূল্যায়ন প্রতিবেদন তৈরি।",
+    "অনুমোদিত বাজেটের সঙ্গে প্রকৃত ব্যয়ের তুলনা করে আর্থিক হিসাব সংরক্ষণ।",
+];
+---
+
+<ProjectLayout title={pageTitle} description={pageDescription}>
+    <article>
+        <!-- Hero Header -->
+        <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-16 md:py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 text-emerald-100 text-sm font-medium px-3.5 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    প্রকল্প প্রস্তাবনা • পরিকল্পনাধীন
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-5">
+                    শীতবস্ত্র ও ঈদ উপহার বিতরণ
+                </h1>
+                <p class="text-emerald-100 text-lg md:text-xl leading-relaxed max-w-2xl">
+                    শীতের তীব্রতায় সুবিধাবঞ্চিত শিশুদের উষ্ণতা ও সুরক্ষা নিশ্চিতকরণ এবং
+                    ঈদের আনন্দে তাদের সমভাবে অংশীদার করতে আমাদের মৌসুমি মানবিক
+                    সহায়তা উদ্যোগ।
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-4xl mx-auto px-6 -mt-8 pb-20">
+            <!-- Project Metadata Card -->
+            <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 md:p-8 mb-12">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-700 mb-5">
+                    প্রকল্পের সংক্ষিপ্ত পরিচিতি
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {projectMeta.map((item) => (
+                        <div class="border-l-2 border-emerald-600/30 pl-4">
+                            <p class="text-xs text-slate-500 mb-1">
+                                {item.label}
+                            </p>
+                            <p
+                                class={`font-semibold ${
+                                    item.highlight
+                                        ? "text-amber-700 bg-amber-50 inline-block px-2.5 py-0.5 rounded-md text-sm border border-amber-200"
+                                        : "text-slate-900"
+                                }`}
+                            >
+                                {item.value}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Article Body -->
+            <div class="space-y-12 leading-relaxed text-[1.0625rem]">
+                <!-- Section 1: Background -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ১
+                        </span>
+                        প্রকল্পের পটভূমি
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            শীতকাল এবং ঈদ—দুটি সময়ই সমাজের সুবিধাবঞ্চিত পরিবারগুলোর
+                            জন্য বিশেষ চ্যালেঞ্জ ও মানসিক চাপ নিয়ে আসে। শীতকালে
+                            পর্যাপ্ত গরম পোশাক ও কম্বলের অভাবে দরিদ্র পরিবারের শিশুরা
+                            ঠান্ডাজনিত অসুস্থতা এবং শারীরিক কষ্টের ঝুঁকিতে থাকে।
+                            অন্যদিকে, ঈদের সময় নতুন পোশাক ও বিশেষ খাবারের সামর্থ্য
+                            না থাকায় অনেক শিশু উৎসবের আনন্দ ও সামাজিক সম্প্রীতি থেকে
+                            বঞ্চিত হয়।
+                        </p>
+                        <p>
+                            বিশেষ করে নিম্নআয়ের পরিবার, পথশিশু, এতিম এবং অসহায়
+                            পরিবারের শিশুদের জন্য এই সময়গুলোতে সামান্য সহায়তাও অনেক
+                            বড় আনন্দ, আত্মবিশ্বাস ও স্বস্তির কারণ হতে পারে। একটি উষ্ণ
+                            পোশাক কিংবা এক সেট নতুন জামা শুধু শারীরিক প্রয়োজনই মেটায়
+                            না, বরং শিশুকে সমাজে সমমর্যাদার অনুভূতি দেয়।
+                        </p>
+                        <p>
+                            এই বাস্তবতা বিবেচনায় সুবিধাবঞ্চিত শিশুদের পাশে দাঁড়ানোর
+                            লক্ষ্যে “শীতবস্ত্র ও ঈদ উপহার বিতরণ” প্রকল্পটি গ্রহণের
+                            পরিকল্পনা করা হয়েছে। প্রকল্পের আওতায় শীতকালে শিশুদের জন্য
+                            গরম পোশাক ও কম্বল এবং ঈদ উপলক্ষে নতুন জামাকাপড় ও
+                            সেমাই-চিনির মতো উৎসবকালীন উপহার বিতরণ করা হবে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 2: Objectives -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ২
+                        </span>
+                        প্রকল্পের মূল উদ্দেশ্য
+                    </h2>
+                    <p class="text-slate-700 mb-5">
+                        এই প্রকল্পের প্রধান উদ্দেশ্য হলো মৌসুমি দুর্ভোগের সময় অসহায়
+                        শিশুদের সুরক্ষা নিশ্চিত করা এবং উৎসবের আনন্দ সবার মাঝে
+                        সমানভাবে ভাগ করে নেওয়া।
+                    </p>
+                    <ul class="space-y-3 text-slate-700">
+                        {[
+                            "শীতকালে অসহায় ও সুবিধাবঞ্চিত শিশুদের ঠান্ডা থেকে সুরক্ষার জন্য গরম পোশাক ও কম্বল সরবরাহ করা।",
+                            "ঈদ উপলক্ষে দরিদ্র পরিবারের শিশুদের নতুন পোশাক উপহার দেওয়া।",
+                            "ঈদের আনন্দ ভাগ করে নিতে শিশুদের মাঝে সেমাই, চিনি ও অন্যান্য প্রয়োজনীয় খাদ্যসামগ্রী বিতরণ করা।",
+                            "মৌসুমি দুর্ভোগ ও উৎসবকালীন আর্থিক চাপের সময় অসহায় পরিবারগুলোর পাশে দাঁড়ানো।",
+                            "শিশুদের মধ্যে সামাজিক অন্তর্ভুক্তি, সহমর্মিতা ও উৎসবের আনন্দ নিশ্চিত করতে সহায়তা করা।",
+                        ].map((item) => (
+                            <li class="flex items-start gap-3">
+                                <svg
+                                    class="w-5 h-5 text-emerald-600 shrink-0 mt-1"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M5 13l4 4L19 7"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 3: Main Activities -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৩
+                        </span>
+                        প্রকল্পের প্রধান কার্যক্রম
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        সুশৃঙ্খল ও মর্যাদাপূর্ণ সহায়তা নিশ্চিত করতে প্রকল্পটি নিচের তিনটি
+                        প্রধান কার্যক্রমের মাধ্যমে বাস্তবায়ন করা হবে:
+                    </p>
+                    <div class="grid grid-cols-1 gap-5">
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-3">
+                                ক. শীতবস্ত্র বিতরণ
+                            </h3>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    সুবিধাবঞ্চিত শিশুদের জন্য গরম জামা, সোয়েটার ও
+                                    অন্যান্য শীতের পোশাক সংগ্রহ।
+                                </li>
+                                <li>
+                                    অতিরিক্ত শীতপ্রবণ এলাকায় প্রয়োজন অনুযায়ী মানসম্মত
+                                    কম্বল বিতরণ।
+                                </li>
+                                <li>
+                                    শিশুদের বয়স ও শারীরিক গঠন অনুযায়ী পোশাকের সঠিক
+                                    আকার নির্বাচন।
+                                </li>
+                                <li>
+                                    স্থানীয় স্বেচ্ছাসেবকদের সহায়তায় প্রকৃত প্রয়োজন
+                                    রয়েছে এমন পরিবার শনাক্ত করা।
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-3">
+                                খ. ঈদ উপহার বিতরণ
+                            </h3>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    সুবিধাবঞ্চিত শিশুদের জন্য নতুন ও আকর্ষণীয় জামাকাপড়
+                                    সংগ্রহ ও বিতরণ।
+                                </li>
+                                <li>
+                                    ঈদ উপলক্ষে সেমাই, চিনি এবং অন্যান্য উপযোগী
+                                    খাদ্যসামগ্রীর ছোট প্যাকেট তৈরি।
+                                </li>
+                                <li>
+                                    উপহার বিতরণের ক্ষেত্রে শিশুদের বয়স ও পরিবারের
+                                    সদস্যসংখ্যা বিবেচনা করা।
+                                </li>
+                                <li>
+                                    বিতরণ কার্যক্রমে শিশুদের মর্যাদা ও ব্যক্তিগত
+                                    গোপনীয়তা বজায় রাখা।
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-3">
+                                গ. উপকারভোগী নির্বাচন ও বিতরণ ব্যবস্থাপনা
+                            </h3>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    স্থানীয় পর্যায়ে অসহায় ও নিম্নআয়ের পরিবার চিহ্নিত
+                                    করা।
+                                </li>
+                                <li>
+                                    শিশুদের প্রকৃত প্রয়োজন যাচাই করে একটি স্বচ্ছ
+                                    উপকারভোগী তালিকা তৈরি করা।
+                                </li>
+                                <li>
+                                    একই পরিবার যেন অপ্রয়োজনীয়ভাবে একাধিকবার সুবিধা
+                                    না পায়, সে বিষয়ে নজর রাখা।
+                                </li>
+                                <li>
+                                    বিতরণ কার্যক্রমের স্বচ্ছতা নিশ্চিত করতে প্রয়োজনীয়
+                                    নথি ও রসিদ সংরক্ষণ করা।
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Beneficiaries -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৪
+                        </span>
+                        সম্ভাব্য উপকারভোগী
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের প্রথম ধাপে মাঠপর্যায়ের জরিপ ও বাস্তব প্রয়োজন
+                        যাচাইয়ের মাধ্যমে উপকারভোগীর চূড়ান্ত সংখ্যা নির্ধারণ করা হবে।
+                        প্রাথমিকভাবে নিম্নোক্ত জনগোষ্ঠীকে অগ্রাধিকার দেওয়া হবে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {[
+                            "নিম্নআয়ের পরিবারের শিশু।",
+                            "এতিম ও অভিভাবকহীন শিশু।",
+                            "পথশিশু ও সুবিধাবঞ্চিত শিশু।",
+                            "অসচ্ছল ও ঝুঁকিপূর্ণ পরিবারের সদস্যরা।",
+                        ].map((item) => (
+                            <li class="flex items-center gap-2.5 bg-emerald-50/70 border border-emerald-100 rounded-lg px-4 py-3 text-sm font-medium text-emerald-950">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-600 italic border-l-4 border-emerald-600 pl-4 py-1">
+                        উপকারভোগীর চূড়ান্ত সংখ্যা এবং তালিকা মাঠপর্যায়ে জরিপ ও
+                        প্রয়োজন যাচাইয়ের পর স্বচ্ছ প্রক্রিয়ায় নির্ধারণ করা হবে।
+                    </p>
+                </section>
+
+                <!-- Section 5: Budget -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৫
+                        </span>
+                        প্রকল্পের প্রস্তাবিত বাজেট
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পের জন্য মোট <strong>৫০,০০০ টাকা</strong> অনুমোদিত
+                        হয়েছে। বাজেটটি শীতকালীন সহায়তা এবং ঈদ উপহার—এই দুই
+                        কার্যক্রমের মধ্যে সুষমভাবে ভাগ করে প্রাথমিকভাবে নির্ধারণ করা
+                        হয়েছে:
+                    </p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-sm">
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200">
+                                        ব্যয়ের খাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-center">
+                                        অনুপাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-right">
+                                        বরাদ্দ
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                {budgetItems.map((row) => (
+                                    <tr class="hover:bg-slate-50/80 transition-colors">
+                                        <td class="py-3.5 px-5">
+                                            {row.category}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-center text-sm text-slate-500">
+                                            {row.share}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-right font-medium">
+                                            {row.amount}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                    <td class="py-4 px-5" colspan="2">
+                                        সর্বমোট
+                                    </td>
+                                    <td class="py-4 px-5 text-right text-lg">
+                                        ৫০,০০০ টাকা
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-lg p-3.5">
+                        <strong>দ্রষ্টব্য:</strong> এটি অনুমোদিত বাজেটের একটি
+                        প্রস্তাবিত খাতভিত্তিক বিভাজন। বাজারদর, উপকারভোগীর সংখ্যা এবং
+                        মৌসুমি চাহিদা অনুযায়ী প্রকৃত ব্যয়ের খাতগুলো প্রয়োজনমতো সমন্বয়
+                        করা হতে পারে।
+                    </p>
+                </section>
+
+                <!-- Section 6: Implementation Plan -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৬
+                        </span>
+                        বাস্তবায়ন পরিকল্পনা
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        মৌসুম ও উৎসবের সময়সীমা বিবেচনায় প্রকল্পটি দুটি পৃথক পর্যায়ে
+                        বাস্তবায়নের পরিকল্পনা করা হয়েছে:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/70">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="shrink-0 w-9 h-9 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                                    ০১
+                                </span>
+                                <h3 class="font-bold text-slate-900">
+                                    প্রথম পর্যায়: শীতবস্ত্র বিতরণ
+                                </h3>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    শীতকাল শুরু হওয়ার আগে সম্ভাব্য উপকারভোগী পরিবার
+                                    চিহ্নিত করা।
+                                </li>
+                                <li>
+                                    স্থানীয় বাজার থেকে মানসম্মত ও শিশুদের উপযোগী
+                                    শীতবস্ত্র সংগ্রহ করা।
+                                </li>
+                                <li>প্রয়োজন অনুযায়ী পোশাক ও কম্বল বিতরণ করা।</li>
+                                <li>
+                                    বিতরণ শেষে প্রাপকদের তালিকা ও ব্যয়ের হিসাব
+                                    সংরক্ষণ করা।
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/70">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="shrink-0 w-9 h-9 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                                    ০২
+                                </span>
+                                <h3 class="font-bold text-slate-900">
+                                    দ্বিতীয় পর্যায়: ঈদ উপহার বিতরণ
+                                </h3>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    ঈদের আগে উপকারভোগীদের তালিকা পুনরায় যাচাই
+                                    করা।
+                                </li>
+                                <li>
+                                    শিশুদের উপযোগী নতুন পোশাক ও খাদ্যসামগ্রী সংগ্রহ
+                                    করা।
+                                </li>
+                                <li>
+                                    উপহারগুলো পৃথক ও পরিচ্ছন্ন প্যাকেটে প্রস্তুত করা।
+                                </li>
+                                <li>
+                                    ঈদের আগে নির্ধারিত স্থানে বা প্রয়োজন অনুযায়ী
+                                    পরিবারগুলোর কাছে উপহার পৌঁছে দেওয়া।
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7: Expected Outcomes -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৭
+                        </span>
+                        প্রত্যাশিত ফলাফল
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পটি সফলভাবে বাস্তবায়িত হলে সংশ্লিষ্ট এলাকায় নিম্নোক্ত
+                        ইতিবাচক ফলাফল প্রত্যাশা করা হচ্ছে:
+                    </p>
+                    <ul class="space-y-2.5 text-slate-700 list-disc list-inside">
+                        <li>
+                            সুবিধাবঞ্চিত শিশুরা শীতকালে গরম পোশাক ও কম্বল ব্যবহারের
+                            সুযোগ পাবে।
+                        </li>
+                        <li>
+                            শীতজনিত কষ্ট ও ঠান্ডার সংস্পর্শে থাকার ঝুঁকি কিছুটা কমবে।
+                        </li>
+                        <li>
+                            ঈদ উপলক্ষে অসচ্ছল পরিবারের শিশুরা নতুন পোশাক ও খাবার
+                            পাবে।
+                        </li>
+                        <li>
+                            শিশুদের মধ্যে উৎসবের আনন্দ ভাগ করে নেওয়ার সুযোগ তৈরি
+                            হবে।
+                        </li>
+                        <li>
+                            স্থানীয় পর্যায়ে মানবিক সহায়তা ও সামাজিক সহযোগিতার
+                            পরিবেশ শক্তিশালী হবে।
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Monitoring & Accountability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৮
+                        </span>
+                        পর্যবেক্ষণ ও জবাবদিহিতা
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের প্রতিটি পর্যায়ে স্বচ্ছতা ও জবাবদিহিতা নিশ্চিত করতে
+                        নিম্নলিখিত ব্যবস্থা গ্রহণ করা হবে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-700">
+                        {accountabilityItems.map((item) => (
+                            <li class="flex items-start gap-2.5 bg-slate-50 border border-slate-200/70 rounded-lg px-4 py-3 text-sm text-slate-800">
+                                <svg
+                                    class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12l2 2 4-4"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 9: Conclusion -->
+                <section class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white rounded-2xl p-8 md:p-12 shadow-md">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-700 text-emerald-100 text-base font-bold">
+                            ৯
+                        </span>
+                        উপসংহার
+                    </h2>
+                    <div class="space-y-4 text-emerald-50/95 leading-relaxed">
+                        <p>
+                            শীতবস্ত্র ও ঈদ উপহার বিতরণ প্রকল্পটি কেবল কিছু পোশাক বা
+                            খাদ্যসামগ্রী বিতরণের উদ্যোগ নয়; এটি সুবিধাবঞ্চিত শিশুদের
+                            প্রতি সহমর্মিতা প্রকাশ এবং তাদের জীবনে সামান্য আনন্দ,
+                            উষ্ণতা ও স্বস্তি পৌঁছে দেওয়ার একটি আন্তরিক প্রচেষ্টা।
+                        </p>
+                        <p>
+                            ৫০,০০০ টাকার অনুমোদিত বাজেটের যথাযথ ব্যবহার এবং সঠিক
+                            উপকারভোগী নির্বাচনের মাধ্যমে প্রকল্পটি সীমিত পরিসরেও
+                            অর্থবহ ও মানবিক ভূমিকা রাখতে পারবে। আমরা আশা করি, এই
+                            উদ্যোগের মাধ্যমে শীতের কষ্ট লাঘব এবং ঈদের আনন্দ ভাগ করে
+                            নেওয়ার সুন্দর সুযোগ তৈরি হবে।
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </article>
+</ProjectLayout>

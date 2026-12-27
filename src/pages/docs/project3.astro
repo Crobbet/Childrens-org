@@ -1,0 +1,528 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const pageTitle = "প্রকল্প প্রস্তাবনা: পুষ্টি ও খাদ্য সহায়তা (এক বেলা খাবার)";
+const pageDescription =
+    "সুবিধাবঞ্চিত শিশুদের স্বাস্থ্যকর বৃদ্ধি, পুষ্টি ও খাদ্য নিরাপত্তা নিশ্চিতকরণে আমাদের এক বেলা পুষ্টিকর খাবার ও মৌসুমি ফলমূল বিতরণ প্রকল্পের বিস্তারিত প্রস্তাবনা।";
+
+const projectMeta = [
+    { label: "প্রকল্পের ধরন", value: "স্বাস্থ্য, পুষ্টি ও সামাজিক কল্যাণ" },
+    { label: "বিভাগ", value: "স্বাস্থ্য ও পুষ্টি" },
+    { label: "প্রকল্পের অবস্থা", value: "সম্পন্ন", highlight: true },
+    { label: "সম্ভাব্য উপকারভোগী", value: "নির্ধারণ করা হবে" },
+    { label: "প্রস্তাবিত বাজেট", value: "৫৫,০০০ টাকা" },
+    { label: "বাস্তবায়নকারী সংস্থা", value: "Children &s Oraganization" },
+];
+
+const budgetItems = [
+    {
+        category: "রান্না করা খাবারের উপকরণ",
+        amount: "২৫,০০০ টাকা",
+        share: "৪৫.৫%",
+    },
+    { category: "মৌসুমি ফলমূল", amount: "৮,০০০ টাকা", share: "১৪.৫%" },
+    { category: "রান্না ও খাদ্য প্রস্তুতকরণ", amount: "৬,০০০ টাকা", share: "১০.৯%" },
+    {
+        category: "খাবার প্যাকেজিং ও পরিবেশন",
+        amount: "৪,০০০ টাকা",
+        share: "৭.৩%",
+    },
+    {
+        category: "পরিবহন ও বিতরণ ব্যবস্থাপনা",
+        amount: "৫,০০০ টাকা",
+        share: "৯.১%",
+    },
+    {
+        category: "নিরাপদ পানি ও পরিচ্ছন্নতা সামগ্রী",
+        amount: "২,০০০ টাকা",
+        share: "৩.৬%",
+    },
+    { category: "অন্যান্য আনুষঙ্গিক ব্যয়", amount: "৫,০০০ টাকা", share: "৯.১%" },
+];
+
+const phases = [
+    {
+        step: "০১",
+        title: "প্রথম পর্যায়: চাহিদা যাচাই ও পরিকল্পনা",
+        desc: "প্রকল্প এলাকার সুবিধাবঞ্চিত শিশুদের খাদ্য ও পুষ্টি পরিস্থিতি পর্যবেক্ষণ এবং সম্ভাব্য উপকারভোগী চিহ্নিত করা হবে। পাশাপাশি নিরাপদ খাদ্য বিতরণের জন্য উপযুক্ত স্থান ও সুবিধাজনক সময় নির্ধারণ করা হবে।",
+    },
+    {
+        step: "০২",
+        title: "দ্বিতীয় পর্যায়: খাদ্য তালিকা ও সরবরাহ প্রস্তুতি",
+        desc: "নির্ধারিত বাজেট ও স্থানীয় বাজারদর বিবেচনায় একটি সুষম ও পুষ্টিকর খাদ্য তালিকা তৈরি করা হবে। মানসম্মত খাদ্য উপকরণ সংগ্রহ, মৌসুমি ফলমূল নির্বাচন এবং স্বাস্থ্যসম্মত রান্নার ব্যবস্থা সম্পন্ন করা হবে।",
+    },
+    {
+        step: "০৩",
+        title: "তৃতীয় পর্যায়: খাদ্য প্রস্তুতি ও বিতরণ",
+        desc: "নির্ধারিত সময়ে পরিচ্ছন্ন ও স্বাস্থ্যসম্মত পরিবেশে খাবার প্রস্তুত করে নির্বাচিত শিশুদের মাঝে সুশৃঙ্খলভাবে বিতরণ করা হবে। প্রথম পর্যায়ে সপ্তাহে অন্তত একদিন অথবা বাজেট অনুযায়ী নির্ধারিত বিশেষ দিনে এই কার্যক্রম পরিচালিত হবে।",
+    },
+    {
+        step: "০৪",
+        title: "চতুর্থ পর্যায়: পর্যবেক্ষণ ও মূল্যায়ন",
+        desc: "খাদ্য বিতরণের সংখ্যা, উপকারভোগীর উপস্থিতি, খাবারের মান এবং প্রকৃত ব্যয়ের হিসাব সুশৃঙ্খলভাবে সংরক্ষণ করা হবে। পরবর্তী ধাপের কার্যক্রমের মান উন্নয়নের জন্য এসব তথ্য নিবিড়ভাবে পর্যালোচনা করা হবে।",
+    },
+];
+---
+
+<ProjectLayout description="{pageDescription}" title="{pageTitle}">
+    <article>
+        <!-- Hero Header -->
+        <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-16 md:py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 text-emerald-100 text-sm font-medium px-3.5 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    প্রকল্প প্রস্তাবনা • পরিকল্পনাধীন
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-5">
+                    পুষ্টি ও খাদ্য সহায়তা (এক বেলা খাবার)
+                </h1>
+                <p class="text-emerald-100 text-lg md:text-xl leading-relaxed max-w-2xl">
+                    সুবিধাবঞ্চিত শিশুদের সুস্বাস্থ্য, স্বাভাবিক শারীরিক বৃদ্ধি এবং মানসিক
+                    বিকাশের জন্য স্বাস্থ্যসম্মত এক বেলা পুষ্টিকর খাবার ও মৌসুমি ফলমূল
+                    নিশ্চিতকরণের একটি মানবিক উদ্যোগ।
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-4xl mx-auto px-6 -mt-8 pb-20">
+            <!-- Project Metadata Card -->
+            <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 md:p-8 mb-12">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-700 mb-5">
+                    প্রকল্পের সংক্ষিপ্ত পরিচিতি
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {projectMeta.map((item) => (
+                        <div class="border-l-2 border-emerald-600/30 pl-4">
+                            <p class="text-xs text-slate-500 mb-1">
+                                {item.label}
+                            </p>
+                            <p
+                                class={`font-semibold ${
+                                    item.highlight
+                                        ? "text-amber-700 bg-amber-50 inline-block px-2.5 py-0.5 rounded-md text-sm border border-amber-200"
+                                        : "text-slate-900"
+                                }`}
+                            >
+                                {item.value}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Article Body -->
+            <div class="space-y-12 leading-relaxed text-[1.0625rem]">
+                <!-- Section 1: Background -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ১
+                        </span>
+                        প্রকল্পের পটভূমি
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            সুস্বাস্থ্য ও স্বাভাবিক শারীরিক বিকাশের জন্য পুষ্টিকর খাবার
+                            অত্যন্ত গুরুত্বপূর্ণ। বিশেষ করে শিশুদের বেড়ে ওঠা, রোগ
+                            প্রতিরোধ ক্ষমতা তৈরি, শারীরিক সক্ষমতা এবং মানসিক
+                            বিকাশের জন্য সুষম খাদ্যের কোনো বিকল্প নেই। কিন্তু আর্থিক
+                            অসচ্ছলতা ও খাদ্য নিরাপত্তাহীনতার কারণে আমাদের সমাজের
+                            অনেক সুবিধাবঞ্চিত শিশু প্রতিদিন পর্যাপ্ত ও পুষ্টিকর খাবার
+                            গ্রহণ করতে পারে না।
+                        </p>
+                        <p>
+                            পথশিশু, নিম্ন আয়ের পরিবারের সন্তান এবং ছিন্নমূল শিশুদের
+                            একটি বড় অংশ অনিয়মিত খাদ্যাভ্যাস ও দীর্ঘমেয়াদি অপুষ্টির
+                            ঝুঁকিতে থাকে। অনেক সময় তাদের দৈনন্দিন খাবারে প্রয়োজনীয়
+                            প্রোটিন, ভিটামিন ও খনিজ উপাদানের মারাত্মক অভাব দেখা
+                            যায়। এর ফলে শিশুদের স্বাভাবিক বৃদ্ধি ব্যাহত হওয়ার
+                            পাশাপাশি তাদের পড়াশোনায় মনোযোগ ও দৈনন্দিন কর্মকাণ্ডেও
+                            নেতিবাচক প্রভাব পড়ে।
+                        </p>
+                        <p>
+                            এই বাস্তবতা বিবেচনায় সুবিধাবঞ্চিত শিশুদের জন্য একটি সীমিত
+                            পরিসরের পুষ্টি ও খাদ্য সহায়তা কার্যক্রম গ্রহণের পরিকল্পনা
+                            করা হয়েছে। এই উদ্যোগের আওতায় সপ্তাহে অন্তত একদিন অথবা
+                            বিশেষ দিবসগুলোতে শিশুদের মাঝে স্বাস্থ্যসম্মতভাবে প্রস্তুত করা
+                            রান্না করা খাবার ও মৌসুমি ফলমূল বিতরণ করা হবে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 2: Objectives -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ২
+                        </span>
+                        প্রকল্পের মূল উদ্দেশ্য
+                    </h2>
+                    <p class="text-slate-700 mb-5">
+                        এই প্রকল্পের প্রধান উদ্দেশ্য হলো সুবিধাবঞ্চিত ও ঝুঁকিপূর্ণ শিশুদের
+                        মাঝে সুষম ও পুষ্টিকর খাবার সরবরাহের মাধ্যমে তাদের সাময়িক
+                        খাদ্য নিরাপত্তা ও সামগ্রিক পুষ্টি পরিস্থিতির উন্নয়নে ইতিবাচক
+                        সহায়তা প্রদান করা।
+                    </p>
+                    <h3 class="font-semibold text-slate-900 mb-3">
+                        নির্দিষ্ট উদ্দেশ্যসমূহ:
+                    </h3>
+                    <ul class="space-y-3 text-slate-700">
+                        {[
+                            "সুবিধাবঞ্চিত শিশুদের মাঝে নিয়মিত বিরতিতে পুষ্টিকর রান্না করা খাবার বিতরণ।",
+                            "শিশুদের খাদ্যতালিকায় প্রয়োজনীয় প্রোটিন, ভিটামিন ও পুষ্টি উপাদানের অন্তর্ভুক্তি উৎসাহিত করা।",
+                            "মৌসুমি ফলমূল ও পুষ্টিকর খাবারের গুরুত্ব সম্পর্কে শিশুদের মাঝে সচেতনতা তৈরি।",
+                            "খাদ্য নিরাপত্তাহীনতায় থাকা শিশুদের সাময়িক ও কার্যকর খাদ্য সহায়তা প্রদান।",
+                            "শিশুদের পরিচ্ছন্নতা ও স্বাস্থ্যকর খাদ্যাভ্যাস সম্পর্কে প্রাথমিক ধারণা দেওয়া।",
+                            "স্থানীয় পর্যায়ে শিশুদের পুষ্টি ও খাদ্য অধিকার সম্পর্কে সামাজিক সচেতনতা বৃদ্ধি করা।",
+                        ].map((item) => (
+                            <li class="flex items-start gap-3">
+                                <svg
+                                    class="w-5 h-5 text-emerald-600 shrink-0 mt-1"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M5 13l4 4L19 7"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 3: Activities -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৩
+                        </span>
+                        প্রকল্পের আওতাভুক্ত কার্যক্রম
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        খাদ্যের গুণগত মান ও সর্বোচ্চ উপযোগিতা নিশ্চিত করতে প্রকল্পটি
+                        নিচের পাঁচটি প্রধান কার্যক্রমের মাধ্যমে বাস্তবায়নের পরিকল্পনা
+                        করা হয়েছে:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ক. পুষ্টিকর রান্না করা খাবার বিতরণ
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                নির্ধারিত দিনে সুবিধাবঞ্চিত শিশুদের মাঝে টাটকা ও
+                                রান্না করা খাবার বিতরণ করা হবে। খাবারের তালিকায়
+                                ভাত, ডাল, সবজি, ডিম অথবা অন্যান্য সহজলভ্য পুষ্টিকর
+                                খাবার অন্তর্ভুক্ত করার পরিকল্পনা রয়েছে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                খ. মৌসুমি ফলমূল বিতরণ
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                প্রতিটি খাদ্য বিতরণ কার্যক্রমে সম্ভব হলে মৌসুমি ফলমূল
+                                অন্তর্ভুক্ত করা হবে। কলা, পেয়ারা, পেঁপে ও অন্যান্য
+                                সহজলভ্য ফলের মাধ্যমে শিশুদের প্রয়োজনীয় ভিটামিন ও
+                                খনিজ উপাদান গ্রহণে উৎসাহিত করা হবে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                গ. বিশেষ দিবসে খাদ্য সহায়তা
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                ঈদ, শিশু দিবস এবং অন্যান্য সামাজিক ও মানবিকভাবে
+                                গুরুত্বপূর্ণ উপলক্ষে বিশেষ খাদ্য বিতরণ কার্যক্রম পরিচালনা
+                                করা হবে। এসব উদ্যোগের মাধ্যমে আরও বেশি সুবিধাবঞ্চিত
+                                শিশুর কাছে সহায়তা পৌঁছে দেওয়ার চেষ্টা থাকবে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ঘ. স্বাস্থ্যসম্মত খাদ্য প্রস্তুতি ও বিতরণ
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                খাবার প্রস্তুত ও বিতরণের প্রতিটি ধাপে পরিচ্ছন্নতা এবং
+                                নিরাপদ খাদ্য ব্যবস্থাপনাকে সর্বোচ্চ গুরুত্ব দেওয়া হবে।
+                                পরিষ্কার পানি, নিরাপদ রান্নার পরিবেশ এবং
+                                স্বাস্থ্যসম্মত প্যাকেজিং নিশ্চিত করা হবে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80 md:col-span-2">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ঙ. পুষ্টি সচেতনতামূলক কার্যক্রম
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                খাবার বিতরণের পাশাপাশি শিশুদের সহজ ও আনন্দদায়ক
+                                ভাষায় সুষম খাদ্য, খাওয়ার আগে হাত ধোয়া, ব্যক্তিগত
+                                পরিচ্ছন্নতা এবং স্বাস্থ্যকর খাদ্যাভ্যাস সম্পর্কে প্রাথমিক
+                                ধারণা দেওয়া হবে।
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Beneficiaries -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৪
+                        </span>
+                        সম্ভাব্য উপকারভোগী
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের দ্বিতীয় ধাপে মাঠপর্যায়ের জরিপের মাধ্যমে উপকারভোগীর
+                        সুনির্দিষ্ট সংখ্যা ও খাদ্য বিতরণের স্থান নির্ধারণ করা হবে।
+                        প্রাথমিকভাবে নিম্নোক্ত শিশুদের সর্বোচ্চ অগ্রাধিকার দেওয়ার
+                        পরিকল্পনা রয়েছে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {[
+                            "পথশিশু ও ছিন্নমূল শিশু।",
+                            "নিম্ন আয়ের পরিবারের শিশু।",
+                            "নিয়মিত পর্যাপ্ত খাবার পায় না এমন সুবিধাবঞ্চিত শিশু।",
+                            "ঝুঁকিপূর্ণ ও খাদ্য নিরাপত্তাহীন পরিবার থেকে আসা শিশু।",
+                            "বিশেষ সহায়তার প্রয়োজন রয়েছে এমন শিশু।",
+                        ].map((item) => (
+                            <li class="flex items-center gap-2.5 bg-emerald-50/70 border border-emerald-100 rounded-lg px-4 py-3 text-sm font-medium text-emerald-950">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-600 italic border-l-4 border-emerald-600 pl-4 py-1">
+                        স্থানীয় পর্যায়ে জরিপ ও প্রয়োজন যাচাইয়ের মাধ্যমে উপকারভোগী
+                        নির্বাচন করা হবে। শিশুদের প্রকৃত খাদ্য চাহিদা ও আর্থিক
+                        পরিস্থিতি বিবেচনায় স্বচ্ছতার সাথে সহায়তা প্রদান করা হবে।
+                    </p>
+                </section>
+
+                <!-- Section 5: Budget -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৫
+                        </span>
+                        প্রস্তাবিত বাজেট
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পটির জন্য প্রাথমিকভাবে <strong>৫৫,০০০ টাকা</strong>{" "}
+                        বরাদ্দের প্রস্তাব করা হয়েছে। সীমিত বাজেটের কারণে প্রথম
+                        পর্যায়ে ছোট পরিসরে এবং পরিকল্পিতভাবে খাদ্য বিতরণ কার্যক্রম
+                        পরিচালনার উদ্যোগ নেওয়া হবে:
+                    </p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-sm">
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200">
+                                        ব্যয়ের খাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-center">
+                                        অনুপাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-right">
+                                        সম্ভাব্য বরাদ্দ
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                {budgetItems.map((row) => (
+                                    <tr class="hover:bg-slate-50/80 transition-colors">
+                                        <td class="py-3.5 px-5">
+                                            {row.category}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-center text-sm text-slate-500">
+                                            {row.share}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-right font-medium">
+                                            {row.amount}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                    <td class="py-4 px-5" colspan="2">
+                                        সর্বমোট
+                                    </td>
+                                    <td class="py-4 px-5 text-right text-lg">
+                                        ৫৫,০০০ টাকা
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-lg p-3.5">
+                        <strong>দ্রষ্টব্য:</strong> বাজেটটি সীমিত ও প্রাথমিক বরাদ্দের
+                        ভিত্তিতে প্রস্তুত করা হয়েছে। উপকারভোগীর সংখ্যা, খাবারের
+                        পরিমাণ, স্থানীয় বাজারদর এবং বিতরণের দিনের সংখ্যার ওপর
+                        নির্ভর করে কার্যক্রমের পরিধি নির্ধারণ করা হবে।
+                    </p>
+                </section>
+
+                <!-- Section 6: Implementation Plan -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৬
+                        </span>
+                        বাস্তবায়ন পরিকল্পনা
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        খাদ্য নিরাপত্তা ও সুষ্ঠু বিতরণ নিশ্চিত করতে প্রকল্পটি নিচের
+                        চারটি পর্যায়ক্রমিক ধাপে বাস্তবায়নের পরিকল্পনা করা হয়েছে:
+                    </p>
+                    <div class="space-y-4">
+                        {phases.map((phase) => (
+                            <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="shrink-0 w-10 h-10 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                                    {phase.step}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 mb-1">
+                                        {phase.title}
+                                    </h3>
+                                    <p class="text-sm text-slate-700">
+                                        {phase.desc}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <!-- Section 7: Expected Outcomes -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৭
+                        </span>
+                        প্রত্যাশিত ফলাফল
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পটি সফলভাবে বাস্তবায়িত হলে সুবিধাবঞ্চিত শিশুদের স্বাস্থ্য ও
+                        খাদ্য নিরাপত্তায় নিম্নোক্ত ইতিবাচক ফলাফল প্রত্যাশা করা হচ্ছে:
+                    </p>
+                    <ul class="space-y-2.5 text-slate-700 list-disc list-inside">
+                        <li>
+                            সুবিধাবঞ্চিত শিশুরা নির্দিষ্ট দিনে পুষ্টিকর ও স্বাস্থ্যসম্মত
+                            খাবার গ্রহণের সুযোগ পাবে।
+                        </li>
+                        <li>
+                            শিশুদের খাদ্যতালিকায় মৌসুমি ফল ও অন্যান্য পুষ্টিকর খাবার
+                            অন্তর্ভুক্ত হবে।
+                        </li>
+                        <li>
+                            স্বাস্থ্যকর খাদ্যাভ্যাস ও পরিচ্ছন্নতা সম্পর্কে শিশুদের সচেতনতা
+                            বৃদ্ধি পাবে।
+                        </li>
+                        <li>
+                            খাদ্য নিরাপত্তাহীনতায় থাকা পরিবারগুলোর শিশু সাময়িক খাদ্য
+                            সহায়তা পাবে।
+                        </li>
+                        <li>
+                            স্থানীয় পর্যায়ে শিশুদের পুষ্টি ও খাদ্য অধিকার সম্পর্কে
+                            সামাজিক সচেতনতা তৈরি হবে।
+                        </li>
+                        <li>
+                            ভবিষ্যতে বৃহত্তর খাদ্য সহায়তা কার্যক্রম পরিচালনার জন্য একটি
+                            প্রাথমিক অভিজ্ঞতা ও কার্যকর কাঠামো তৈরি হবে।
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Monitoring & Accountability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৮
+                        </span>
+                        পর্যবেক্ষণ ও জবাবদিহিতা
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            প্রকল্পের প্রতিটি খাদ্য বিতরণ কার্যক্রমের নির্ভুল তথ্য সংরক্ষণ
+                            করা হবে। বিতরণকৃত খাবারের সংখ্যা, উপকারভোগীর তালিকা,
+                            খাদ্য উপকরণ ক্রয়ের রসিদসহ হিসাব এবং অন্যান্য ব্যয়ের বিবরণ
+                            স্বচ্ছভাবে নথিভুক্ত করা হবে।
+                        </p>
+                        <p>
+                            খাবারের মান ও নিরাপত্তা নিশ্চিত করার জন্য প্রস্তুতকরণ এবং
+                            বিতরণ প্রক্রিয়া সরাসরি পর্যবেক্ষণ করা হবে। এছাড়া প্রকল্প
+                            শেষে একটি সংক্ষিপ্ত মূল্যায়ন প্রতিবেদন তৈরি করা হবে,
+                            যেখানে কার্যক্রমের পরিধি, মোট উপকারভোগী, ব্যয়ের বিবরণ
+                            এবং ভবিষ্যৎ পরিকল্পনা তুলে ধরা হবে।
+                        </p>
+                        <p class="text-sm text-slate-700 bg-emerald-50 border border-emerald-200/70 rounded-lg p-3.5">
+                            <strong>খাদ্য নিরাপত্তা ও বিশেষ সতর্কতা:</strong>{" "}
+                            শিশুদের খাবারে কোনো পরিচিত অ্যালার্জি বা বিশেষ খাদ্যগত
+                            সীমাবদ্ধতা থাকলে তা পূর্বেই বিবেচনায় নেওয়ার ব্যবস্থা
+                            থাকবে, যাতে প্রত্যেক শিশু নিরাপদে খাবার গ্রহণ করতে পারে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 9: Limitations & Future Plans -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৯
+                        </span>
+                        প্রকল্পের সীমাবদ্ধতা ও ভবিষ্যৎ পরিকল্পনা
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            প্রস্তাবিত ৫৫,০০০ টাকার সীমিত বাজেটের মাধ্যমে সব
+                            সুবিধাবঞ্চিত শিশুকে নিয়মিত ও দীর্ঘমেয়াদি খাদ্য সহায়তা
+                            প্রদান করা সম্ভব হবে না। তাই প্রাথমিক পর্যায়ে সবচেয়ে
+                            ঝুঁকিপূর্ণ ও সীমিত সংখ্যক শিশুকে অগ্রাধিকার দিয়ে কার্যক্রমটি
+                            পরিচালনা করা হবে।
+                        </p>
+                        <p>
+                            ভবিষ্যতে অতিরিক্ত অর্থায়ন, প্রাতিষ্ঠানিক সহায়তা ও দাতা
+                            সহযোগিতা পাওয়া গেলে খাদ্য বিতরণের পরিধি বৃদ্ধি,
+                            উপকারভোগীর সংখ্যা সম্প্রসারণ এবং আরও নিয়মিত ও টেকসই
+                            খাদ্য সহায়তা কার্যক্রম চালুর পরিকল্পনা রয়েছে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 10: Conclusion -->
+                <section class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white rounded-2xl p-8 md:p-12 shadow-md">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-700 text-emerald-100 text-base font-bold">
+                            ১০
+                        </span>
+                        উপসংহার
+                    </h2>
+                    <div class="space-y-4 text-emerald-50/95 leading-relaxed mb-8">
+                        <p>
+                            একটি শিশুর সুস্থভাবে বেড়ে ওঠা ও উজ্জ্বল ভবিষ্যৎ গঠনের জন্য
+                            পর্যাপ্ত ও পুষ্টিকর খাবার অপরিহার্য। কিন্তু আর্থিক অসচ্ছলতার
+                            কারণে আমাদের চারপাশের অনেক শিশু প্রতিদিন প্রয়োজনীয়
+                            খাবার গ্রহণের সুযোগ থেকে বঞ্চিত হয়।
+                        </p>
+                        <p>
+                            পুষ্টি ও খাদ্য সহায়তা প্রকল্পের মাধ্যমে আমরা সেই শিশুদের
+                            পাশে দাঁড়াতে চাই, যাদের জন্য এক বেলা পুষ্টিকর খাবারও
+                            অনেক সময় বিশেষ প্রাপ্তি। আমাদের বিশ্বাস, সম্মিলিত মানবিক
+                            উদ্যোগ ও আন্তরিক সহযোগিতার মাধ্যমে শিশুদের খাদ্য নিরাপত্তা
+                            ও পুষ্টি পরিস্থিতির উন্নয়নে ইতিবাচক ভূমিকা রাখা সম্ভব।
+                        </p>
+                    </div>
+                    <blockquote class="border-l-4 border-amber-400 pl-5 py-1 text-lg md:text-xl font-semibold text-amber-100 italic">
+                        “প্রতিটি শিশুর পুষ্টি নিশ্চিত হোক, সুস্থভাবে বেড়ে উঠুক আগামীর
+                        প্রজন্ম।”
+                    </blockquote>
+                </section>
+            </div>
+        </main>
+    </article>
+</ProjectLayout>

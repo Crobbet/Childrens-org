@@ -1,5 +1,6 @@
 ---
 import ArticleLayout from "../../layouts/ArticleLayout.astro";
+import Header from "../../components/Header.astro";
 
 const article = {
     category: "মা ও শিশুর স্বাস্থ্য",
@@ -30,6 +31,7 @@ const relatedArticles = [
 ];
 ---
 
+<Header />
 <ArticleLayout
     category={article.category}
     title={article.title}

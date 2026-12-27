@@ -1,0 +1,523 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const pageTitle = "প্রকল্প প্রস্তাবনা: শিশু সুরক্ষা ও সচেতনতা ক্যাম্পেইন";
+const pageDescription =
+    "বাল্যবিবাহ, শিশুশ্রম প্রতিরোধ এবং নিরাপদ ও অনিরাপদ স্পর্শ বিষয়ে শিশু, অভিভাবক ও স্থানীয় জনগণের মধ্যে সচেতনতা বৃদ্ধি ও প্রাথমিক কাউন্সেলিং প্রকল্প প্রস্তাবনা।";
+
+const projectMeta = [
+    { label: "প্রকল্পের ধরন", value: "শিশু সুরক্ষা" },
+    { label: "প্রকল্পের অবস্থা", value: "সম্পন্ন", highlight: true },
+    { label: "সম্ভাব্য উপকারভোগী", value: "নির্ধারিত হবে (ধাপ ১)" },
+    { label: "প্রকল্পের আওতা", value: "সচেতনতা বৃদ্ধি ও কাউন্সেলিং" },
+    { label: "বাস্তবায়নকারী সংস্থা", value: "Children &s Oraganization" },
+];
+
+const phases = [
+    {
+        step: "০১",
+        title: "প্রথম পর্যায়: প্রস্তুতি ও বিষয়বস্তু তৈরি",
+        items: [
+            "সম্ভাব্য অংশগ্রহণকারী ও লক্ষ্যগোষ্ঠী নির্ধারণ।",
+            "শিশুদের বয়স অনুযায়ী সহজবোধ্য ও সচেতনতামূলক বিষয়বস্তু প্রস্তুত।",
+            "বাল্যবিবাহ, শিশুশ্রম ও ব্যক্তিগত নিরাপত্তা বিষয়ে তথ্যভিত্তিক প্রচারপত্র তৈরি।",
+            "সচেতনতামূলক সেশন পরিচালনার জন্য উপযুক্ত প্রশিক্ষক ও কাউন্সেলর নির্বাচন।",
+        ],
+    },
+    {
+        step: "০২",
+        title: "দ্বিতীয় পর্যায়: সচেতনতামূলক ক্যাম্পেইন",
+        items: [
+            "স্কুল, কমিউনিটি সেন্টার বা স্থানীয় উপযুক্ত স্থানে সচেতনতামূলক সভা আয়োজন।",
+            "শিশুদের জন্য বয়সোপযোগী আলোচনা ও অংশগ্রহণমূলক শিক্ষামূলক কার্যক্রম পরিচালনা।",
+            "অভিভাবকদের জন্য পৃথক ও গোপনীয় সচেতনতামূলক সেশন আয়োজন।",
+            "প্রচারপত্র ও অন্যান্য শিক্ষামূলক উপকরণের মাধ্যমে তথ্য প্রচার।",
+        ],
+    },
+    {
+        step: "০৩",
+        title: "তৃতীয় পর্যায়: প্রাথমিক কাউন্সেলিং",
+        items: [
+            "শিশু ও অভিভাবকদের জন্য প্রাথমিক পরামর্শ সেশনের ব্যবস্থা।",
+            "ব্যক্তিগত উদ্বেগ ও প্রশ্ন শোনার জন্য নিরাপদ ও গোপনীয় পরিবেশ নিশ্চিত করা।",
+            "প্রয়োজন অনুযায়ী উপযুক্ত পেশাদার সহায়তা বা সংশ্লিষ্ট সেবাদানকারী প্রতিষ্ঠানের যোগাযোগের তথ্য জানানো।",
+            "কাউন্সেলিংয়ের ক্ষেত্রে শিশুদের সম্মতি, বয়সোপযোগী যোগাযোগ ও নিরাপত্তাকে অগ্রাধিকার দেওয়া।",
+        ],
+    },
+];
+
+const excludedActivities = [
+    "কোনো শিশু উদ্ধার বা সরাসরি হস্তক্ষেপ অভিযান।",
+    "শিশু নির্যাতন বা বাল্যবিবাহের ঘটনা তদন্ত।",
+    "আইনগত মামলা পরিচালনা বা আইনি প্রতিনিধিত্ব।",
+    "কোনো ব্যক্তি বা প্রতিষ্ঠানের বিরুদ্ধে শাস্তিমূলক ব্যবস্থা গ্রহণ।",
+    "সক্রিয় শিশু সুরক্ষা কেস ম্যানেজমেন্ট।",
+];
+
+const accountabilityItems = [
+    "আয়োজিত সচেতনতামূলক সেশনের সংখ্যা নথিভুক্ত করা হবে।",
+    "অংশগ্রহণকারী শিশু ও অভিভাবকদের সংখ্যা সংরক্ষণ করা হবে।",
+    "সেশনের আগে ও পরে সাধারণ প্রশ্নোত্তর বা প্রতিক্রিয়ার মাধ্যমে সচেতনতার পরিবর্তন মূল্যায়ন করা হবে।",
+    "কাউন্সেলিং সেশনের সামগ্রিক সংখ্যা ও বিষয়ভিত্তিক তথ্য গোপনীয়তা বজায় রেখে সংরক্ষণ করা হবে।",
+    "শিশুদের পরিচয়, ব্যক্তিগত অভিজ্ঞতা বা সংবেদনশীল তথ্য অনুমতি ও যথাযথ সুরক্ষা ছাড়া প্রকাশ করা হবে না।",
+    "প্রকল্প শেষে কার্যক্রম ও অর্জিত ফলাফল নিয়ে একটি সংক্ষিপ্ত প্রতিবেদন প্রস্তুত করা হবে।",
+];
+---
+
+<ProjectLayout title={pageTitle} description={pageDescription}>
+    <article>
+        <!-- Hero Header -->
+        <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-16 md:py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 text-emerald-100 text-sm font-medium px-3.5 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    প্রকল্প প্রস্তাবনা • পরিকল্পনাধীন
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-5">
+                    শিশু সুরক্ষা ও সচেতনতা ক্যাম্পেইন
+                </h1>
+                <p class="text-emerald-100 text-lg md:text-xl leading-relaxed max-w-2xl">
+                    বাল্যবিবাহ ও শিশুশ্রম প্রতিরোধ, নিরাপদ ও অনিরাপদ স্পর্শ বিষয়ে
+                    বয়সোপযোগী শিক্ষা এবং প্রাথমিক কাউন্সেলিংয়ের মাধ্যমে শিশু ও
+                    অভিভাবকদের মাঝে সচেতনতা তৈরির উদ্যোগ।
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-4xl mx-auto px-6 -mt-8 pb-20">
+            <!-- Project Metadata Card -->
+            <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 md:p-8 mb-12">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-700 mb-5">
+                    প্রকল্পের সংক্ষিপ্ত পরিচিতি
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {projectMeta.map((item) => (
+                        <div class="border-l-2 border-emerald-600/30 pl-4">
+                            <p class="text-xs text-slate-500 mb-1">
+                                {item.label}
+                            </p>
+                            <p
+                                class={`font-semibold ${
+                                    item.highlight
+                                        ? "text-amber-700 bg-amber-50 inline-block px-2.5 py-0.5 rounded-md text-sm border border-amber-200"
+                                        : "text-slate-900"
+                                }`}
+                            >
+                                {item.value}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Article Body -->
+            <div class="space-y-12 leading-relaxed text-[1.0625rem]">
+                <!-- Section 1: Background -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ১
+                        </span>
+                        প্রকল্পের পটভূমি
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            শিশুরা সমাজের সবচেয়ে সংবেদনশীল ও সুরক্ষার
+                            প্রয়োজনীয়তাসম্পন্ন জনগোষ্ঠীর একটি অংশ। কিন্তু দারিদ্র্য,
+                            সামাজিক কুসংস্কার, অসচেতনতা এবং পারিবারিক ও সামাজিক
+                            নানা কারণে অনেক শিশু বাল্যবিবাহ, শিশুশ্রম, নির্যাতন ও
+                            অনিরাপদ পরিবেশের ঝুঁকিতে থাকে।
+                        </p>
+                        <p>
+                            অনেক ক্ষেত্রে শিশু ও তাদের অভিভাবকেরা শিশুদের মৌলিক
+                            অধিকার, নিরাপত্তা এবং ঝুঁকিপূর্ণ পরিস্থিতি সম্পর্কে যথেষ্ট
+                            সচেতন নন। বিশেষ করে নিরাপদ ও অনিরাপদ স্পর্শের পার্থক্য,
+                            অনাকাঙ্ক্ষিত আচরণের বিরুদ্ধে কথা বলা এবং প্রয়োজনে বিশ্বস্ত
+                            ব্যক্তির কাছে সাহায্য চাওয়ার বিষয়গুলো সম্পর্কে শিশুদের
+                            উপযুক্ত ও বয়সোপযোগী ধারণা থাকা অত্যন্ত জরুরি।
+                        </p>
+                        <p>
+                            অন্যদিকে, বাল্যবিবাহ ও শিশুশ্রমের দীর্ঘমেয়াদি শারীরিক,
+                            মানসিক ও সামাজিক ক্ষতিকর প্রভাব সম্পর্কে অভিভাবক এবং
+                            স্থানীয় জনগণের মধ্যে সচেতনতা বৃদ্ধি করাও সমানভাবে
+                            গুরুত্বপূর্ণ। এই বাস্তবতা বিবেচনায় “শিশু সুরক্ষা ও সচেতনতা
+                            ক্যাম্পেইন” প্রকল্পটি গ্রহণের পরিকল্পনা করা হয়েছে।
+                        </p>
+                        <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200/70 text-sm text-amber-950">
+                            <strong>প্রকল্পের ধরন ও সীমা:</strong> প্রকল্পটি মূলত
+                            সচেতনতা ও পরামর্শভিত্তিক। এর আওতায় সংস্থা সরাসরি উদ্ধার
+                            অভিযান, তদন্ত, মামলা পরিচালনা বা কোনো সক্রিয় শিশু সুরক্ষা
+                            হস্তক্ষেপে অংশগ্রহণ করবে না।
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Objectives -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ২
+                        </span>
+                        প্রকল্পের মূল উদ্দেশ্য
+                    </h2>
+                    <p class="text-slate-700 mb-5">
+                        সচেতনতা, সঠিক তথ্য ও প্রাথমিক পরামর্শের মাধ্যমে শিশুদের জন্য
+                        একটি নিরাপদ ও সহায়ক পরিবেশ গড়ে তোলাই এই প্রকল্পের মূল লক্ষ্য:
+                    </p>
+                    <ul class="space-y-3 text-slate-700">
+                        {[
+                            "বাল্যবিবাহের ক্ষতিকর প্রভাব সম্পর্কে শিশু, অভিভাবক ও স্থানীয় জনগণকে সচেতন করা।",
+                            "শিশুশ্রমের ঝুঁকি এবং শিশুদের শিক্ষা ও বিকাশের ওপর এর নেতিবাচক প্রভাব তুলে ধরা।",
+                            "শিশুদের নিরাপদ ও অনিরাপদ স্পর্শ সম্পর্কে বয়সোপযোগী ধারণা প্রদান করা।",
+                            "শিশুদের নিজেদের অস্বস্তি প্রকাশ, 'না' বলা এবং বিশ্বস্ত ব্যক্তির কাছে সাহায্য চাওয়ার বিষয়ে উৎসাহিত করা।",
+                            "অভিভাবকদের শিশুদের নিরাপত্তা, অধিকার ও মানসিক সুস্থতা সম্পর্কে সচেতন করা।",
+                            "প্রাথমিক কাউন্সেলিংয়ের মাধ্যমে শিশু ও অভিভাবকদের উপযুক্ত দিকনির্দেশনা প্রদান করা।",
+                        ].map((item) => (
+                            <li class="flex items-start gap-3">
+                                <svg
+                                    class="w-5 h-5 text-emerald-600 shrink-0 mt-1"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M5 13l4 4L19 7"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 3: Main Activities -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৩
+                        </span>
+                        প্রকল্পের প্রধান কার্যক্রম
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-3">
+                                ক. বাল্যবিবাহ প্রতিরোধে সচেতনতা
+                            </h3>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    বাল্যবিবাহের শারীরিক, মানসিক, সামাজিক ও
+                                    শিক্ষাগত ক্ষতিকর প্রভাব সম্পর্কে আলোচনা।
+                                </li>
+                                <li>শিশুদের শিক্ষা অব্যাহত রাখার গুরুত্ব তুলে ধরা।</li>
+                                <li>
+                                    অভিভাবকদের মধ্যে বাল্যবিবাহের দীর্ঘমেয়াদি
+                                    পরিণতি সম্পর্কে সচেতনতা তৈরি।
+                                </li>
+                                <li>
+                                    স্থানীয় পর্যায়ে ছোট সভা, আলোচনা ও প্রচারপত্রের
+                                    মাধ্যমে সচেতনতামূলক কার্যক্রম পরিচালনা।
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-3">
+                                খ. শিশুশ্রম বন্ধে সচেতনতা
+                            </h3>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    শিশুশ্রমের কারণে শিশুদের শিক্ষা, স্বাস্থ্য ও
+                                    স্বাভাবিক বিকাশ কীভাবে বাধাগ্রস্ত হয় তা তুলে
+                                    ধরা।
+                                </li>
+                                <li>
+                                    ঝুঁকিপূর্ণ ও শোষণমূলক শ্রমের বিষয়ে অভিভাবকদের
+                                    সচেতন করা।
+                                </li>
+                                <li>
+                                    শিশুদের শিক্ষায় অংশগ্রহণ ও নিরাপদ শৈশবের গুরুত্ব
+                                    প্রচার।
+                                </li>
+                                <li>
+                                    স্থানীয় জনগণের মধ্যে শিশুশ্রম নিরুৎসাহিত করার
+                                    বার্তা ছড়িয়ে দেওয়া।
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-3">
+                                গ. নিরাপদ ও অনিরাপদ স্পর্শ সম্পর্কে শিক্ষা
+                            </h3>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    শিশুদের বয়স ও বোঝার ক্ষমতা অনুযায়ী নিরাপদ ও
+                                    অনিরাপদ স্পর্শের ধারণা দেওয়া।
+                                </li>
+                                <li>
+                                    নিজের শরীরের ব্যক্তিগত সীমানা এবং ব্যক্তিগত
+                                    অঙ্গের গোপনীয়তা সম্পর্কে শিক্ষা দেওয়া।
+                                </li>
+                                <li>
+                                    কোনো স্পর্শ বা আচরণে অস্বস্তি হলে 'না' বলা,
+                                    সেখান থেকে সরে আসা এবং বিশ্বস্ত প্রাপ্তবয়স্ককে
+                                    জানানোর বিষয়টি শেখানো।
+                                </li>
+                                <li>
+                                    শিশুদের বোঝানো যে অনাকাঙ্ক্ষিত স্পর্শের জন্য তারা
+                                    কখনো দায়ী নয়।
+                                </li>
+                                <li>
+                                    অভিভাবকদের শিশুদের কথা মনোযোগ দিয়ে শোনা এবং
+                                    তাদের অভিযোগ বা অস্বস্তিকে গুরুত্ব দেওয়ার বিষয়ে
+                                    পরামর্শ দেওয়া।
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-3">
+                                ঘ. অভিভাবক সচেতনতা ও কাউন্সেলিং
+                            </h3>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    শিশুদের সঙ্গে নিরাপদ ও বিশ্বাসভিত্তিক যোগাযোগ
+                                    গড়ে তোলার বিষয়ে পরামর্শ।
+                                </li>
+                                <li>
+                                    শিশুদের আচরণে অস্বাভাবিক পরিবর্তন বা মানসিক
+                                    অস্বস্তির লক্ষণ সম্পর্কে সাধারণ ধারণা প্রদান।
+                                </li>
+                                <li>
+                                    শিশুদের অভিযোগ বা উদ্বেগ শুনতে অভিভাবকদের
+                                    উৎসাহিত করা।
+                                </li>
+                                <li>
+                                    প্রয়োজনে শিশু ও অভিভাবকদের জন্য প্রাথমিক
+                                    কাউন্সেলিং সেশন পরিচালনা।
+                                </li>
+                                <li>
+                                    শিশুদের মানসিক সুস্থতা, আত্মবিশ্বাস ও ব্যক্তিগত
+                                    নিরাপত্তা সম্পর্কে পরামর্শ প্রদান।
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Beneficiaries -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৪
+                        </span>
+                        সম্ভাব্য উপকারভোগী
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের প্রধান উপকারভোগী হিসেবে নিম্নোক্ত গোষ্ঠীগুলোকে
+                        অগ্রাধিকার দেওয়া হবে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {[
+                            "স্কুলপড়ুয়া ও সুবিধাবঞ্চিত শিশু।",
+                            "শিশুশ্রমের ঝুঁকিতে থাকা শিশু।",
+                            "বাল্যবিবাহের ঝুঁকিতে থাকা কিশোর-কিশোরী।",
+                            "শিশুদের অভিভাবক ও পরিবারের সদস্য।",
+                            "স্থানীয় শিক্ষক, স্বেচ্ছাসেবক ও কমিউনিটির প্রতিনিধিরা।",
+                        ].map((item) => (
+                            <li class="flex items-center gap-2.5 bg-emerald-50/70 border border-emerald-100 rounded-lg px-4 py-3 text-sm font-medium text-emerald-950">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-600 italic border-l-4 border-emerald-600 pl-4 py-1">
+                        প্রকল্পের আওতায় অংশগ্রহণকারীর সংখ্যা ও লক্ষ্যগোষ্ঠী মাঠপর্যায়ের
+                        প্রাথমিক চাহিদা যাচাইয়ের পর নির্ধারণ করা হবে।
+                    </p>
+                </section>
+
+                <!-- Section 5: Implementation Plan -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৫
+                        </span>
+                        বাস্তবায়ন পরিকল্পনা
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        নিরাপদ ও সংবেদনশীল বাস্তবায়ন নিশ্চিত করতে প্রকল্পটি নিচের
+                        তিনটি ধাপে পরিচালিত হবে:
+                    </p>
+                    <div class="space-y-5">
+                        {phases.map((phase) => (
+                            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="shrink-0 w-9 h-9 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                                        {phase.step}
+                                    </span>
+                                    <h3 class="font-bold text-slate-900">
+                                        {phase.title}
+                                    </h3>
+                                </div>
+                                <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside pl-1">
+                                    {phase.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <!-- Section 6: Scope & Limitations -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৬
+                        </span>
+                        প্রকল্পের আওতা ও সীমাবদ্ধতা
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        এই প্রকল্পটি সম্পূর্ণভাবে সচেতনতা বৃদ্ধি, শিক্ষামূলক কার্যক্রম এবং
+                        প্রাথমিক কাউন্সেলিংয়ের মধ্যে সীমাবদ্ধ থাকবে। প্রকল্পের আওতায়
+                        নিম্নলিখিত কার্যক্রম পরিচালনা করা হবে না:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {excludedActivities.map((item) => (
+                            <li class="flex items-start gap-2.5 bg-rose-50/70 border border-rose-200/70 rounded-lg px-4 py-3 text-sm text-rose-950">
+                                <svg
+                                    class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M6 18L18 6M6 6l12 12"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-700 bg-emerald-50 border border-emerald-200/70 rounded-lg p-4 leading-relaxed">
+                        <strong>নিরাপত্তা ও রেফারেল নীতিমালা:</strong> তবে কোনো
+                        শিশু তাৎক্ষণিক বিপদে আছে বা নির্যাতনের কথা জানায়, সেক্ষেত্রে
+                        বিষয়টি উপেক্ষা করা হবে না। শিশুর নিরাপত্তাকে অগ্রাধিকার দিয়ে
+                        প্রতিষ্ঠানের নির্ধারিত নিরাপত্তা নীতিমালা অনুসরণ করা এবং
+                        উপযুক্ত সরকারি বা পেশাদার সেবাদানকারী প্রতিষ্ঠানের কাছে
+                        যোগাযোগের তথ্য বা রেফারেল প্রদান করা হবে। শিশুদের কাছ থেকে
+                        অপ্রয়োজনীয় ব্যক্তিগত বিবরণ সংগ্রহ বা প্রকাশ করা হবে না।
+                    </p>
+                </section>
+
+                <!-- Section 7: Expected Outcomes -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৭
+                        </span>
+                        প্রত্যাশিত ফলাফল
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পটি সফলভাবে বাস্তবায়িত হলে সংশ্লিষ্ট এলাকায় নিম্নোক্ত
+                        ইতিবাচক পরিবর্তন প্রত্যাশা করা হচ্ছে:
+                    </p>
+                    <ul class="space-y-2.5 text-slate-700 list-disc list-inside">
+                        <li>
+                            শিশু ও অভিভাবকদের মধ্যে বাল্যবিবাহের ক্ষতিকর প্রভাব
+                            সম্পর্কে সচেতনতা বৃদ্ধি পাবে।
+                        </li>
+                        <li>
+                            শিশুশ্রমের নেতিবাচক প্রভাব সম্পর্কে স্থানীয় জনগণের ধারণা
+                            উন্নত হবে।
+                        </li>
+                        <li>
+                            শিশুরা নিরাপদ ও অনিরাপদ স্পর্শ এবং ব্যক্তিগত সীমানা
+                            সম্পর্কে জানতে পারবে।
+                        </li>
+                        <li>
+                            শিশুরা অস্বস্তিকর পরিস্থিতিতে বিশ্বস্ত ব্যক্তির কাছে সাহায্য
+                            চাইতে আরও আত্মবিশ্বাসী হবে।
+                        </li>
+                        <li>
+                            অভিভাবকেরা শিশুদের উদ্বেগ ও নিরাপত্তার বিষয়গুলো আরও
+                            গুরুত্বের সঙ্গে বিবেচনা করবেন।
+                        </li>
+                        <li>
+                            শিশু সুরক্ষা ও অধিকার সম্পর্কে স্থানীয় পর্যায়ে ইতিবাচক
+                            মনোভাব তৈরি হবে।
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Monitoring & Accountability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৮
+                        </span>
+                        পর্যবেক্ষণ ও জবাবদিহিতা
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের কার্যকারিতা ও গোপনীয়তা মূল্যায়নের জন্য নিম্নোক্ত
+                        ব্যবস্থা গ্রহণ করা হবে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-700">
+                        {accountabilityItems.map((item) => (
+                            <li class="flex items-start gap-2.5 bg-slate-50 border border-slate-200/70 rounded-lg px-4 py-3 text-sm text-slate-800">
+                                <svg
+                                    class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12l2 2 4-4"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 9: Conclusion -->
+                <section class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white rounded-2xl p-8 md:p-12 shadow-md">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-700 text-emerald-100 text-base font-bold">
+                            ৯
+                        </span>
+                        উপসংহার
+                    </h2>
+                    <div class="space-y-4 text-emerald-50/95 leading-relaxed">
+                        <p>
+                            শিশুদের নিরাপত্তা নিশ্চিত করতে শুধু আইন ও নীতিমালা থাকাই
+                            যথেষ্ট নয়; পরিবার ও সমাজের প্রতিটি স্তরে সচেতনতা এবং
+                            দায়িত্বশীল আচরণ গড়ে তোলা জরুরি। বাল্যবিবাহ, শিশুশ্রম এবং
+                            শিশুদের প্রতি অনিরাপদ আচরণ প্রতিরোধে সঠিক তথ্য ও উপযুক্ত
+                            পরামর্শ গুরুত্বপূর্ণ ভূমিকা রাখতে পারে।
+                        </p>
+                        <p>
+                            “শিশু সুরক্ষা ও সচেতনতা ক্যাম্পেইন” প্রকল্পের মাধ্যমে শিশু ও
+                            অভিভাবকদের মধ্যে নিরাপত্তা, অধিকার এবং সচেতনতা সম্পর্কে
+                            ইতিবাচক ধারণা তৈরি করার পরিকল্পনা করা হয়েছে। সীমিত
+                            পরিসরে হলেও এই উদ্যোগ শিশুদের জন্য আরও নিরাপদ ও সহায়ক
+                            সামাজিক পরিবেশ গড়ে তুলতে অবদান রাখবে।
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </article>
+</ProjectLayout>

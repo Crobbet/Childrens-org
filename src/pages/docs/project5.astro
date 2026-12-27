@@ -1,0 +1,527 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const pageTitle = "প্রকল্প প্রস্তাবনা: নিরাপদ পানি ও স্যানিটেশন (WASH)";
+const pageDescription =
+    "সুবিধাবঞ্চিত এলাকায় নিরাপদ পানির সুযোগ বৃদ্ধি, হাত ধোয়ার অভ্যাস গঠন এবং নারী ও কিশোরীদের মাসিক স্বাস্থ্যবিধি নিশ্চিতকরণে আমাদের WASH প্রকল্প প্রস্তাবনা।";
+
+const projectMeta = [
+    { label: "প্রকল্পের ধরন", value: "জনস্বাস্থ্য, পানি ও স্যানিটেশন" },
+    { label: "বিভাগ", value: "স্বাস্থ্য ও পুষ্টি" },
+    { label: "প্রকল্পের অবস্থা", value: "সম্পন্ন", highlight: true },
+    { label: "সম্ভাব্য উপকারভোগী", value: "নির্ধারণ করা হবে" },
+    { label: "প্রস্তাবিত বাজেট", value: "৩০,০০০ টাকা" },
+    { label: "বাস্তবায়নকারী সংস্থা", value: "Children &s Oraganization" },
+];
+
+const budgetItems = [
+    {
+        category: "টিউবওয়েল স্থাপন বা বিদ্যমান পানির উৎস উন্নয়নে সহায়তা",
+        amount: "১২,০০০ টাকা",
+        share: "৪০%",
+    },
+    {
+        category: "পানির গুণগত মান পরীক্ষা ও নিরাপত্তা যাচাই",
+        amount: "৩,০০০ টাকা",
+        share: "১০%",
+    },
+    { category: "সাবান ও হাত ধোয়ার উপকরণ", amount: "৩,০০০ টাকা", share: "১০%" },
+    {
+        category: "স্যানিটারি ন্যাপকিন সংগ্রহ ও বিতরণ",
+        amount: "৭,০০০ টাকা",
+        share: "২৩.৩%",
+    },
+    {
+        category: "স্বাস্থ্যবিধি ও মাসিক স্বাস্থ্য সচেতনতা কার্যক্রম",
+        amount: "২,০০০ টাকা",
+        share: "৬.৭%",
+    },
+    { category: "পরিবহন ও বিতরণ ব্যবস্থাপনা", amount: "১,৫০০ টাকা", share: "৫%" },
+    { category: "অন্যান্য আনুষঙ্গিক ব্যয়", amount: "১,৫০০ টাকা", share: "৫%" },
+];
+
+const phases = [
+    {
+        step: "০১",
+        title: "প্রথম পর্যায়: এলাকা নির্বাচন ও চাহিদা যাচাই",
+        desc: "সুবিধাবঞ্চিত এলাকায় নিরাপদ পানির প্রাপ্যতা, স্যানিটেশন পরিস্থিতি এবং স্বাস্থ্যবিধি-সংক্রান্ত সমস্যাগুলো পর্যবেক্ষণ করা হবে। স্থানীয় জনগোষ্ঠীর সঙ্গে আলোচনা করে প্রকল্পের প্রকৃত অগ্রাধিকার নির্ধারণ করা হবে।",
+    },
+    {
+        step: "০২",
+        title: "দ্বিতীয় পর্যায়: পানির উৎস নির্বাচন ও পরীক্ষা",
+        desc: "টিউবওয়েল স্থাপন অথবা বিদ্যমান পানির উৎস উন্নয়নের জন্য উপযুক্ত স্থান নির্বাচন করা হবে। পানির গুণগত মান যাচাই করে নিরাপদ ব্যবহারের উপযোগিতা নিশ্চিত করার উদ্যোগ নেওয়া হবে।",
+    },
+    {
+        step: "০৩",
+        title: "তৃতীয় পর্যায়: স্বাস্থ্যবিধি সামগ্রী বিতরণ",
+        desc: "নির্বাচিত উপকারভোগীদের মাঝে সাবান, স্যানিটারি ন্যাপকিন এবং অন্যান্য প্রয়োজনীয় পরিচ্ছন্নতা সামগ্রী সুশৃঙ্খলভাবে ও মর্যাদার সাথে বিতরণ করা হবে।",
+    },
+    {
+        step: "০৪",
+        title: "চতুর্থ পর্যায়: সচেতনতামূলক কার্যক্রম",
+        desc: "শিশু, নারী ও পরিবারের সদস্যদের নিয়ে সঠিক নিয়মে হাত ধোয়া, নিরাপদ পানি ব্যবহার এবং মাসিক স্বাস্থ্যবিধি সম্পর্কে সহজবোধ্য আলোচনা ও সচেতনতামূলক কার্যক্রম পরিচালনা করা হবে।",
+    },
+    {
+        step: "০৫",
+        title: "পঞ্চম পর্যায়: পর্যবেক্ষণ ও মূল্যায়ন",
+        desc: "স্থাপিত বা উন্নত পানির উৎসের নিয়মিত ব্যবহার, বিতরণকৃত সামগ্রীর পরিমাণ এবং সচেতনতামূলক কার্যক্রমের অগ্রগতি ও প্রভাব পর্যবেক্ষণ ও নথিভুক্ত করা হবে।",
+    },
+];
+---
+
+<ProjectLayout title={pageTitle} description={pageDescription}>
+    <article>
+        <!-- Hero Header -->
+        <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-16 md:py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 text-emerald-100 text-sm font-medium px-3.5 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    প্রকল্প প্রস্তাবনা • পরিকল্পনাধীন
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-5">
+                    নিরাপদ পানি ও স্যানিটেশন (WASH)
+                </h1>
+                <p class="text-emerald-100 text-lg md:text-xl leading-relaxed max-w-2xl">
+                    সুবিধাবঞ্চিত এলাকায় নিরাপদ পানির সুযোগ বৃদ্ধি, শিশুদের মধ্যে
+                    স্বাস্থ্যসম্মত হাত ধোয়ার অভ্যাস গঠন এবং নারী ও কিশোরীদের মাসিক
+                    স্বাস্থ্যবিধি নিশ্চিতকরণের একটি জনস্বাস্থ্য উদ্যোগ।
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-4xl mx-auto px-6 -mt-8 pb-20">
+            <!-- Project Metadata Card -->
+            <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 md:p-8 mb-12">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-700 mb-5">
+                    প্রকল্পের সংক্ষিপ্ত পরিচিতি
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {projectMeta.map((item) => (
+                        <div class="border-l-2 border-emerald-600/30 pl-4">
+                            <p class="text-xs text-slate-500 mb-1">
+                                {item.label}
+                            </p>
+                            <p
+                                class={`font-semibold ${
+                                    item.highlight
+                                        ? "text-amber-700 bg-amber-50 inline-block px-2.5 py-0.5 rounded-md text-sm border border-amber-200"
+                                        : "text-slate-900"
+                                }`}
+                            >
+                                {item.value}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Article Body -->
+            <div class="space-y-12 leading-relaxed text-[1.0625rem]">
+                <!-- Section 1: Background -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ১
+                        </span>
+                        প্রকল্পের পটভূমি
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            নিরাপদ পানি, উন্নত স্যানিটেশন এবং ব্যক্তিগত পরিচ্ছন্নতা
+                            সুস্থ ও মর্যাদাপূর্ণ জীবনযাপনের অপরিহার্য অংশ। কিন্তু দেশের
+                            অনেক সুবিধাবঞ্চিত ও প্রত্যন্ত অঞ্চলে এখনো নিরাপদ পানির
+                            পর্যাপ্ত ব্যবস্থা এবং স্বাস্থ্যসম্মত স্যানিটেশন সুবিধার অভাব
+                            রয়েছে।
+                        </p>
+                        <p>
+                            বিশেষ করে নিম্ন আয়ের পরিবার এবং ঘনবসতিপূর্ণ এলাকার
+                            শিশুরা অনিরাপদ পানি ব্যবহার, অপর্যাপ্ত হাত ধোয়ার অভ্যাস
+                            এবং অস্বাস্থ্যকর পরিবেশের কারণে ডায়রিয়া, টাইফয়েডসহ
+                            বিভিন্ন পানিবাহিত ও সংক্রামক রোগের উচ্চ ঝুঁকিতে থাকে। একই
+                            সঙ্গে কিশোরী ও নারীদের জন্য স্বাস্থ্যসম্মত মাসিক পরিচর্যার
+                            উপকরণ এবং সঠিক সচেতনতামূলক তথ্যের অভাবও একটি গুরুত্বপূর্ণ
+                            জনস্বাস্থ্য সমস্যা।
+                        </p>
+                        <p>
+                            এই পরিস্থিতি বিবেচনায় সুবিধাবঞ্চিত এলাকায় নিরাপদ পানির
+                            সুযোগ বৃদ্ধি, স্বাস্থ্যসম্মত পরিচ্ছন্নতার অভ্যাস গঠন এবং
+                            নারীদের মাসিক স্বাস্থ্যবিধি সম্পর্কে সচেতনতা তৈরির লক্ষ্যে
+                            এই প্রকল্প গ্রহণের পরিকল্পনা করা হয়েছে। প্রকল্পটির আওতায়
+                            প্রয়োজন অনুযায়ী বিশুদ্ধ পানির টিউবওয়েল স্থাপন বা বিদ্যমান
+                            পানির উৎস উন্নয়ন, হাত ধোয়ার অভ্যাস গড়ে তোলার কার্যক্রম
+                            এবং অসচ্ছল নারী ও কিশোরীদের মাঝে স্যানিটারি ন্যাপকিন
+                            বিতরণ করা হবে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 2: Objectives -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ২
+                        </span>
+                        প্রকল্পের মূল উদ্দেশ্য
+                    </h2>
+                    <p class="text-slate-700 mb-5">
+                        এই প্রকল্পের প্রধান উদ্দেশ্য হলো সুবিধাবঞ্চিত জনগোষ্ঠীর জন্য
+                        নিরাপদ পানি ও স্বাস্থ্যসম্মত পরিচ্ছন্নতার সুযোগ বৃদ্ধি করা এবং
+                        ব্যক্তিগত স্বাস্থ্যবিধি সম্পর্কে টেকসই সচেতনতা তৈরি করা।
+                    </p>
+                    <h3 class="font-semibold text-slate-900 mb-3">
+                        নির্দিষ্ট উদ্দেশ্যসমূহ:
+                    </h3>
+                    <ul class="space-y-3 text-slate-700">
+                        {[
+                            "সুবিধাবঞ্চিত এলাকায় নিরাপদ পানির প্রাপ্যতা বৃদ্ধি করা।",
+                            "প্রয়োজন অনুযায়ী নতুন টিউবওয়েল স্থাপন অথবা বিদ্যমান পানির উৎস উন্নয়ন।",
+                            "শিশু ও পরিবারের সদস্যদের নিয়মিত সাবান দিয়ে হাত ধোয়ার অভ্যাস গড়ে তোলা।",
+                            "ব্যক্তিগত ও পারিবারিক পরিচ্ছন্নতা সম্পর্কে সচেতনতা বৃদ্ধি করা।",
+                            "আর্থিকভাবে অসচ্ছল নারী ও কিশোরীদের মাঝে স্যানিটারি ন্যাপকিন বিতরণ।",
+                            "মাসিক স্বাস্থ্যবিধি সম্পর্কে প্রচলিত ভুল ধারণা ও সামাজিক সংকোচ কমাতে সহায়তা করা।",
+                            "পানিবাহিত ও অপরিচ্ছন্নতাজনিত রোগের ঝুঁকি কমাতে সচেতনতামূলক কার্যক্রম পরিচালনা।",
+                        ].map((item) => (
+                            <li class="flex items-start gap-3">
+                                <svg
+                                    class="w-5 h-5 text-emerald-600 shrink-0 mt-1"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M5 13l4 4L19 7"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 3: Activities -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৩
+                        </span>
+                        প্রকল্পের আওতাভুক্ত কার্যক্রম
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পটি তিনটি প্রধান ও পরস্পর পরিপূরক কার্যক্রমকে কেন্দ্র করে
+                        বাস্তবায়নের পরিকল্পনা করা হয়েছে:
+                    </p>
+                    <div class="grid grid-cols-1 gap-5">
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ক. নিরাপদ পানির ব্যবস্থা
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed mb-2">
+                                সুবিধাবঞ্চিত এলাকায় নিরাপদ পানির সংকট চিহ্নিত করে
+                                প্রয়োজন অনুযায়ী একটি টিউবওয়েল স্থাপন অথবা বিদ্যমান
+                                পানির উৎসের উন্নয়ন করা হবে। টিউবওয়েল স্থাপনের আগে
+                                সংশ্লিষ্ট পানির উৎসের উপযোগিতা যাচাই এবং প্রয়োজনীয়
+                                পানির গুণগত পরীক্ষা করার ব্যবস্থা রাখা হবে।
+                            </p>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                এছাড়া পানির উৎসের আশপাশ পরিষ্কার রাখা এবং
+                                ব্যবহারকারীদের জন্য যথাযথ রক্ষণাবেক্ষণ ব্যবস্থা গড়ে
+                                তোলার উদ্যোগ নেওয়া হবে।
+                            </p>
+                        </div>
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                খ. হাত ধোয়া ও স্বাস্থ্যবিধি সচেতনতা
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed mb-2">
+                                শিশু ও পরিবারের সদস্যদের মধ্যে সঠিকভাবে হাত ধোয়ার
+                                অভ্যাস গড়ে তুলতে ব্যবহারিক ও সচেতনতামূলক কার্যক্রম
+                                পরিচালনা করা হবে। বিশেষ করে খাবার খাওয়ার আগে,
+                                টয়লেট ব্যবহারের পরে এবং বাইরে থেকে বাড়িতে ফেরার
+                                পর সাবান দিয়ে হাত ধোয়ার গুরুত্ব তুলে ধরা হবে।
+                            </p>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                প্রয়োজনে নির্ধারিত স্থানে হাত ধোয়ার ব্যবস্থা তৈরি এবং
+                                সাবান ও অন্যান্য পরিচ্ছন্নতা সামগ্রী সরবরাহ করা হবে।
+                            </p>
+                        </div>
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                গ. স্যানিটারি ন্যাপকিন বিতরণ
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed mb-2">
+                                আর্থিকভাবে অসচ্ছল নারী ও কিশোরীদের মাঝে বিনামূল্যে
+                                স্যানিটারি ন্যাপকিন বিতরণ করা হবে। পাশাপাশি নিরাপদ
+                                মাসিক স্বাস্থ্যবিধি, ব্যক্তিগত পরিচ্ছন্নতা এবং ব্যবহৃত
+                                উপকরণ যথাযথ ও পরিবেশবান্ধব উপায়ে নিষ্পত্তির বিষয়ে
+                                সচেতনতা তৈরি করা হবে।
+                            </p>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                এই কার্যক্রমে নারীদের ব্যক্তিগত গোপনীয়তা, মর্যাদা এবং
+                                স্বাচ্ছন্দ্যকে বিশেষ গুরুত্ব দেওয়া হবে।
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Beneficiaries -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৪
+                        </span>
+                        সম্ভাব্য উপকারভোগী
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের তৃতীয় ধাপে উপকারভোগীর সংখ্যা এবং প্রকল্প এলাকা
+                        চূড়ান্তভাবে নির্ধারণ করা হবে। প্রাথমিকভাবে নিম্নোক্ত জনগোষ্ঠীকে
+                        সর্বোচ্চ অগ্রাধিকার দেওয়ার পরিকল্পনা রয়েছে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {[
+                            "নিরাপদ পানির সুবিধা থেকে বঞ্চিত দরিদ্র পরিবার।",
+                            "প্রত্যন্ত ও সুবিধাবঞ্চিত এলাকার শিশু।",
+                            "নিম্ন আয়ের পরিবারের নারী ও কিশোরী।",
+                            "স্বাস্থ্যসম্মত হাত ধোয়ার সুবিধাবঞ্চিত জনগোষ্ঠী।",
+                            "পর্যাপ্ত স্যানিটেশন ও পরিচ্ছন্নতার সুযোগ নেই এমন পরিবার।",
+                        ].map((item) => (
+                            <li class="flex items-center gap-2.5 bg-emerald-50/70 border border-emerald-100 rounded-lg px-4 py-3 text-sm font-medium text-emerald-950">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-600 italic border-l-4 border-emerald-600 pl-4 py-1">
+                        উপকারভোগী নির্বাচনের ক্ষেত্রে স্থানীয় পরিস্থিতি, পানির
+                        প্রাপ্যতা, আর্থিক অবস্থা এবং স্বাস্থ্যগত প্রয়োজনকে সর্বোচ্চ
+                        বিবেচনায় রাখা হবে।
+                    </p>
+                </section>
+
+                <!-- Section 5: Budget -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৫
+                        </span>
+                        প্রস্তাবিত বাজেট
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পটির প্রাথমিক বাস্তবায়নের জন্য মোট{" "}
+                        <strong>৩০,০০০ টাকা</strong> বরাদ্দের প্রস্তাব করা হয়েছে।
+                        সম্ভাব্য ব্যয়ের খাতসমূহের বিবরণ নিচে দেওয়া হলো:
+                    </p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-sm">
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200">
+                                        ব্যয়ের খাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-center">
+                                        অনুপাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-right">
+                                        সম্ভাব্য বরাদ্দ
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                {budgetItems.map((row) => (
+                                    <tr class="hover:bg-slate-50/80 transition-colors">
+                                        <td class="py-3.5 px-5">
+                                            {row.category}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-center text-sm text-slate-500">
+                                            {row.share}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-right font-medium">
+                                            {row.amount}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                    <td class="py-4 px-5" colspan="2">
+                                        সর্বমোট
+                                    </td>
+                                    <td class="py-4 px-5 text-right text-lg">
+                                        ৩০,০০০ টাকা
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-lg p-3.5">
+                        <strong>দ্রষ্টব্য:</strong> বাজেটটি প্রাথমিক ও সীমিত বরাদ্দের
+                        ভিত্তিতে প্রস্তুত করা হয়েছে। নতুন টিউবওয়েল স্থাপনের প্রকৃত ব্যয়
+                        স্থানীয় ভূগর্ভস্থ পানির অবস্থা, স্থাপনের গভীরতা ও কারিগরি
+                        প্রয়োজন অনুযায়ী পরিবর্তিত হতে পারে। তাই প্রয়োজনে বিদ্যমান
+                        নিরাপদ পানির উৎস উন্নয়নকে অগ্রাধিকার দেওয়া হবে।
+                    </p>
+                </section>
+
+                <!-- Section 6: Implementation Plan -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৬
+                        </span>
+                        বাস্তবায়ন পরিকল্পনা
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        সর্বোচ্চ কার্যকারিতা ও কমিউনিটি অংশগ্রহণ নিশ্চিত করতে প্রকল্পটি
+                        নিচের পাঁচটি পর্যায়ে বাস্তবায়নের পরিকল্পনা করা হয়েছে:
+                    </p>
+                    <div class="space-y-4">
+                        {phases.map((phase) => (
+                            <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="shrink-0 w-10 h-10 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                                    {phase.step}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 mb-1">
+                                        {phase.title}
+                                    </h3>
+                                    <p class="text-sm text-slate-700">
+                                        {phase.desc}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <!-- Section 7: Expected Outcomes -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৭
+                        </span>
+                        প্রত্যাশিত ফলাফল
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পটি সফলভাবে বাস্তবায়িত হলে সংশ্লিষ্ট এলাকায় জনস্বাস্থ্য ও
+                        জীবনযাত্রার মানে নিম্নোক্ত ইতিবাচক ফলাফল প্রত্যাশা করা হচ্ছে:
+                    </p>
+                    <ul class="space-y-2.5 text-slate-700 list-disc list-inside">
+                        <li>
+                            সুবিধাবঞ্চিত জনগোষ্ঠীর নিরাপদ পানির সুযোগ বৃদ্ধি পাবে।
+                        </li>
+                        <li>
+                            শিশু ও পরিবারের সদস্যদের মধ্যে নিয়মিত হাত ধোয়ার অভ্যাস
+                            তৈরি হবে।
+                        </li>
+                        <li>
+                            ব্যক্তিগত ও পারিবারিক পরিচ্ছন্নতা সম্পর্কে সচেতনতা বৃদ্ধি
+                            পাবে।
+                        </li>
+                        <li>
+                            অসচ্ছল নারী ও কিশোরীরা স্যানিটারি ন্যাপকিন ব্যবহারের
+                            সুযোগ পাবে।
+                        </li>
+                        <li>
+                            মাসিক স্বাস্থ্যবিধি সম্পর্কে সামাজিক সচেতনতা ও ইতিবাচক
+                            মনোভাব তৈরি হবে।
+                        </li>
+                        <li>
+                            অনিরাপদ পানি ও অপরিচ্ছন্নতার কারণে সৃষ্ট স্বাস্থ্যঝুঁকি কমাতে
+                            সহায়তা করবে।
+                        </li>
+                        <li>
+                            স্থানীয় পর্যায়ে নিরাপদ পানি ও স্বাস্থ্যসম্মত জীবনযাপনের
+                            গুরুত্ব সম্পর্কে সচেতনতা তৈরি হবে।
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Monitoring & Accountability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৮
+                        </span>
+                        পর্যবেক্ষণ ও জবাবদিহিতা
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            প্রকল্পের কার্যক্রম স্বচ্ছ ও জবাবদিহিমূলকভাবে পরিচালনার জন্য
+                            প্রতিটি পর্যায়ের তথ্য সংরক্ষণ করা হবে। বিশেষ করে
+                            টিউবওয়েল স্থাপন বা উন্নয়নের ব্যয়, পানির পরীক্ষার ফলাফল,
+                            বিতরণকৃত স্যানিটারি ন্যাপকিন ও স্বাস্থ্যবিধি সামগ্রীর
+                            পরিমাণ এবং সচেতনতামূলক কার্যক্রমের তথ্য সুশৃঙ্খলভাবে নথিভুক্ত
+                            করা হবে।
+                        </p>
+                        <p>
+                            পানির উৎসের নিয়মিত রক্ষণাবেক্ষণের জন্য স্থানীয় পর্যায়ে
+                            দায়িত্বপ্রাপ্ত ব্যক্তি বা কমিউনিটি প্রতিনিধিদের সম্পৃক্ত করার
+                            পরিকল্পনা রয়েছে।
+                        </p>
+                        <p class="text-sm text-slate-700 bg-emerald-50 border border-emerald-200/70 rounded-lg p-3.5">
+                            <strong>গোপনীয়তা ও মর্যাদা সুরক্ষা:</strong> নারী ও
+                            কিশোরীদের ব্যক্তিগত তথ্য এবং মাসিক স্বাস্থ্যসংক্রান্ত বিষয়ের
+                            সর্বোচ্চ গোপনীয়তা ও সম্মান বজায় রাখা হবে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 9: Sustainability & Future Plans -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৯
+                        </span>
+                        প্রকল্পের স্থায়িত্ব ও ভবিষ্যৎ পরিকল্পনা
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            নিরাপদ পানি ও স্যানিটেশন সুবিধা দীর্ঘমেয়াদে কার্যকর
+                            রাখতে স্থানীয় জনগোষ্ঠীর সক্রিয় অংশগ্রহণ নিশ্চিত করা হবে।
+                            পানির উৎসের রক্ষণাবেক্ষণ, পরিচ্ছন্নতা এবং নিরাপদ ব্যবহার
+                            সম্পর্কে স্থানীয় বাসিন্দাদের সচেতন করা হবে।
+                        </p>
+                        <p>
+                            ভবিষ্যতে অতিরিক্ত অর্থায়ন ও প্রাতিষ্ঠানিক সহযোগিতা পাওয়া
+                            গেলে আরও বেশি এলাকায় নিরাপদ পানির ব্যবস্থা, হাত ধোয়ার
+                            স্টেশন স্থাপন এবং নারী ও কিশোরীদের জন্য নিয়মিত
+                            স্বাস্থ্যবিধি সহায়তা কার্যক্রম সম্প্রসারণের পরিকল্পনা রয়েছে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 10: Conclusion -->
+                <section class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white rounded-2xl p-8 md:p-12 shadow-md">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-700 text-emerald-100 text-base font-bold">
+                            ১০
+                        </span>
+                        উপসংহার
+                    </h2>
+                    <div class="space-y-4 text-emerald-50/95 leading-relaxed mb-8">
+                        <p>
+                            নিরাপদ পানি ও পরিচ্ছন্নতা শুধু সুস্থ থাকার উপাদান নয়, এটি
+                            মানুষের মৌলিক অধিকার ও মর্যাদাপূর্ণ জীবনযাপনের অন্যতম
+                            শর্ত। সুবিধাবঞ্চিত জনগোষ্ঠীর কাছে নিরাপদ পানি পৌঁছে
+                            দেওয়া, শিশুদের পরিচ্ছন্নতার অভ্যাস গড়ে তোলা এবং নারী ও
+                            কিশোরীদের মাসিক স্বাস্থ্যবিধি নিশ্চিত করার লক্ষ্যে এই
+                            প্রকল্প গ্রহণের পরিকল্পনা করা হয়েছে।
+                        </p>
+                        <p>
+                            আমাদের বিশ্বাস, সম্মিলিত প্রচেষ্টা ও সচেতনতার মাধ্যমে
+                            একটি পরিচ্ছন্ন, স্বাস্থ্যকর এবং নিরাপদ সমাজ গড়ে তোলা
+                            সম্ভব।
+                        </p>
+                    </div>
+                    <blockquote class="border-l-4 border-amber-400 pl-5 py-1 text-lg md:text-xl font-semibold text-amber-100 italic">
+                        “নিরাপদ পানি, স্বাস্থ্যসম্মত পরিবেশ—সবার জন্য নিশ্চিত হোক সুস্থ
+                        জীবন।”
+                    </blockquote>
+                </section>
+            </div>
+        </main>
+    </article>
+</ProjectLayout>

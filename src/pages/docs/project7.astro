@@ -1,0 +1,676 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const pageTitle = "প্রকল্প প্রস্তাবনা: জরুরি দুর্যোগ ও ত্রাণ সহায়তা";
+const pageDescription =
+    "বন্যা, ঘূর্ণিঝড় ও অগ্নিকাণ্ডে ক্ষতিগ্রস্ত মানুষের জন্য জরুরি ত্রাণ সহায়তা এবং নগরভিত্তিক দুর্যোগ ঝুঁকি হ্রাস ও প্রস্তুতিমূলক প্রকল্প প্রস্তাবনা।";
+
+const projectMeta = [
+    { label: "প্রকল্পের ধরন", value: "মৌসুমি ও ত্রাণ" },
+    { label: "প্রকল্পের অবস্থা", value: "সম্পন্ন", highlight: true },
+    { label: "অনুমোদিত বাজেট", value: "১,০০,০০০ টাকা" },
+    { label: "সম্ভাব্য উপকারভোগী", value: "নির্ধারিত হবে (ধাপ ৩)" },
+    { label: "অর্থায়নের উৎস", value: "অনুমোদিত প্রকল্প তহবিল" },
+    { label: "বাস্তবায়নকারী সংস্থা", value: "Children &s Oraganization" },
+];
+
+const reliefBudgetItems = [
+    {
+        category: "শুকনো খাবার ও খাদ্যসামগ্রী",
+        amount: "১৮,০০০ টাকা",
+        share: "১৮%",
+    },
+    {
+        category: "বিশুদ্ধ পানীয় জল ও পানি বিশুদ্ধকরণ সামগ্রী",
+        amount: "৮,০০০ টাকা",
+        share: "৮%",
+    },
+    {
+        category: "প্রাথমিক চিকিৎসা ও জরুরি ওষুধসামগ্রী",
+        amount: "১০,০০০ টাকা",
+        share: "১০%",
+    },
+    {
+        category: "স্বাস্থ্যবিধি ও পরিচ্ছন্নতা সামগ্রী",
+        amount: "৫,০০০ টাকা",
+        share: "৫%",
+    },
+    { category: "ত্রাণ পরিবহন ও বিতরণ", amount: "৭,০০০ টাকা", share: "৭%" },
+    {
+        category: "জরুরি পরিস্থিতির জন্য সংরক্ষিত অর্থ",
+        amount: "১২,০০০ টাকা",
+        share: "১২%",
+    },
+];
+
+const riskReductionBudgetItems = [
+    {
+        category: "নালা ও পানি নিষ্কাশন পথ পরিষ্কারে সহায়তা",
+        amount: "১২,০০০ টাকা",
+        share: "১২%",
+    },
+    {
+        category: "বর্জ্য অপসারণ ও ঝুঁকিপূর্ণ স্থান পরিচ্ছন্নতা",
+        amount: "৫,০০০ টাকা",
+        share: "৫%",
+    },
+    {
+        category: "দুর্যোগ প্রস্তুতি ও সচেতনতামূলক কার্যক্রম",
+        amount: "৮,০০০ টাকা",
+        share: "৮%",
+    },
+    {
+        category: "স্বেচ্ছাসেবকদের প্রাথমিক চিকিৎসা ও জরুরি কিট",
+        amount: "৭,০০০ টাকা",
+        share: "৭%",
+    },
+    {
+        category: "জরুরি নির্দেশনা ও নিরাপত্তা চিহ্ন",
+        amount: "৫,০০০ টাকা",
+        share: "৫%",
+    },
+    { category: "কার্যক্রম পর্যবেক্ষণ ও সমন্বয়", amount: "৩,০০০ টাকা", share: "৩%" },
+];
+
+const phases = [
+    {
+        step: "০১",
+        title: "প্রথম পর্যায়: প্রস্তুতি ও ঝুঁকি নিরূপণ",
+        desc: "সম্ভাব্য দুর্যোগপ্রবণ এলাকা ও ঝুঁকিপূর্ণ স্থান চিহ্নিত করা, স্থানীয় জনগোষ্ঠী ও সংশ্লিষ্ট কর্তৃপক্ষের সঙ্গে যোগাযোগ স্থাপন, স্বেচ্ছাসেবকদের দায়িত্ব নির্ধারণ এবং জরুরি ত্রাণসামগ্রীর সরবরাহব্যবস্থা প্রস্তুত রাখা।",
+    },
+    {
+        step: "০২",
+        title: "দ্বিতীয় পর্যায়: প্রতিরোধমূলক কার্যক্রম",
+        desc: "স্থানীয় কর্তৃপক্ষের সঙ্গে সমন্বয় করে পরিচ্ছন্নতা ও পানি নিষ্কাশন ব্যবস্থায় সহায়তা, ঝুঁকিপূর্ণ স্থানে নিরাপত্তা নির্দেশনা স্থাপন, সচেতনতামূলক সভা এবং জরুরি চিকিৎসা কিট প্রস্তুত রাখা।",
+    },
+    {
+        step: "০৩",
+        title: "তৃতীয় পর্যায়: জরুরি ত্রাণ বিতরণ",
+        desc: "দুর্যোগের পর ক্ষতিগ্রস্ত এলাকার পরিস্থিতি যাচাই, অগ্রাধিকার তালিকা প্রণয়ন, খাবার, বিশুদ্ধ পানি ও চিকিৎসাসামগ্রী বিতরণ এবং উপকারভোগী ও ব্যয়ের পূর্ণাঙ্গ হিসাব সংরক্ষণ।",
+    },
+];
+
+const accountabilityItems = [
+    "প্রতিটি কার্যক্রমের জন্য পৃথক ও স্বচ্ছ ব্যয়ের হিসাব সংরক্ষণ করা হবে।",
+    "ত্রাণসামগ্রী ক্রয়ের রসিদ ও বিতরণের তথ্য নথিভুক্ত করা হবে।",
+    "উপকারভোগীদের তালিকা ও সহায়তার ধরন সংরক্ষণ করা হবে।",
+    "নগরভিত্তিক উন্নয়ন কার্যক্রমের আগে ও পরে পরিস্থিতির তথ্য সংগ্রহ করা হবে।",
+    "স্থানীয় কর্তৃপক্ষের সঙ্গে সমন্বয় ও অনুমোদনের তথ্য সংরক্ষণ করা হবে।",
+    "প্রকল্প শেষে বাজেট, বাস্তবায়ন ও অর্জিত ফলাফলের ওপর প্রতিবেদন তৈরি করা হবে।",
+];
+---
+
+<ProjectLayout title={pageTitle} description={pageDescription}>
+    <article>
+        <!-- Hero Header -->
+        <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-16 md:py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 text-emerald-100 text-sm font-medium px-3.5 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    প্রকল্প প্রস্তাবনা • পরিকল্পনাধীন
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-5">
+                    জরুরি দুর্যোগ ও ত্রাণ সহায়তা
+                </h1>
+                <p class="text-emerald-100 text-lg md:text-xl leading-relaxed max-w-2xl">
+                    দুর্যোগকালীন তাৎক্ষণিক ত্রাণ ও মানবিক সহায়তার পাশাপাশি স্থানীয়
+                    পর্যায়ে আগাম প্রস্তুতি ও ঝুঁকি হ্রাসমূলক উদ্যোগকে একত্রিত করার একটি
+                    সমন্বিত প্রকল্প প্রস্তাবনা।
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-4xl mx-auto px-6 -mt-8 pb-20">
+            <!-- Project Metadata Card -->
+            <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 md:p-8 mb-12">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-700 mb-5">
+                    প্রকল্পের সংক্ষিপ্ত পরিচিতি
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {projectMeta.map((item) => (
+                        <div class="border-l-2 border-emerald-600/30 pl-4">
+                            <p class="text-xs text-slate-500 mb-1">
+                                {item.label}
+                            </p>
+                            <p
+                                class={`font-semibold ${
+                                    item.highlight
+                                        ? "text-amber-700 bg-amber-50 inline-block px-2.5 py-0.5 rounded-md text-sm border border-amber-200"
+                                        : "text-slate-900"
+                                }`}
+                            >
+                                {item.value}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Article Body -->
+            <div class="space-y-12 leading-relaxed text-[1.0625rem]">
+                <!-- Section 1: Background -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ১
+                        </span>
+                        প্রকল্পের পটভূমি
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            বাংলাদেশ ভৌগোলিক অবস্থান ও প্রাকৃতিক বৈশিষ্ট্যের কারণে
+                            বিভিন্ন ধরনের দুর্যোগের ঝুঁকিতে রয়েছে। বন্যা, ঘূর্ণিঝড়,
+                            অতিবৃষ্টি, জলাবদ্ধতা এবং অগ্নিকাণ্ডের মতো ঘটনা প্রায়ই
+                            সাধারণ মানুষের জীবনযাত্রা ও জীবিকা ব্যাহত করে। এসব
+                            দুর্যোগে সবচেয়ে বেশি ক্ষতিগ্রস্ত হয় নিম্নআয়ের পরিবার, শিশু,
+                            নারী, বয়স্ক ব্যক্তি এবং প্রতিবন্ধী ব্যক্তিরা।
+                        </p>
+                        <p>
+                            দুর্যোগের সময় নিরাপদ খাবার, বিশুদ্ধ পানীয় জল, প্রাথমিক
+                            চিকিৎসা এবং জরুরি আশ্রয়ের অভাব পরিস্থিতিকে আরও কঠিন করে
+                            তোলে। একই সঙ্গে অপরিকল্পিত নগরায়ণ, পানি নিষ্কাশনের দুর্বল
+                            ব্যবস্থা, অপরিচ্ছন্ন নালা এবং দুর্যোগ সম্পর্কে সচেতনতার অভাব
+                            শহরাঞ্চলে ক্ষয়ক্ষতির ঝুঁকি বাড়ায়।
+                        </p>
+                        <p>
+                            এই বাস্তবতা বিবেচনায় “জরুরি দুর্যোগ ও ত্রাণ সহায়তা”
+                            প্রকল্পটি গ্রহণের পরিকল্পনা করা হয়েছে। প্রকল্পটির উদ্দেশ্য
+                            শুধু দুর্যোগের পরে ক্ষতিগ্রস্ত মানুষের পাশে দাঁড়ানো নয়; বরং
+                            দুর্যোগের আগেই স্থানীয় পর্যায়ে প্রস্তুতি গ্রহণ এবং ছোট
+                            পরিসরে ঝুঁকি হ্রাসমূলক নগর উন্নয়ন কার্যক্রম পরিচালনা করা।
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200/70">
+                                <p class="font-bold text-emerald-950 text-sm mb-1">
+                                    ১. দুর্যোগকালীন জরুরি ত্রাণ ও মানবিক সহায়তা
+                                </p>
+                                <p class="text-xs text-slate-700">
+                                    ক্ষতিগ্রস্ত পরিবার ও শিশুদের জন্য দ্রুত খাদ্য, বিশুদ্ধ
+                                    পানি, প্রাথমিক চিকিৎসা ও পরিচ্ছন্নতা সামগ্রী
+                                    সরবরাহ।
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                                <p class="font-bold text-slate-900 text-sm mb-1">
+                                    ২. নগরভিত্তিক প্রতিরোধমূলক উদ্যোগ
+                                </p>
+                                <p class="text-xs text-slate-700">
+                                    জলাবদ্ধতা ও স্থানীয় দুর্যোগের ঝুঁকি কমাতে
+                                    পরিচ্ছন্নতা, সচেতনতা এবং স্বেচ্ছাসেবক প্রস্তুতি
+                                    জোরদার করা।
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Objectives -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ২
+                        </span>
+                        প্রকল্পের মূল উদ্দেশ্য
+                    </h2>
+                    <p class="text-slate-700 mb-5">
+                        তাৎক্ষণিক মানবিক সহায়তা ও আগাম প্রস্তুতির সমন্বয়ে ক্ষতিগ্রস্ত ও
+                        ঝুঁকিপূর্ণ জনগোষ্ঠীর নিরাপত্তা জোরদার করাই এই প্রকল্পের মূল লক্ষ্য:
+                    </p>
+                    <ul class="space-y-3 text-slate-700">
+                        {[
+                            "বন্যা, ঘূর্ণিঝড় ও অগ্নিকাণ্ডে ক্ষতিগ্রস্ত পরিবারগুলোর কাছে দ্রুত জরুরি সহায়তা পৌঁছে দেওয়া।",
+                            "দুর্যোগকবলিত শিশু ও পরিবারের জন্য শুকনো খাবার, বিশুদ্ধ পানি এবং প্রাথমিক চিকিৎসাসামগ্রী সরবরাহ করা।",
+                            "শহরাঞ্চলে জলাবদ্ধতা ও অন্যান্য স্থানীয় দুর্যোগের ঝুঁকি কমাতে ছোট পরিসরে প্রতিরোধমূলক কার্যক্রম পরিচালনা করা।",
+                            "স্থানীয় জনগণের মধ্যে দুর্যোগ প্রস্তুতি, নিরাপত্তা এবং জরুরি করণীয় সম্পর্কে সচেতনতা তৈরি করা।",
+                            "স্বেচ্ছাসেবক ও স্থানীয় জনগোষ্ঠীর মাধ্যমে একটি প্রাথমিক দুর্যোগ সহায়তা নেটওয়ার্ক গড়ে তোলা।",
+                        ].map((item) => (
+                            <li class="flex items-start gap-3">
+                                <svg
+                                    class="w-5 h-5 text-emerald-600 shrink-0 mt-1"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M5 13l4 4L19 7"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 3: Main Activities -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৩
+                        </span>
+                        প্রকল্পের প্রধান কার্যক্রম
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ক. জরুরি ত্রাণ সহায়তা
+                            </h3>
+                            <p class="text-sm text-slate-700 mb-3">
+                                দুর্যোগের ধরন ও ক্ষয়ক্ষতির মাত্রা অনুযায়ী ক্ষতিগ্রস্ত
+                                পরিবারগুলোর কাছে জরুরি সহায়তা পৌঁছে দেওয়া হবে:
+                            </p>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    ক্ষতিগ্রস্ত পরিবারগুলোর জন্য শুকনো খাবার ও সহজে
+                                    সংরক্ষণযোগ্য খাদ্যসামগ্রী বিতরণ।
+                                </li>
+                                <li>
+                                    নিরাপদ পানীয় জল ও পানি বিশুদ্ধকরণ সামগ্রী
+                                    সরবরাহ।
+                                </li>
+                                <li>
+                                    প্রাথমিক চিকিৎসার জন্য প্রয়োজনীয় ও নিরাপদ
+                                    চিকিৎসাসামগ্রী বিতরণ।
+                                </li>
+                                <li>
+                                    শিশু ও পরিবারের জন্য প্রয়োজনীয় স্বাস্থ্যবিধি ও
+                                    পরিচ্ছন্নতা সামগ্রী সরবরাহ।
+                                </li>
+                                <li>
+                                    প্রয়োজন অনুযায়ী দুর্গত এলাকায় ত্রাণসামগ্রী পরিবহন
+                                    ও বিতরণে সহায়তা।
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                খ. নগরভিত্তিক দুর্যোগ ঝুঁকি হ্রাস
+                            </h3>
+                            <p class="text-sm text-slate-700 mb-3">
+                                দুর্যোগের ক্ষয়ক্ষতি কমাতে স্থানীয় পর্যায়ে ছোট ও
+                                বাস্তবসম্মত কিছু উদ্যোগ গ্রহণ করা হবে:
+                            </p>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    স্থানীয় কর্তৃপক্ষের সঙ্গে সমন্বয় করে নালা ও পানি
+                                    নিষ্কাশনের পথ পরিষ্কার রাখার উদ্যোগে সহায়তা।
+                                </li>
+                                <li>
+                                    নির্দিষ্ট ঝুঁকিপূর্ণ স্থানে বর্জ্য অপসারণ ও পরিচ্ছন্নতা
+                                    কার্যক্রম পরিচালনা।
+                                </li>
+                                <li>
+                                    জরুরি আশ্রয়কেন্দ্র, নিরাপদ চলাচলের পথ এবং জরুরি
+                                    যোগাযোগের তথ্য সম্পর্কে সচেতনতা তৈরি।
+                                </li>
+                                <li>
+                                    প্রাথমিক চিকিৎসা ও জরুরি সাড়াদান বিষয়ে স্থানীয়
+                                    স্বেচ্ছাসেবকদের প্রশিক্ষণ।
+                                </li>
+                                <li>
+                                    দুর্যোগের সময় ব্যবহারের জন্য সীমিতসংখ্যক প্রাথমিক
+                                    সহায়তা কিট প্রস্তুত ও সংরক্ষণ।
+                                </li>
+                                <li>
+                                    অগ্নিকাণ্ড, জলাবদ্ধতা ও ঘূর্ণিঝড়ের সময় নিরাপদ
+                                    আচরণ সম্পর্কে প্রচারণা।
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                গ. দুর্যোগ প্রস্তুতি ও সচেতনতা
+                            </h3>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    স্থানীয় জনগণের অংশগ্রহণে ছোট পরিসরে সচেতনতামূলক
+                                    সভা আয়োজন।
+                                </li>
+                                <li>
+                                    জরুরি যোগাযোগ নম্বর ও স্থানীয় সহায়তা ব্যবস্থার
+                                    তথ্য প্রচার।
+                                </li>
+                                <li>
+                                    শিশু, নারী, বয়স্ক ব্যক্তি ও প্রতিবন্ধী ব্যক্তিদের
+                                    দুর্যোগকালীন বিশেষ প্রয়োজন সম্পর্কে সচেতনতা তৈরি।
+                                </li>
+                                <li>
+                                    স্বেচ্ছাসেবকদের দায়িত্ব ও যোগাযোগের ব্যবস্থা
+                                    নির্ধারণ।
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Beneficiaries -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৪
+                        </span>
+                        সম্ভাব্য উপকারভোগী
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের আওতায় দুর্যোগকবলিত ও ঝুঁকিপূর্ণ জনগোষ্ঠীকে সর্বোচ্চ
+                        অগ্রাধিকার দেওয়া হবে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {[
+                            "বন্যা ও ঘূর্ণিঝড়ে ক্ষতিগ্রস্ত নিম্নআয়ের পরিবার।",
+                            "অগ্নিকাণ্ডে ক্ষতিগ্রস্ত অসহায় পরিবার।",
+                            "ঝুঁকিপূর্ণ শহরাঞ্চলে বসবাসকারী দরিদ্র জনগোষ্ঠী।",
+                            "শিশু, নারী, বয়স্ক ব্যক্তি ও প্রতিবন্ধী ব্যক্তি।",
+                            "দুর্যোগপ্রবণ এলাকায় বসবাসকারী সুবিধাবঞ্চিত মানুষ।",
+                        ].map((item) => (
+                            <li class="flex items-center gap-2.5 bg-emerald-50/70 border border-emerald-100 rounded-lg px-4 py-3 text-sm font-medium text-emerald-950">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-600 italic border-l-4 border-emerald-600 pl-4 py-1">
+                        উপকারভোগীর চূড়ান্ত সংখ্যা ও তালিকা দুর্যোগের পরিস্থিতি, স্থানীয়
+                        জরিপ এবং প্রকৃত প্রয়োজনের ভিত্তিতে নির্ধারণ করা হবে।
+                    </p>
+                </section>
+
+                <!-- Section 5: Budget -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৫
+                        </span>
+                        প্রকল্পের প্রস্তাবিত বাজেট
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পের মোট অনুমোদিত বাজেট <strong>১,০০,০০০ টাকা</strong>
+                        । এর ৬০ শতাংশ (৬০,০০০ টাকা) জরুরি ত্রাণ সহায়তার জন্য এবং ৪০
+                        শতাংশ (৪০,০০০ টাকা) নগরভিত্তিক দুর্যোগ ঝুঁকি হ্রাস ও প্রস্তুতিমূলক
+                        কার্যক্রমের জন্য বরাদ্দ করা হয়েছে:
+                    </p>
+
+                    <div class="space-y-6">
+                        <!-- Part A -->
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-emerald-900 text-white text-sm">
+                                        <th
+                                            class="py-3 px-5 font-semibold"
+                                            colspan="3"
+                                        >
+                                            ক. জরুরি দুর্যোগ ও ত্রাণ সহায়তা (৬০%)
+                                        </th>
+                                    </tr>
+                                    <tr class="bg-slate-100 text-slate-700 text-sm">
+                                        <th class="py-3 px-5 font-semibold border-b border-slate-200">
+                                            ব্যয়ের খাত
+                                        </th>
+                                        <th class="py-3 px-5 font-semibold border-b border-slate-200 text-center">
+                                            অনুপাত
+                                        </th>
+                                        <th class="py-3 px-5 font-semibold border-b border-slate-200 text-right">
+                                            বরাদ্দ
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-700">
+                                    {reliefBudgetItems.map((row) => (
+                                        <tr class="hover:bg-slate-50/80 transition-colors">
+                                            <td class="py-3 px-5">
+                                                {row.category}
+                                            </td>
+                                            <td class="py-3 px-5 text-center text-sm text-slate-500">
+                                                {row.share}
+                                            </td>
+                                            <td class="py-3 px-5 text-right font-medium">
+                                                {row.amount}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                                <tfoot>
+                                    <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                        <td class="py-3.5 px-5" colspan="2">
+                                            উপমোট: জরুরি ত্রাণ
+                                        </td>
+                                        <td class="py-3.5 px-5 text-right">
+                                            ৬০,০০০ টাকা
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+
+                        <!-- Part B -->
+                        <div class="overflow-x-auto rounded-xl border border-slate-200">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-teal-900 text-white text-sm">
+                                        <th
+                                            class="py-3 px-5 font-semibold"
+                                            colspan="3"
+                                        >
+                                            খ. নগরভিত্তিক দুর্যোগ ঝুঁকি হ্রাস (৪০%)
+                                        </th>
+                                    </tr>
+                                    <tr class="bg-slate-100 text-slate-700 text-sm">
+                                        <th class="py-3 px-5 font-semibold border-b border-slate-200">
+                                            ব্যয়ের খাত
+                                        </th>
+                                        <th class="py-3 px-5 font-semibold border-b border-slate-200 text-center">
+                                            অনুপাত
+                                        </th>
+                                        <th class="py-3 px-5 font-semibold border-b border-slate-200 text-right">
+                                            বরাদ্দ
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-700">
+                                    {riskReductionBudgetItems.map((row) => (
+                                        <tr class="hover:bg-slate-50/80 transition-colors">
+                                            <td class="py-3 px-5">
+                                                {row.category}
+                                            </td>
+                                            <td class="py-3 px-5 text-center text-sm text-slate-500">
+                                                {row.share}
+                                            </td>
+                                            <td class="py-3 px-5 text-right font-medium">
+                                                {row.amount}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                                <tfoot>
+                                    <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                        <td class="py-3.5 px-5" colspan="2">
+                                            উপমোট: ঝুঁকি হ্রাস কার্যক্রম
+                                        </td>
+                                        <td class="py-3.5 px-5 text-right">
+                                            ৪০,০০০ টাকা
+                                        </td>
+                                    </tr>
+                                    <tr class="bg-slate-900 text-white font-bold">
+                                        <td class="py-4 px-5" colspan="2">
+                                            সর্বমোট অনুমোদিত বাজেট
+                                        </td>
+                                        <td class="py-4 px-5 text-right text-lg">
+                                            ১,০০,০০০ টাকা
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p class="mt-4 text-sm text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-lg p-3.5">
+                        <strong>দ্রষ্টব্য:</strong> বাজেটটি প্রস্তাবিত খাতভিত্তিক
+                        বিভাজন। স্থানীয় বাজারদর, দুর্যোগের ধরন ও বাস্তব প্রয়োজন
+                        অনুযায়ী ব্যয়ের খাত সমন্বয় করা হতে পারে। জরুরি ত্রাণের জন্য
+                        বরাদ্দকৃত অর্থ প্রতিরোধমূলক কাজে স্থানান্তর করা হবে না, যদি না
+                        যথাযথ অনুমোদন নেওয়া হয়।
+                    </p>
+                </section>
+
+                <!-- Section 6: Implementation Plan -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৬
+                        </span>
+                        বাস্তবায়ন পরিকল্পনা
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রস্তুতি, প্রতিরোধ ও তাৎক্ষণিক সাড়াদানের সমন্বয়ে প্রকল্পটি
+                        তিনটি পর্যায়ে বাস্তবায়নের পরিকল্পনা করা হয়েছে:
+                    </p>
+                    <div class="space-y-4">
+                        {phases.map((phase) => (
+                            <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="shrink-0 w-10 h-10 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                                    {phase.step}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 mb-1">
+                                        {phase.title}
+                                    </h3>
+                                    <p class="text-sm text-slate-700">
+                                        {phase.desc}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <!-- Section 7: Expected Outcomes -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৭
+                        </span>
+                        প্রত্যাশিত ফলাফল
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পটি সফলভাবে বাস্তবায়িত হলে সংশ্লিষ্ট এলাকায় নিম্নোক্ত
+                        ইতিবাচক ফলাফল প্রত্যাশা করা হচ্ছে:
+                    </p>
+                    <ul class="space-y-2.5 text-slate-700 list-disc list-inside">
+                        <li>
+                            দুর্যোগে ক্ষতিগ্রস্ত পরিবারগুলো দ্রুত জরুরি খাদ্য ও বিশুদ্ধ পানি
+                            পাওয়ার সুযোগ পাবে।
+                        </li>
+                        <li>
+                            প্রাথমিক চিকিৎসা ও স্বাস্থ্যবিধি সামগ্রী পাওয়ার মাধ্যমে
+                            দুর্যোগ-পরবর্তী স্বাস্থ্যঝুঁকি কিছুটা কমবে।
+                        </li>
+                        <li>
+                            স্থানীয় পর্যায়ে পানি নিষ্কাশন ও পরিচ্ছন্নতা ব্যবস্থার
+                            উন্নয়নে সহায়তা হবে।
+                        </li>
+                        <li>
+                            জনগণের মধ্যে দুর্যোগ মোকাবিলার প্রস্তুতি ও সচেতনতা বৃদ্ধি
+                            পাবে।
+                        </li>
+                        <li>
+                            প্রশিক্ষিত ও প্রস্তুত স্বেচ্ছাসেবকদের মাধ্যমে জরুরি সহায়তা
+                            কার্যক্রম আরও সংগঠিত হবে।
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Monitoring & Accountability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৮
+                        </span>
+                        পর্যবেক্ষণ ও জবাবদিহিতা
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের অর্থ ও কার্যক্রমের স্বচ্ছতা নিশ্চিত করতে নিচের
+                        ব্যবস্থাগুলো গ্রহণ করা হবে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-700">
+                        {accountabilityItems.map((item) => (
+                            <li class="flex items-start gap-2.5 bg-slate-50 border border-slate-200/70 rounded-lg px-4 py-3 text-sm text-slate-800">
+                                <svg
+                                    class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12l2 2 4-4"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 9: Limitations & Sustainability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৯
+                        </span>
+                        প্রকল্পের সীমাবদ্ধতা ও স্থায়িত্ব
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            ১,০০,০০০ টাকার এই প্রকল্পটি সীমিত পরিসরে বাস্তবায়নের
+                            জন্য পরিকল্পিত। এই বাজেটে বড় আকারের অবকাঠামো নির্মাণ,
+                            স্থায়ী ড্রেনেজ ব্যবস্থা বা ব্যাপক নগর উন্নয়ন সম্ভব নয়। তাই
+                            নগরভিত্তিক অংশে বিদ্যমান পানি নিষ্কাশন ব্যবস্থার
+                            পরিচ্ছন্নতা, ঝুঁকিপূর্ণ স্থান চিহ্নিতকরণ, সচেতনতা এবং
+                            স্বেচ্ছাসেবক প্রস্তুতির মতো ছোট উদ্যোগকে অগ্রাধিকার দেওয়া
+                            হবে।
+                        </p>
+                        <p>
+                            এছাড়া প্রকল্পের কার্যক্রম স্থানীয় কর্তৃপক্ষের অনুমতি ও
+                            সমন্বয়ের ভিত্তিতে পরিচালিত হবে। দীর্ঘমেয়াদে স্থানীয় জনগণ
+                            ও স্বেচ্ছাসেবকদের সম্পৃক্ত রাখার মাধ্যমে কিছু প্রস্তুতিমূলক
+                            কার্যক্রম চালু রাখার চেষ্টা করা হবে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 10: Conclusion -->
+                <section class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white rounded-2xl p-8 md:p-12 shadow-md">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-700 text-emerald-100 text-base font-bold">
+                            ১০
+                        </span>
+                        উপসংহার
+                    </h2>
+                    <div class="space-y-4 text-emerald-50/95 leading-relaxed">
+                        <p>
+                            দুর্যোগ মোকাবিলায় শুধু তাৎক্ষণিক ত্রাণ সহায়তা যথেষ্ট নয়;
+                            প্রয়োজন আগাম প্রস্তুতি, সচেতনতা এবং স্থানীয় পর্যায়ে ঝুঁকি
+                            হ্রাসের উদ্যোগ। “জরুরি দুর্যোগ ও ত্রাণ সহায়তা” প্রকল্পটি এই
+                            দুটি দিককে একত্রিত করে একটি সমন্বিত মানবিক উদ্যোগ হিসেবে
+                            কাজ করার পরিকল্পনা করছে।
+                        </p>
+                        <p>
+                            অনুমোদিত ১,০০,০০০ টাকার যথাযথ ব্যবহার, স্থানীয় জনগণের
+                            অংশগ্রহণ এবং সংশ্লিষ্ট কর্তৃপক্ষের সঙ্গে সমন্বয়ের মাধ্যমে
+                            প্রকল্পটি দুর্যোগের সময় অসহায় মানুষের পাশে দাঁড়ানোর
+                            পাশাপাশি ভবিষ্যৎ দুর্যোগের ক্ষয়ক্ষতি কমাতেও সহায়ক হবে।
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </article>
+</ProjectLayout>

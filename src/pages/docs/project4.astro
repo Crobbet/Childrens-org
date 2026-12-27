@@ -1,0 +1,552 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const pageTitle = "প্রকল্প প্রতিবেদন ও প্রস্তাবনা: ফ্রি মেডিকেল ক্যাম্প ও ওষুধ বিতরণ";
+const pageDescription =
+    "দরিদ্র শিশু ও পরিবারের সদস্যদের জন্য বিনামূল্যে প্রাথমিক চিকিৎসা, চোখের পরীক্ষা, কৃমিনাশক ও প্রয়োজনীয় ওষুধ বিতরণের প্রকল্প প্রতিবেদন ও প্রস্তাবনা।";
+
+const projectMeta = [
+    { label: "প্রকল্পের ধরন", value: "স্বাস্থ্যসেবা ও জনকল্যাণ" },
+    { label: "বিভাগ", value: "স্বাস্থ্য ও পুষ্টি" },
+    { label: "প্রকল্পের অবস্থা", value: "সম্পন্ন", highlight: true },
+    { label: "সম্ভাব্য উপকারভোগী", value: "নির্ধারিত হবে" },
+    { label: "অনুমোদিত বাজেট", value: "১,০০,০০০ টাকা" },
+    { label: "বাস্তবায়নকারী সংস্থা", value: "Children &s Oraganization" },
+];
+
+const budgetItems = [
+    {
+        category: "চিকিৎসক ও স্বাস্থ্যকর্মীদের সম্মানী",
+        amount: "২০,০০০ টাকা",
+        share: "২০%",
+    },
+    { category: "ওষুধ ও চিকিৎসা সামগ্রী", amount: "৩০,০০০ টাকা", share: "৩০%" },
+    {
+        category: "চোখের পরীক্ষা ও প্রয়োজনীয় সরঞ্জাম",
+        amount: "১২,০০০ টাকা",
+        share: "১২%",
+    },
+    {
+        category: "কৃমিনাশক ও অন্যান্য প্রয়োজনীয় ওষুধ",
+        amount: "৮,০০০ টাকা",
+        share: "৮%",
+    },
+    {
+        category: "মেডিকেল ক্যাম্পের স্থান ও ব্যবস্থাপনা",
+        amount: "৮,০০০ টাকা",
+        share: "৮%",
+    },
+    { category: "পরিবহন ও সরবরাহ ব্যবস্থা", amount: "৭,০০০ টাকা", share: "৭%" },
+    {
+        category: "স্বাস্থ্য সচেতনতা ও প্রচার কার্যক্রম",
+        amount: "৫,০০০ টাকা",
+        share: "৫%",
+    },
+    { category: "অন্যান্য আনুষঙ্গিক ব্যয়", amount: "১০,০০০ টাকা", share: "১০%" },
+];
+
+const phases = [
+    {
+        step: "০১",
+        title: "প্রথম পর্যায়: প্রস্তুতি ও সমন্বয়",
+        desc: "মেডিকেল ক্যাম্পের জন্য উপযুক্ত ও নিরাপদ স্থান নির্বাচন, চিকিৎসক ও স্বাস্থ্যকর্মীদের সঙ্গে সমন্বয় এবং প্রয়োজনীয় প্রাথমিক চিকিৎসা সামগ্রী সংগ্রহের ব্যবস্থা করা হয়।",
+    },
+    {
+        step: "০২",
+        title: "দ্বিতীয় পর্যায়: উপকারভোগী শনাক্তকরণ",
+        desc: "স্থানীয় পর্যায়ে প্রচার, স্বেচ্ছাসেবক যোগাযোগ ও কমিউনিটি সমন্বয়ের মাধ্যমে দরিদ্র শিশু এবং পরিবারের সদস্যদের ক্যাম্পে অংশগ্রহণের জন্য উৎসাহিত করা হয়।",
+    },
+    {
+        step: "০৩",
+        title: "তৃতীয় পর্যায়: মেডিকেল ক্যাম্প পরিচালনা",
+        desc: "নির্ধারিত স্থানে চিকিৎসক ও স্বাস্থ্যকর্মীদের উপস্থিতিতে সাধারণ স্বাস্থ্য পরীক্ষা, প্রাথমিক দৃষ্টিশক্তি ও চোখের পরীক্ষা এবং প্রয়োজনীয় চিকিৎসা পরামর্শ প্রদান করা হয়।",
+    },
+    {
+        step: "০৪",
+        title: "চতুর্থ পর্যায়: ওষুধ বিতরণ ও পরামর্শ",
+        desc: "চিকিৎসকের নির্দেশনা অনুযায়ী প্রয়োজনীয় ওষুধ ও কৃমিনাশক বিনামূল্যে বিতরণ করা হয়। পাশাপাশি সঠিক মাত্রা, সেবনবিধি, সতর্কতা ও পরবর্তী চিকিৎসার প্রয়োজনীয়তা সম্পর্কে জানানো হয়।",
+    },
+    {
+        step: "০৫",
+        title: "পঞ্চম পর্যায়: মূল্যায়ন ও প্রতিবেদন প্রস্তুত",
+        desc: "মেডিকেল ক্যাম্পে অংশগ্রহণকারীর সংখ্যা, প্রদত্ত চিকিৎসাসেবা, বিতরণকৃত ওষুধ এবং প্রকৃত ব্যয়ের হিসাব পর্যালোচনা করে একটি পূর্ণাঙ্গ মূল্যায়ন প্রতিবেদন প্রস্তুত করা হয়।",
+    },
+];
+
+const accountabilityRecords = [
+    "মেডিকেল ক্যাম্পে অংশগ্রহণকারী রোগীর সংখ্যা।",
+    "শিশু ও প্রাপ্তবয়স্ক উপকারভোগীর পৃথক হিসাব।",
+    "পরিচালিত স্বাস্থ্য পরীক্ষার বিবরণ।",
+    "বিতরণকৃত ওষুধের তালিকা ও পরিমাণ।",
+    "চিকিৎসক ও স্বাস্থ্যকর্মীদের কার্যক্রমের বিবরণ।",
+    "প্রকল্পের অনুমোদিত বাজেট ও প্রকৃত ব্যয়ের হিসাব।",
+];
+---
+
+<ProjectLayout title={pageTitle} description={pageDescription}>
+    <article>
+        <!-- Hero Header -->
+        <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-16 md:py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 text-emerald-100 text-sm font-medium px-3.5 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                    প্রকল্প প্রতিবেদন ও প্রস্তাবনা • সম্পন্ন
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-5">
+                    ফ্রি মেডিকেল ক্যাম্প ও ওষুধ বিতরণ
+                </h1>
+                <p class="text-emerald-100 text-lg md:text-xl leading-relaxed max-w-2xl">
+                    দরিদ্র শিশু ও তাদের পরিবারের সদস্যদের জন্য বিনামূল্যে প্রাথমিক
+                    চিকিৎসা, চোখের পরীক্ষা, কৃমিনাশক ও প্রয়োজনীয় ওষুধ সরবরাহের
+                    মাধ্যমে স্বাস্থ্যসেবার বৈষম্য কমানোর একটি মানবিক উদ্যোগ।
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-4xl mx-auto px-6 -mt-8 pb-20">
+            <!-- Project Metadata Card -->
+            <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 md:p-8 mb-12">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-700 mb-5">
+                    প্রকল্পের সংক্ষিপ্ত পরিচিতি
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {projectMeta.map((item) => (
+                        <div class="border-l-2 border-emerald-600/30 pl-4">
+                            <p class="text-xs text-slate-500 mb-1">
+                                {item.label}
+                            </p>
+                            <p
+                                class={`font-semibold ${
+                                    item.highlight
+                                        ? "text-emerald-800 bg-emerald-50 inline-block px-2.5 py-0.5 rounded-md text-sm border border-emerald-200"
+                                        : "text-slate-900"
+                                }`}
+                            >
+                                {item.value}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Article Body -->
+            <div class="space-y-12 leading-relaxed text-[1.0625rem]">
+                <!-- Section 1: Background -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ১
+                        </span>
+                        প্রকল্পের পটভূমি
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            সুস্বাস্থ্য মানুষের মৌলিক অধিকার এবং একটি কর্মক্ষম, সচেতন
+                            সমাজের অন্যতম প্রধান ভিত্তি। কিন্তু আর্থিক অসচ্ছলতা এবং
+                            চিকিৎসাসেবার সীমিত সুযোগের কারণে সমাজের অনেক দরিদ্র
+                            পরিবার প্রয়োজনীয় প্রাথমিক স্বাস্থ্যসেবা থেকে বঞ্চিত হয়।
+                            বিশেষ করে নিম্ন আয়ের পরিবারের শিশুদের ক্ষেত্রে সাধারণ
+                            অসুস্থতা, চোখের সমস্যা, কৃমি সংক্রমণ এবং অন্যান্য প্রাথমিক
+                            স্বাস্থ্য সমস্যার যথাসময়ে চিকিৎসা না হওয়ার ঝুঁকি থাকে।
+                        </p>
+                        <p>
+                            অনেক পরিবার অর্থনৈতিক সীমাবদ্ধতার কারণে চিকিৎসকের
+                            পরামর্শ নেওয়া কিংবা প্রয়োজনীয় ওষুধ কেনার সামর্থ্য রাখে
+                            না। ফলে সাধারণ ও সহজে নিরাময়যোগ্য স্বাস্থ্য সমস্যাও অনেক
+                            সময় অবহেলা ও বিলম্বের কারণে জটিল আকার ধারণ করতে পারে,
+                            যা শিশুর পড়াশোনা ও পরিবারের দৈনন্দিন আয়ে বাড়তি চাপ
+                            সৃষ্টি করে।
+                        </p>
+                        <p>
+                            এই পরিস্থিতি বিবেচনায় দরিদ্র শিশু ও তাদের পরিবারের
+                            সদস্যদের জন্য বিনামূল্যে প্রাথমিক চিকিৎসা, স্বাস্থ্য পরীক্ষা
+                            এবং প্রয়োজনীয় ওষুধ সরবরাহের লক্ষ্যে ‘ফ্রি মেডিকেল ক্যাম্প ও
+                            ওষুধ বিতরণ’ প্রকল্পটি গ্রহণ করা হয়েছে। প্রকল্পটির আওতায়
+                            চিকিৎসক ও স্বাস্থ্যকর্মীদের সহযোগিতায় একটি সুসংগঠিত
+                            মেডিকেল ক্যাম্প পরিচালনা করা হয়, যেখানে সাধারণ স্বাস্থ্য
+                            পরীক্ষা, চোখের প্রাথমিক পরীক্ষা, কৃমি সংক্রমণ সম্পর্কে
+                            পরামর্শ এবং চিকিৎসকের নির্দেশনা অনুযায়ী প্রয়োজনীয় ওষুধ
+                            বিনামূল্যে সরবরাহ করা হয়।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 2: Objectives -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ২
+                        </span>
+                        প্রকল্পের মূল উদ্দেশ্য
+                    </h2>
+                    <p class="text-slate-700 mb-5">
+                        এই প্রকল্পের প্রধান উদ্দেশ্য হলো আর্থিকভাবে অসচ্ছল শিশু ও
+                        পরিবারের সদস্যদের জন্য সহজলভ্য, নিরাপদ ও বিনামূল্যের প্রাথমিক
+                        স্বাস্থ্যসেবা নিশ্চিত করা, যাতে প্রাথমিক পর্যায়েই রোগ শনাক্ত ও
+                        প্রতিরোধ করা সম্ভব হয়।
+                    </p>
+                    <h3 class="font-semibold text-slate-900 mb-3">
+                        নির্দিষ্ট উদ্দেশ্যসমূহ:
+                    </h3>
+                    <ul class="space-y-3 text-slate-700">
+                        {[
+                            "দরিদ্র শিশু ও পরিবারের সদস্যদের বিনামূল্যে প্রাথমিক চিকিৎসা প্রদান।",
+                            "সাধারণ স্বাস্থ্য সমস্যাগুলো প্রাথমিক পর্যায়ে শনাক্ত করতে সহায়তা করা।",
+                            "শিশুদের চোখের স্বাস্থ্য পরীক্ষা ও প্রয়োজনীয় পরামর্শ প্রদান।",
+                            "কৃমি সংক্রমণ প্রতিরোধ ও চিকিৎসা সম্পর্কে সচেতনতা তৈরি।",
+                            "চিকিৎসকের পরামর্শ অনুযায়ী প্রয়োজনীয় ওষুধ বিনামূল্যে সরবরাহ।",
+                            "স্বাস্থ্য ও পরিচ্ছন্নতা সম্পর্কে সাধারণ মানুষের সচেতনতা বৃদ্ধি।",
+                            "প্রয়োজনে জটিল রোগীদের উপযুক্ত হাসপাতাল বা বিশেষজ্ঞ চিকিৎসকের কাছে পাঠানোর ব্যবস্থা করা।",
+                        ].map((item) => (
+                            <li class="flex items-start gap-3">
+                                <svg
+                                    class="w-5 h-5 text-emerald-600 shrink-0 mt-1"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M5 13l4 4L19 7"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 3: Activities -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৩
+                        </span>
+                        প্রকল্পের আওতাভুক্ত কার্যক্রম
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        ক্যাম্পে আগত উপকারভোগীদের বহুমুখী স্বাস্থ্য চাহিদা পূরণে প্রকল্পটি
+                        নিচের পাঁচটি প্রধান কার্যক্রমের মাধ্যমে পরিচালিত হয়েছে:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ক. সাধারণ স্বাস্থ্য পরীক্ষা
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                মেডিকেল ক্যাম্পে আগত শিশু ও পরিবারের সদস্যদের
+                                প্রাথমিক স্বাস্থ্য পরীক্ষা করা হয়। সাধারণ জ্বর, সর্দি,
+                                কাশি, ত্বকের সমস্যা এবং অন্যান্য সাধারণ শারীরিক
+                                অসুস্থতা সম্পর্কে চিকিৎসকের পরামর্শ প্রদান করা হয়।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                খ. চোখের পরীক্ষা
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                শিশু ও প্রাপ্তবয়স্কদের প্রাথমিক দৃষ্টিশক্তি পরীক্ষা এবং
+                                চোখের সাধারণ সমস্যাগুলো শনাক্ত করার উদ্যোগ নেওয়া হয়।
+                                যাদের অতিরিক্ত পরীক্ষা বা বিশেষজ্ঞের পরামর্শ প্রয়োজন,
+                                তাদের উপযুক্ত চিকিৎসাকেন্দ্রে যাওয়ার পরামর্শ দেওয়া
+                                হয়।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                গ. কৃমিনাশক ওষুধ ও স্বাস্থ্য পরামর্শ
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                শিশুদের মধ্যে কৃমি সংক্রমণ প্রতিরোধ এবং এ বিষয়ে
+                                সচেতনতা তৈরিতে গুরুত্ব দেওয়া হয়। বয়স, স্বাস্থ্যগত
+                                অবস্থা ও চিকিৎসকের নির্দেশনা অনুযায়ী কৃমিনাশক ওষুধ
+                                প্রদানের ব্যবস্থা রাখা হয়।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ঘ. বিনামূল্যে ওষুধ বিতরণ
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                চিকিৎসকের পরামর্শ অনুযায়ী রোগীদের প্রয়োজনীয় ওষুধ
+                                বিনামূল্যে সরবরাহ করা হয়। ওষুধ বিতরণের সময় সঠিক
+                                মাত্রা, সেবনবিধি এবং প্রয়োজনীয় সতর্কতা সম্পর্কে রোগী
+                                ও অভিভাবকদের বুঝিয়ে দেওয়া হয়।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80 md:col-span-2">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ঙ. স্বাস্থ্য সচেতনতামূলক পরামর্শ
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                মেডিকেল ক্যাম্পে আগত ব্যক্তিদের ব্যক্তিগত পরিচ্ছন্নতা,
+                                নিরাপদ পানি পান, সুষম খাদ্য গ্রহণ, শিশুদের স্বাস্থ্য
+                                পরিচর্যা এবং সংক্রামক রোগ প্রতিরোধ সম্পর্কে সহজ ভাষায়
+                                পরামর্শ দেওয়া হয়।
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Beneficiaries -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৪
+                        </span>
+                        সম্ভাব্য উপকারভোগী
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের দ্বিতীয় ধাপে উপকারভোগীদের চূড়ান্ত সংখ্যা ও বিস্তারিত
+                        তথ্য নির্ধারণ করা হবে। প্রাথমিকভাবে নিম্নোক্ত জনগোষ্ঠীকে
+                        অগ্রাধিকার দেওয়া হয়েছে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {[
+                            "নিম্ন আয়ের পরিবারের শিশু।",
+                            "পথশিশু ও সুবিধাবঞ্চিত শিশু।",
+                            "দরিদ্র ও অসচ্ছল পরিবারের সদস্য।",
+                            "চিকিৎসাসেবা গ্রহণের সামর্থ্য সীমিত এমন ব্যক্তি।",
+                            "চোখের সমস্যা বা সাধারণ স্বাস্থ্য সমস্যায় ভুগছেন এমন শিশু ও প্রাপ্তবয়স্ক।",
+                        ].map((item) => (
+                            <li class="flex items-center gap-2.5 bg-emerald-50/70 border border-emerald-100 rounded-lg px-4 py-3 text-sm font-medium text-emerald-950">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-600 italic border-l-4 border-emerald-600 pl-4 py-1">
+                        উপকারভোগী নির্বাচনের ক্ষেত্রে আর্থিক অবস্থা, চিকিৎসার
+                        প্রয়োজনীয়তা এবং স্থানীয় পর্যায়ের বাস্তব পরিস্থিতি বিবেচনা করা
+                        হবে।
+                    </p>
+                </section>
+
+                <!-- Section 5: Budget -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৫
+                        </span>
+                        অনুমোদিত বাজেট
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পটি বাস্তবায়নের জন্য মোট{" "}
+                        <strong>১,০০,০০০ টাকা</strong> বাজেট অনুমোদন করা হয়েছে।
+                        খাতওয়ারি বরাদ্দের বিবরণ নিচে দেওয়া হলো:
+                    </p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-sm">
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200">
+                                        ব্যয়ের খাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-center">
+                                        অনুপাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-right">
+                                        বরাদ্দ
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                {budgetItems.map((row) => (
+                                    <tr class="hover:bg-slate-50/80 transition-colors">
+                                        <td class="py-3.5 px-5">
+                                            {row.category}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-center text-sm text-slate-500">
+                                            {row.share}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-right font-medium">
+                                            {row.amount}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                    <td class="py-4 px-5" colspan="2">
+                                        সর্বমোট অনুমোদিত বাজেট
+                                    </td>
+                                    <td class="py-4 px-5 text-right text-lg">
+                                        ১,০০,০০০ টাকা
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-lg p-3.5">
+                        <strong>দ্রষ্টব্য:</strong> এটি একটি নমুনা বাজেট বিভাজন।
+                        প্রকৃত ব্যয়ের বিবরণ সংস্থার অনুমোদিত বাজেট ও বাস্তব হিসাব
+                        অনুযায়ী সংরক্ষণ করতে হবে।
+                    </p>
+                </section>
+
+                <!-- Section 6: Implementation Plan -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৬
+                        </span>
+                        বাস্তবায়ন পরিকল্পনা
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        ক্যাম্পের সুষ্ঠু সমন্বয় ও গুণগত সেবা নিশ্চিত করতে প্রকল্পটি নিচের
+                        পাঁচটি পর্যায়ে পরিচালিত হয়েছে:
+                    </p>
+                    <div class="space-y-4">
+                        {phases.map((phase) => (
+                            <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="shrink-0 w-10 h-10 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                                    {phase.step}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 mb-1">
+                                        {phase.title}
+                                    </h3>
+                                    <p class="text-sm text-slate-700">
+                                        {phase.desc}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <!-- Section 7: Achievements & Expected Outcomes -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৭
+                        </span>
+                        প্রকল্পের অর্জন ও প্রত্যাশিত ফলাফল
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পটি সম্পন্ন হওয়ার মাধ্যমে সুবিধাবঞ্চিত শিশু ও পরিবারের
+                        সদস্যদের জন্য বিনামূল্যে প্রাথমিক স্বাস্থ্যসেবা গ্রহণের সুযোগ তৈরি
+                        হয়েছে। প্রত্যাশিত ও মূল্যায়নযোগ্য অর্জনসমূহ হলো:
+                    </p>
+                    <ul class="space-y-2.5 text-slate-700 list-disc list-inside">
+                        <li>
+                            দরিদ্র পরিবারের সদস্যদের বিনামূল্যে প্রাথমিক চিকিৎসা
+                            প্রদান।
+                        </li>
+                        <li>
+                            শিশুদের সাধারণ স্বাস্থ্য সমস্যাগুলো শনাক্ত করার সুযোগ সৃষ্টি।
+                        </li>
+                        <li>চোখের স্বাস্থ্য পরীক্ষা ও প্রয়োজনীয় পরামর্শ প্রদান।</li>
+                        <li>কৃমি সংক্রমণ প্রতিরোধ সম্পর্কে সচেতনতা বৃদ্ধি।</li>
+                        <li>চিকিৎসকের পরামর্শ অনুযায়ী প্রয়োজনীয় ওষুধ সরবরাহ।</li>
+                        <li>
+                            স্বাস্থ্য ও পরিচ্ছন্নতা সম্পর্কে সাধারণ মানুষের সচেতনতা
+                            বৃদ্ধি।
+                        </li>
+                        <li>
+                            স্থানীয় পর্যায়ে বিনামূল্যের স্বাস্থ্যসেবার সুযোগ সম্প্রসারণ।
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Monitoring & Accountability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৮
+                        </span>
+                        পর্যবেক্ষণ ও জবাবদিহিতা
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের স্বচ্ছতা ও জবাবদিহিতা নিশ্চিত করার জন্য মেডিকেল
+                        ক্যাম্পের কার্যক্রম এবং আর্থিক ব্যয়ের তথ্য সংরক্ষণ করা হয়েছে।
+                        প্রকল্পের আওতায় নিম্নোক্ত তথ্য নথিভুক্ত করার ব্যবস্থা রাখা হয়েছে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {accountabilityRecords.map((record) => (
+                            <li class="flex items-start gap-2.5 bg-slate-50 border border-slate-200/70 rounded-lg px-4 py-3 text-sm text-slate-800">
+                                <svg
+                                    class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12l2 2 4-4"
+                                    />
+                                </svg>
+                                <span>{record}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-700 bg-emerald-50 border border-emerald-200/70 rounded-lg p-3.5">
+                        <strong>গোপনীয়তা ও রেফারেল ব্যবস্থা:</strong> রোগীদের
+                        ব্যক্তিগত ও চিকিৎসা-সংক্রান্ত তথ্যের গোপনীয়তা বজায় রাখা হবে।
+                        প্রয়োজনে জটিল রোগীদের পরবর্তী চিকিৎসার জন্য উপযুক্ত
+                        স্বাস্থ্যকেন্দ্রে পাঠানোর ব্যবস্থা করা হবে।
+                    </p>
+                </section>
+
+                <!-- Section 9: Future Plans -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৯
+                        </span>
+                        ভবিষ্যৎ পরিকল্পনা
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            এই উদ্যোগের অভিজ্ঞতা কাজে লাগিয়ে ভবিষ্যতে আরও বৃহৎ
+                            পরিসরে বিনামূল্যে চিকিৎসাসেবা পরিচালনার পরিকল্পনা
+                            রয়েছে। বিশেষ করে শিশুদের নিয়মিত স্বাস্থ্য পরীক্ষা, পুষ্টি
+                            সচেতনতা, চোখের যত্ন এবং প্রাথমিক স্বাস্থ্যসেবার সুযোগ
+                            সম্প্রসারণের ওপর গুরুত্ব দেওয়া হবে।
+                        </p>
+                        <p>
+                            এছাড়া স্থানীয় হাসপাতাল, চিকিৎসক, স্বাস্থ্যকর্মী এবং
+                            অন্যান্য সামাজিক সংগঠনের সঙ্গে সমন্বয় করে ভবিষ্যতে আরও
+                            বেশি সুবিধাবঞ্চিত মানুষের কাছে স্বাস্থ্যসেবা পৌঁছে দেওয়ার
+                            উদ্যোগ নেওয়া যেতে পারে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 10: Conclusion -->
+                <section class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white rounded-2xl p-8 md:p-12 shadow-md">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-700 text-emerald-100 text-base font-bold">
+                            ১০
+                        </span>
+                        উপসংহার
+                    </h2>
+                    <div class="space-y-4 text-emerald-50/95 leading-relaxed mb-8">
+                        <p>
+                            চিকিৎসাসেবা মানুষের মৌলিক অধিকার। আর্থিক অসচ্ছলতার
+                            কারণে কোনো শিশু বা পরিবারের সদস্য যেন প্রয়োজনীয় চিকিৎসা
+                            থেকে বঞ্চিত না হয়, সেই লক্ষ্যেই এই মেডিকেল ক্যাম্পের
+                            উদ্যোগ গ্রহণ করা হয়েছে।
+                        </p>
+                        <p>
+                            বিনামূল্যে চিকিৎসা, চোখের পরীক্ষা, প্রয়োজনীয় ওষুধ বিতরণ
+                            এবং স্বাস্থ্য সচেতনতামূলক পরামর্শের মাধ্যমে সুবিধাবঞ্চিত
+                            মানুষের পাশে দাঁড়ানোই এই প্রকল্পের মূল সাফল্য। আমাদের
+                            বিশ্বাস, এ ধরনের মানবিক উদ্যোগ সমাজের স্বাস্থ্যসেবার
+                            বৈষম্য কমাতে এবং একটি সুস্থ ও সচেতন প্রজন্ম গড়ে তুলতে
+                            ইতিবাচক ভূমিকা রাখবে।
+                        </p>
+                    </div>
+                    <blockquote class="border-l-4 border-amber-400 pl-5 py-1 text-lg md:text-xl font-semibold text-amber-100 italic">
+                        “সুস্বাস্থ্য সবার অধিকার, অর্থের অভাবে চিকিৎসা নয় অস্বীকার।”
+                    </blockquote>
+                </section>
+            </div>
+        </main>
+    </article>
+</ProjectLayout>

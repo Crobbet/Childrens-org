@@ -1,0 +1,546 @@
+---
+import "../../styles/global.css";
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const pageTitle = "প্রকল্প প্রস্তাবনা: অবৈতনিক পাঠশালা ও কোচিং";
+const pageDescription =
+    "ঝরে পড়া ও সুবিধাবঞ্চিত শিশুদের জন্য বিনামূল্যে পাঠদান, মৌলিক শিক্ষা এবং নৈতিক মূল্যবোধ বিকাশে আমাদের অবৈতনিক পাঠশালা ও কোচিং প্রকল্পের বিস্তারিত প্রস্তাবনা।";
+
+const projectMeta = [
+    { label: "প্রকল্পের ধরন", value: "শিক্ষা ও সামাজিক উন্নয়ন" },
+    { label: "বিভাগ", value: "শিক্ষা" },
+    {
+        label: "প্রকল্পের অবস্থা",
+        value: "Children &s Oraganization",
+        highlight: true,
+    },
+    { label: "সম্ভাব্য উপকারভোগী", value: "নির্ধারণ করা হবে" },
+    { label: "প্রস্তাবিত বাজেট", value: "প্রায় ৭০,০০০ টাকা" },
+    { label: "বাস্তবায়নকারী সংস্থা", value: "Children &s Oraganization" },
+];
+
+const budgetItems = [
+    {
+        category: "পাঠদান কেন্দ্রের স্থান ও ব্যবস্থাপনা",
+        amount: "১৫,০০০ টাকা",
+        share: "২১.৪%",
+    },
+    {
+        category: "বই, খাতা, কলম ও শিক্ষা উপকরণ",
+        amount: "১২,০০০ টাকা",
+        share: "১৭.১%",
+    },
+    {
+        category: "হোয়াইটবোর্ড, মার্কার ও পাঠদান সরঞ্জাম",
+        amount: "৮,০০০ টাকা",
+        share: "১১.৪%",
+    },
+    {
+        category: "স্বেচ্ছাসেবকদের প্রশিক্ষণ ও যাতায়াত সহায়তা",
+        amount: "১২,০০০ টাকা",
+        share: "১৭.১%",
+    },
+    {
+        category: "শিশুদের নাস্তা ও প্রয়োজনীয় সহায়তা",
+        amount: "৮,০০০ টাকা",
+        share: "১১.৪%",
+    },
+    {
+        category: "মূল্যায়ন ও শিক্ষামূলক কার্যক্রম",
+        amount: "৫,০০০ টাকা",
+        share: "৭.১%",
+    },
+    { category: "অন্যান্য আনুষঙ্গিক ব্যয়", amount: "১০,০০০ টাকা", share: "১৪.৩%" },
+];
+
+const phases = [
+    {
+        step: "০১",
+        title: "প্রথম পর্যায়: প্রস্তুতি ও স্থান নির্বাচন",
+        desc: "প্রকল্প এলাকার শিক্ষাগত পরিস্থিতি পর্যবেক্ষণ, ঝরে পড়া শিশুদের চিহ্নিতকরণ এবং পাঠদান কেন্দ্রের জন্য একটি নিরাপদ, পরিবেশবান্ধব ও সহজে যাতায়াতযোগ্য স্থান নির্ধারণ।",
+    },
+    {
+        step: "০২",
+        title: "দ্বিতীয় পর্যায়: স্বেচ্ছাসেবক সংগ্রহ ও প্রশিক্ষণ",
+        desc: "স্থানীয় শিক্ষিত তরুণ, কলেজ ও বিশ্ববিদ্যালয়ের শিক্ষার্থীদের স্বেচ্ছাসেবক হিসেবে যুক্ত করা এবং শিশুদের সঙ্গে কাজ করার উপযোগী পাঠদান পদ্ধতি ও আচরণবিধি সম্পর্কে নির্দেশনা প্রদান।",
+    },
+    {
+        step: "০৩",
+        title: "তৃতীয় পর্যায়: পাঠদান কার্যক্রম শুরু",
+        desc: "নির্ধারিত সময়সূচি অনুযায়ী বিকেল অথবা সপ্তাহান্তে নিয়মিত পাঠদান শুরু করা। শিক্ষার্থীদের বয়স, শ্রেণি ও শেখার সক্ষমতা অনুযায়ী পৃথক দল গঠন করে নিবিড় তত্ত্বাবধান নিশ্চিত করা।",
+    },
+    {
+        step: "০৪",
+        title: "চতুর্থ পর্যায়: পর্যবেক্ষণ ও মূল্যায়ন",
+        desc: "শিক্ষার্থীদের নিয়মিত উপস্থিতি, পাঠদানের মান এবং শিক্ষাগত অগ্রগতি ধারাবাহিকভাবে পর্যবেক্ষণ করা। মূল্যায়নের ফলাফলের ভিত্তিতে প্রয়োজন অনুযায়ী পাঠদান পদ্ধতিতে ইতিবাচক পরিবর্তন আনা।",
+    },
+];
+---
+
+<ProjectLayout description="{pageDescription}" title="{pageTitle}">
+    <article>
+        <!-- Hero Header -->
+        <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-16 md:py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 text-emerald-100 text-sm font-medium px-3.5 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    প্রকল্প প্রস্তাবনা • পরিকল্পনাধীন
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-5">
+                    অবৈতনিক পাঠশালা ও কোচিং
+                </h1>
+                <p class="text-emerald-100 text-lg md:text-xl leading-relaxed max-w-2xl">
+                    ঝরে পড়া ও সুবিধাবঞ্চিত শিশুদের পুনরায় শিক্ষার ধারায় ফিরিয়ে আনা,
+                    বিনামূল্যে মৌলিক পাঠদান নিশ্চিত করা এবং তাদের মধ্যে নৈতিক ও
+                    মানবিক মূল্যবোধ বিকাশের লক্ষ্যে আমাদের এই উদ্যোগ।
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-4xl mx-auto px-6 -mt-8 pb-20">
+            <!-- Project Metadata Card -->
+            <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 md:p-8 mb-12">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-700 mb-5">
+                    প্রকল্পের সংক্ষিপ্ত পরিচিতি
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {projectMeta.map((item) => (
+                        <div class="border-l-2 border-emerald-600/30 pl-4">
+                            <p class="text-xs text-slate-500 mb-1">
+                                {item.label}
+                            </p>
+                            <p
+                                class={`font-semibold ${
+                                    item.highlight
+                                        ? "text-amber-700 bg-amber-50 inline-block px-2.5 py-0.5 rounded-md text-sm border border-amber-200"
+                                        : "text-slate-900"
+                                }`}
+                            >
+                                {item.value}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Article Body -->
+            <div class="space-y-12 leading-relaxed text-[1.0625rem]">
+                <!-- Section 1: Background -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ১
+                        </span>
+                        প্রকল্পের পটভূমি
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            শিক্ষা একটি শিশুর ভবিষ্যৎ গঠনের অন্যতম প্রধান ভিত্তি এবং
+                            একটি সচেতন, আলোকিত সমাজ বিনির্মাণের অপরিহার্য শর্ত।
+                            কিন্তু আর্থিক অসচ্ছলতা, পারিবারিক অসচেতনতা, শিক্ষার অনুকূল
+                            পরিবেশের অভাব এবং বিভিন্ন সামাজিক প্রতিবন্ধকতার কারণে
+                            এখনো অনেক শিশু নিয়মিত পড়াশোনা চালিয়ে যেতে পারে না।
+                            বিশেষ করে ঝরে পড়া শিশু এবং নিম্ন আয়ের পরিবারের
+                            শিক্ষার্থীরা বিদ্যালয়ের পাঠ্যক্রমের সঙ্গে তাল মিলিয়ে চলতে
+                            গিয়ে নানা সমস্যার সম্মুখীন হয়।
+                        </p>
+                        <p>
+                            অনেক শিশুর পরিবারে পড়াশোনার জন্য আলাদা পরিবেশ কিংবা
+                            প্রয়োজনীয় অভিভাবকীয় সহযোগিতা থাকে না। আবার
+                            ব্যক্তিগতভাবে শিক্ষক রেখে বা প্রাইভেট কোচিংয়ে পড়াশোনা
+                            চালিয়ে যাওয়ার আর্থিক সামর্থ্যও অধিকাংশ দরিদ্র পরিবারের
+                            নেই। ফলে একসময় এসব শিশু পাঠ্যবইয়ের প্রতি আগ্রহ হারিয়ে
+                            ফেলে, পিছিয়ে পড়ে এবং ধীরে ধীরে শিক্ষাজীবন থেকে সম্পূর্ণ
+                            বিচ্ছিন্ন হয়ে পড়ে।
+                        </p>
+                        <p>
+                            এই পরিস্থিতি মোকাবিলায় সুবিধাবঞ্চিত ও ঝরে পড়া শিশুদের
+                            জন্য একটি অবৈতনিক পাঠশালা ও কোচিং কার্যক্রম চালুর
+                            পরিকল্পনা গ্রহণ করা হয়েছে। স্বেচ্ছাসেবী শিক্ষক ও স্থানীয়
+                            শিক্ষিত তরুণদের সহযোগিতায় বিকেল অথবা সপ্তাহান্তে
+                            বিনামূল্যে পাঠদানের পাশাপাশি শিশুদের নৈতিক, মানবিক ও
+                            সামাজিক মূল্যবোধ বিকাশে এই প্রকল্প কাজ করবে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 2: Objectives -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ২
+                        </span>
+                        প্রকল্পের মূল উদ্দেশ্য
+                    </h2>
+                    <p class="text-slate-700 mb-5">
+                        এই প্রকল্পের প্রধান উদ্দেশ্য হলো ঝরে পড়া এবং শিক্ষার সুযোগ থেকে
+                        বঞ্চিত শিশুদের জন্য একটি আনন্দদায়ক ও বিনামূল্যে পাঠদানের
+                        ব্যবস্থা তৈরি করা, যাতে তারা পুনরায় মূলধারার শিক্ষায় ফিরে
+                        আসতে পারে এবং আত্মবিশ্বাসের সাথে এগিয়ে যেতে পারে।
+                    </p>
+                    <h3 class="font-semibold text-slate-900 mb-3">
+                        নির্দিষ্ট উদ্দেশ্যসমূহ:
+                    </h3>
+                    <ul class="space-y-3 text-slate-700">
+                        {[
+                            "ঝরে পড়া ও শিক্ষাবিমুখ শিশুদের পুনরায় শিক্ষামুখী করা।",
+                            "দরিদ্র ও নিম্ন আয়ের পরিবারের শিক্ষার্থীদের বিনামূল্যে অতিরিক্ত পাঠদানের সুযোগ প্রদান।",
+                            "বাংলা, ইংরেজি, গণিতসহ মৌলিক বিষয়গুলোর ভিত্তি ও দক্ষতা বৃদ্ধি করা।",
+                            "শিশুদের মাঝে নিয়মিত ও স্বতঃস্ফূর্ত পড়াশোনার অভ্যাস গড়ে তোলা।",
+                            "নৈতিকতা, শৃঙ্খলা, সহমর্মিতা, পরিচ্ছন্নতা ও সামাজিক দায়িত্ববোধ সম্পর্কে সচেতন করা।",
+                            "স্থানীয় তরুণ ও স্বেচ্ছাসেবকদের ইতিবাচক সামাজিক ও শিক্ষামূলক কর্মকাণ্ডে সম্পৃক্ত করা।",
+                        ].map((item) => (
+                            <li class="flex items-start gap-3">
+                                <svg
+                                    class="w-5 h-5 text-emerald-600 shrink-0 mt-1"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M5 13l4 4L19 7"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 3: Activities -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৩
+                        </span>
+                        প্রকল্পের আওতাভুক্ত কার্যক্রম
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পটির লক্ষ্য কার্যকরভাবে বাস্তবায়নের জন্য নিচের পাঁচটি
+                        প্রধান কার্যক্রমের মাধ্যমে পাঠশালা পরিচালনা করা হবে:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ক. অবৈতনিক পাঠদান কেন্দ্র স্থাপন
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                স্থানীয়ভাবে উপযুক্ত ও নিরাপদ একটি স্থানে অস্থায়ী বা
+                                স্থায়ী পাঠদান কেন্দ্র স্থাপন করা হবে। সেখানে বিকেল
+                                অথবা সপ্তাহান্তে শিশুদের জন্য সম্পূর্ণ বিনামূল্যে
+                                পাঠদানের ব্যবস্থা থাকবে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                খ. স্বেচ্ছাসেবক শিক্ষক নিয়োগ
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                স্থানীয় কলেজ ও বিশ্ববিদ্যালয়ের শিক্ষার্থী, শিক্ষিত তরুণ
+                                এবং আগ্রহী স্বেচ্ছাসেবকদের পাঠদানের কাজে যুক্ত করা
+                                হবে। প্রয়োজন অনুযায়ী তাদের প্রাথমিক প্রশিক্ষণ ও
+                                পাঠদান নির্দেশিকা প্রদান করা হবে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                গ. বিষয়ভিত্তিক পাঠদান
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                শিশুদের বয়স, শিক্ষাগত যোগ্যতা ও শেখার সক্ষমতা অনুযায়ী
+                                পাঠদান করা হবে। প্রাথমিকভাবে বাংলা, ইংরেজি, গণিত
+                                ও সাধারণ জ্ঞানের ওপর বিশেষ গুরুত্ব দেওয়া হবে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ঘ. নৈতিক ও সামাজিক শিক্ষা
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                নিয়মিত পাঠদানের পাশাপাশি শিশুদের সততা, শৃঙ্খলা,
+                                পারস্পরিক শ্রদ্ধাবোধ, পরিচ্ছন্নতা এবং সামাজিক
+                                দায়িত্ববোধ সম্পর্কে শিক্ষা দেওয়া হবে। গল্প, দলীয়
+                                আলোচনা ও সৃজনশীল কার্যক্রমের মাধ্যমে এসব বিষয় তুলে
+                                ধরা হবে।
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80 md:col-span-2">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ঙ. শিক্ষাগত অগ্রগতি মূল্যায়ন
+                            </h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                শিশুদের শেখার অগ্রগতি যাচাই করার জন্য নিয়মিত ছোট
+                                পরীক্ষা, অনুশীলন এবং মৌখিক মূল্যায়নের ব্যবস্থা করা
+                                হবে। এর মাধ্যমে প্রত্যেক শিশুর ব্যক্তিগত দুর্বলতা চিহ্নিত
+                                করে প্রয়োজনীয় অতিরিক্ত সহায়তা দেওয়া সম্ভব হবে।
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Beneficiaries -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৪
+                        </span>
+                        সম্ভাব্য উপকারভোগী
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের দ্বিতীয় ধাপে মাঠপর্যায়ের জরিপের মাধ্যমে উপকারভোগীর
+                        সুনির্দিষ্ট সংখ্যা এবং পাঠদান কেন্দ্রের অবস্থান নির্ধারণ করা
+                        হবে। প্রাথমিকভাবে নিম্নোক্ত শিশুদের সর্বোচ্চ অগ্রাধিকার দেওয়ার
+                        পরিকল্পনা রয়েছে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {[
+                            "বিদ্যালয় থেকে ঝরে পড়া শিশু।",
+                            "নিম্ন আয়ের পরিবারের শিক্ষার্থী।",
+                            "আর্থিক কারণে অতিরিক্ত শিক্ষাসহায়তা নিতে অক্ষম শিশু।",
+                            "পড়াশোনায় পিছিয়ে থাকা প্রাথমিক ও নিম্ন মাধ্যমিক পর্যায়ের শিক্ষার্থী।",
+                            "যেসব শিশু দীর্ঘদিন ধরে নিয়মিত শিক্ষার সুযোগ থেকে বঞ্চিত।",
+                        ].map((item) => (
+                            <li class="flex items-center gap-2.5 bg-emerald-50/70 border border-emerald-100 rounded-lg px-4 py-3 text-sm font-medium text-emerald-950">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-600 italic border-l-4 border-emerald-600 pl-4 py-1">
+                        শিশুদের প্রকৃত প্রয়োজন, পারিবারিক অবস্থা এবং শিক্ষাগত পরিস্থিতি
+                        যাচাই করে স্বচ্ছ প্রক্রিয়ায় উপকারভোগী নির্বাচন করা হবে।
+                    </p>
+                </section>
+
+                <!-- Section 5: Budget -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৫
+                        </span>
+                        প্রস্তাবিত বাজেট
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পের দ্বিতীয় ধাপ সুষ্ঠুভাবে বাস্তবায়নের জন্য আনুমানিক{" "}
+                        <strong>৭০,০০০ টাকা</strong> বরাদ্দের প্রস্তাব করা হয়েছে।
+                        সম্ভাব্য ব্যয়ের খাতসমূহের বিবরণ নিচে তুলে ধরা হলো:
+                    </p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-sm">
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200">
+                                        ব্যয়ের খাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-center">
+                                        অনুপাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-right">
+                                        সম্ভাব্য বরাদ্দ
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                {budgetItems.map((row) => (
+                                    <tr class="hover:bg-slate-50/80 transition-colors">
+                                        <td class="py-3.5 px-5">
+                                            {row.category}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-center text-sm text-slate-500">
+                                            {row.share}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-right font-medium">
+                                            {row.amount}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                    <td class="py-4 px-5" colspan="2">
+                                        সর্বমোট
+                                    </td>
+                                    <td class="py-4 px-5 text-right text-lg">
+                                        ৭০,০০০ টাকা
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-lg p-3.5">
+                        <strong>দ্রষ্টব্য:</strong> বাজেটটি প্রাথমিক ও আনুমানিক।
+                        পাঠদান কেন্দ্রের অবস্থান, শিক্ষার্থীর সংখ্যা, স্থানীয় বাজারদর
+                        এবং প্রকল্পের বাস্তব চাহিদা অনুযায়ী ব্যয়ের খাত ও বরাদ্দ
+                        পরিবর্তিত হতে পারে।
+                    </p>
+                </section>
+
+                <!-- Section 6: Implementation Plan -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৬
+                        </span>
+                        বাস্তবায়ন পরিকল্পনা
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        কার্যক্রমের ধারাবাহিকতা ও গুণগত মান বজায় রাখতে প্রকল্পটি
+                        নিচের চারটি সুশৃঙ্খল পর্যায়ে বাস্তবায়নের পরিকল্পনা করা হয়েছে:
+                    </p>
+                    <div class="space-y-4">
+                        {phases.map((phase) => (
+                            <div class="flex gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="shrink-0 w-10 h-10 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                                    {phase.step}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 mb-1">
+                                        {phase.title}
+                                    </h3>
+                                    <p class="text-sm text-slate-700">
+                                        {phase.desc}
+                                    </p>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <!-- Section 7: Expected Outcomes -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৭
+                        </span>
+                        প্রত্যাশিত ফলাফল
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পটি সফলভাবে বাস্তবায়িত হলে স্থানীয় পর্যায়ে নিম্নোক্ত
+                        ইতিবাচক ও টেকসই ফলাফল প্রত্যাশা করা হচ্ছে:
+                    </p>
+                    <ul class="space-y-2.5 text-slate-700 list-disc list-inside">
+                        <li>
+                            ঝরে পড়া শিশুদের পুনরায় শিক্ষার পরিবেশে ফিরিয়ে আনার
+                            বাস্তব সুযোগ তৈরি হবে।
+                        </li>
+                        <li>
+                            দরিদ্র পরিবারের শিশুরা বিনামূল্যে নিয়মিত ও অতিরিক্ত
+                            পাঠদানের সুবিধা পাবে।
+                        </li>
+                        <li>
+                            শিশুদের মৌলিক পড়া, লেখা ও গণিতের দক্ষতা উল্লেখযোগ্যভাবে
+                            বৃদ্ধি পাবে।
+                        </li>
+                        <li>
+                            নিয়মিত পড়াশোনার অভ্যাস, মনোযোগ ও আত্মবিশ্বাস তৈরি হবে।
+                        </li>
+                        <li>
+                            শিশুদের মধ্যে নৈতিকতা, শৃঙ্খলা, সহমর্মিতা ও সামাজিক
+                            মূল্যবোধ বিকশিত হবে।
+                        </li>
+                        <li>
+                            স্থানীয় তরুণদের মধ্যে স্বেচ্ছাসেবামূলক ও সামাজিক কাজের
+                            আগ্রহ বৃদ্ধি পাবে।
+                        </li>
+                        <li>
+                            স্থানীয় পর্যায়ে একটি সহযোগিতামূলক ও শিক্ষাবান্ধব পরিবেশ
+                            গড়ে উঠবে।
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Monitoring & Accountability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৮
+                        </span>
+                        পর্যবেক্ষণ ও জবাবদিহিতা
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            প্রকল্পের কার্যক্রম সুষ্ঠু ও স্বচ্ছভাবে পরিচালনার জন্য একটি
+                            নিয়মিত পর্যবেক্ষণ ব্যবস্থা গড়ে তোলা হবে। প্রতিটি
+                            শিক্ষার্থীর উপস্থিতি, পাঠদানের অগ্রগতি এবং পর্যায়ক্রমিক
+                            মূল্যায়নের ফলাফল সুশৃঙ্খলভাবে সংরক্ষণ করা হবে। পাশাপাশি
+                            স্বেচ্ছাসেবক শিক্ষকদের পাঠদান কার্যক্রমও নিয়মিত পর্যালোচনা
+                            করা হবে।
+                        </p>
+                        <p>
+                            প্রকল্পের আর্থিক স্বচ্ছতা নিশ্চিত করতে প্রতিটি ব্যয়ের হিসাব,
+                            শিক্ষা উপকরণ ক্রয়ের রসিদ এবং অন্যান্য প্রাসঙ্গিক নথি
+                            সংরক্ষণ করা হবে। নির্দিষ্ট সময় পর একটি মূল্যায়ন ও আর্থিক
+                            প্রতিবেদন প্রস্তুত করা হবে, যেখানে প্রকল্পের অগ্রগতি ও
+                            অর্জিত ফলাফল তুলে ধরা হবে।
+                        </p>
+                        <p class="text-sm text-slate-700 bg-emerald-50 border border-emerald-200/70 rounded-lg p-3.5">
+                            <strong>শিশু সুরক্ষা ও নিরাপত্তা:</strong> শিশুদের নিরাপদ
+                            শিক্ষার পরিবেশ নিশ্চিত করতে পাঠদান কেন্দ্রে উপযুক্ত
+                            আচরণবিধি, দায়িত্বপ্রাপ্ত তত্ত্বাবধায়ক এবং অভিভাবকদের সঙ্গে
+                            নিয়মিত যোগাযোগের ব্যবস্থা রাখা হবে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 9: Sustainability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৯
+                        </span>
+                        প্রকল্পের স্থায়িত্ব
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            প্রকল্পটিকে কেবল স্বল্পমেয়াদি উদ্যোগ হিসেবে নয়, বরং
+                            দীর্ঘমেয়াদে পরিচালনার উপযোগী করে গড়ে তোলার পরিকল্পনা
+                            রয়েছে। স্থানীয় শিক্ষিত তরুণ, স্বেচ্ছাসেবক এবং সচেতন
+                            অভিভাবকদের সক্রিয় সম্পৃক্ততার মাধ্যমে পাঠদান কার্যক্রম
+                            ধারাবাহিকভাবে চালু রাখা হবে।
+                        </p>
+                        <p>
+                            ভবিষ্যতে স্থানীয় শিক্ষাপ্রতিষ্ঠান, সামাজিক সংগঠন এবং
+                            সমাজের সহৃদয় দাতা ব্যক্তিদের সহযোগিতা গ্রহণ করে পাঠদান
+                            কেন্দ্রের সংখ্যা, শিক্ষামূলক উপকরণ এবং সামগ্রিক কার্যক্রম
+                            আরও সম্প্রসারণের উদ্যোগ নেওয়া যেতে পারে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 10: Conclusion -->
+                <section class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white rounded-2xl p-8 md:p-12 shadow-md">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-700 text-emerald-100 text-base font-bold">
+                            ১০
+                        </span>
+                        উপসংহার
+                    </h2>
+                    <div class="space-y-4 text-emerald-50/95 leading-relaxed mb-8">
+                        <p>
+                            একটি শিশুর শিক্ষাজীবন বাধাগ্রস্ত হওয়া মানে তার ভবিষ্যতের
+                            সম্ভাবনাকে সংকুচিত করে দেওয়া। অথচ সামান্য সহযোগিতা,
+                            কিছুটা সময় এবং আন্তরিক প্রচেষ্টার মাধ্যমে অনেক শিশুকে
+                            আবারও শিক্ষার আলোয় ফিরিয়ে আনা সম্ভব।
+                        </p>
+                        <p>
+                            অবৈতনিক পাঠশালা ও কোচিং প্রকল্পের মাধ্যমে আমরা এমন একটি
+                            শিক্ষাবান্ধব পরিবেশ তৈরি করতে চাই, যেখানে আর্থিক
+                            অসচ্ছলতা কোনো শিশুর শিক্ষার পথে বাধা হয়ে দাঁড়াবে না।
+                            আমাদের প্রত্যাশা, এই উদ্যোগের মাধ্যমে সুবিধাবঞ্চিত শিশুরা
+                            শুধু পাঠ্যবইয়ের জ্ঞানই অর্জন করবে না, বরং নৈতিকতা,
+                            মানবিকতা ও সামাজিক দায়িত্ববোধে সমৃদ্ধ হয়ে উঠবে।
+                        </p>
+                    </div>
+                    <blockquote class="border-l-4 border-amber-400 pl-5 py-1 text-lg md:text-xl font-semibold text-amber-100 italic">
+                        “শিক্ষার আলো পৌঁছে যাক প্রতিটি শিশুর কাছে, গড়ে উঠুক সচেতন ও
+                        মানবিক সমাজ।”
+                    </blockquote>
+                </section>
+            </div>
+        </main>
+    </article>
+</ProjectLayout>
