@@ -1,0 +1,599 @@
+---
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const pageTitle = "প্রকল্প প্রস্তাবনা: কারিগরি ও আইটি দক্ষতা উন্নয়ন";
+const pageDescription =
+    "সুবিধাবঞ্চিত বড় শিশু ও কিশোর-কিশোরীদের স্বাবলম্বী ও আত্মবিশ্বাসী করে তুলতে কম্পিউটার ও আইটি, সেলাই এবং হস্তশিল্প প্রশিক্ষণ প্রকল্প প্রস্তাবনা।";
+
+const projectMeta = [
+    { label: "প্রকল্পের ধরন", value: "দক্ষতা ও কর্মসংস্থান" },
+    { label: "প্রকল্পের অবস্থা", value: "সম্পন্ন", highlight: true },
+    { label: "অনুমোদিত বাজেট", value: "১,০০,০০০ টাকা" },
+    { label: "সম্ভাব্য উপকারভোগী", value: "নির্ধারিত হবে (ধাপ ৩)" },
+    { label: "প্রশিক্ষণের ধরন", value: "কম্পিউটার ও আইটি, সেলাই এবং হস্তশিল্প" },
+    { label: "বাস্তবায়নকারী সংস্থা", value: "Children &s Oraganization" },
+];
+
+const budgetItems = [
+    {
+        category: "কম্পিউটার ও আইটি প্রশিক্ষণ সরঞ্জাম ও রক্ষণাবেক্ষণ",
+        amount: "২০,০০০ টাকা",
+        share: "২০%",
+    },
+    {
+        category: "সেলাই মেশিন ও সেলাই সরঞ্জাম",
+        amount: "১৮,০০০ টাকা",
+        share: "১৮%",
+    },
+    {
+        category: "হস্তশিল্পের কাঁচামাল ও প্রশিক্ষণ উপকরণ",
+        amount: "১০,০০০ টাকা",
+        share: "১০%",
+    },
+    {
+        category: "প্রশিক্ষণ কক্ষ ও বিদ্যুৎ/ইন্টারনেট ব্যয়",
+        amount: "১০,০০০ টাকা",
+        share: "১০%",
+    },
+    {
+        category: "প্রশিক্ষণ উপকরণ ও শিক্ষাসামগ্রী",
+        amount: "৮,০০০ টাকা",
+        share: "৮%",
+    },
+    {
+        category: "স্বেচ্ছাসেবক প্রশিক্ষকদের যাতায়াত ও আনুষঙ্গিক সহায়তা",
+        amount: "১২,০০০ টাকা",
+        share: "১২%",
+    },
+    {
+        category: "ব্যবহারিক প্রশিক্ষণ ও দক্ষতা মূল্যায়ন",
+        amount: "৮,০০০ টাকা",
+        share: "৮%",
+    },
+    { category: "সনদপত্র ও সমাপনী প্রদর্শনী", amount: "৪,০০০ টাকা", share: "৪%" },
+    { category: "অন্যান্য ও জরুরি ব্যয়", amount: "১০,০০০ টাকা", share: "১০%" },
+];
+
+const phases = [
+    {
+        step: "০১",
+        title: "প্রথম পর্যায়: প্রস্তুতি ও প্রশিক্ষণার্থী নির্বাচন",
+        items: [
+            "সম্ভাব্য প্রশিক্ষণার্থী ও তাদের আগ্রহ যাচাই।",
+            "কম্পিউটার, সেলাই ও হস্তশিল্প—প্রতিটি বিষয়ে অংশগ্রহণকারীদের আগ্রহ অনুযায়ী দল গঠন।",
+            "প্রশিক্ষণের জন্য উপযুক্ত ও নিরাপদ স্থান নির্ধারণ।",
+            "প্রয়োজনীয় সরঞ্জাম ও উপকরণের তালিকা তৈরি।",
+        ],
+    },
+    {
+        step: "০২",
+        title: "দ্বিতীয় পর্যায়: স্বেচ্ছাসেবক ও প্রশিক্ষক সংগ্রহ",
+        items: [
+            "আইটি ও কম্পিউটার বিষয়ে অভিজ্ঞ স্বেচ্ছাসেবক সংগ্রহ।",
+            "সেলাই ও হস্তশিল্পে দক্ষ প্রশিক্ষক বা স্থানীয় কারিগর যুক্ত করা।",
+            "প্রশিক্ষকদের সময়সূচি ও দায়িত্ব নির্ধারণ।",
+            "শিশুদের সঙ্গে কাজ করার জন্য উপযুক্ত আচরণ ও নিরাপত্তা নীতিমালা সম্পর্কে প্রশিক্ষকদের অবহিত করা।",
+        ],
+    },
+    {
+        step: "০৩",
+        title: "তৃতীয় পর্যায়: প্রশিক্ষণ কার্যক্রম পরিচালনা",
+        items: [
+            "নির্ধারিত সময়সূচি অনুযায়ী প্রশিক্ষণ সেশন পরিচালনা।",
+            "তাত্ত্বিক আলোচনার পাশাপাশি হাতে-কলমে অনুশীলনের ব্যবস্থা।",
+            "প্রশিক্ষণার্থীদের কাজ ও অগ্রগতি পর্যবেক্ষণ।",
+            "প্রয়োজন অনুযায়ী অতিরিক্ত অনুশীলনের সুযোগ তৈরি।",
+        ],
+    },
+    {
+        step: "০৪",
+        title: "চতুর্থ পর্যায়: মূল্যায়ন ও সমাপনী কার্যক্রম",
+        items: [
+            "প্রশিক্ষণার্থীদের অর্জিত দক্ষতা যাচাই।",
+            "তৈরি পণ্য ও ব্যবহারিক কাজ প্রদর্শনের আয়োজন।",
+            "অংশগ্রহণকারীদের প্রতিক্রিয়া সংগ্রহ।",
+            "প্রশিক্ষণ শেষে অংশগ্রহণের সনদ বা স্বীকৃতি প্রদান।",
+        ],
+    },
+];
+
+const accountabilityItems = [
+    "প্রশিক্ষণার্থীদের নিবন্ধন ও উপস্থিতির তথ্য সংরক্ষণ করা হবে।",
+    "প্রশিক্ষকদের পরিচিতি, দক্ষতা ও দায়িত্ব নথিভুক্ত করা হবে।",
+    "সরঞ্জাম ও প্রশিক্ষণ উপকরণ ক্রয়ের রসিদ সংরক্ষণ করা হবে।",
+    "প্রতিটি প্রশিক্ষণ পর্যায়ের অগ্রগতি মূল্যায়ন করা হবে।",
+    "প্রশিক্ষণ শেষে ব্যবহারিক কাজের মাধ্যমে দক্ষতা যাচাই করা হবে।",
+    "প্রকল্পের শেষে ব্যয় ও অর্জিত ফলাফল নিয়ে একটি প্রতিবেদন তৈরি করা হবে।",
+];
+---
+
+<ProjectLayout title={pageTitle} description={pageDescription}>
+    <article>
+        <!-- Hero Header -->
+        <header class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white py-16 md:py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 bg-emerald-700/60 border border-emerald-500/40 text-emerald-100 text-sm font-medium px-3.5 py-1.5 rounded-full mb-6">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    প্রকল্প প্রস্তাবনা • পরিকল্পনাধীন
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold leading-tight mb-5">
+                    কারিগরি ও আইটি দক্ষতা উন্নয়ন
+                </h1>
+                <p class="text-emerald-100 text-lg md:text-xl leading-relaxed max-w-2xl">
+                    সুবিধাবঞ্চিত বড় শিশু ও কিশোর-কিশোরীদের হাতে-কলমে কম্পিউটার ও
+                    আইটি, সেলাই এবং হস্তশিল্পে প্রশিক্ষিত করে ভবিষ্যৎ স্বাবলম্বিতার
+                    ভিত্তি গড়ার একটি উদ্যোগ।
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <main class="max-w-4xl mx-auto px-6 -mt-8 pb-20">
+            <!-- Project Metadata Card -->
+            <section class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 md:p-8 mb-12">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-700 mb-5">
+                    প্রকল্পের সংক্ষিপ্ত পরিচিতি
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {projectMeta.map((item) => (
+                        <div class="border-l-2 border-emerald-600/30 pl-4">
+                            <p class="text-xs text-slate-500 mb-1">
+                                {item.label}
+                            </p>
+                            <p
+                                class={`font-semibold ${
+                                    item.highlight
+                                        ? "text-amber-700 bg-amber-50 inline-block px-2.5 py-0.5 rounded-md text-sm border border-amber-200"
+                                        : "text-slate-900"
+                                }`}
+                            >
+                                {item.value}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <!-- Article Body -->
+            <div class="space-y-12 leading-relaxed text-[1.0625rem]">
+                <!-- Section 1: Background -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ১
+                        </span>
+                        প্রকল্পের পটভূমি
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            বর্তমান সময়ে শিক্ষা ও কর্মসংস্থানের ক্ষেত্রে কারিগরি এবং
+                            প্রযুক্তিগত দক্ষতার গুরুত্ব ক্রমাগত বৃদ্ধি পাচ্ছে। কিন্তু আর্থিক
+                            অসচ্ছলতা, প্রশিক্ষণের সুযোগের অভাব এবং প্রয়োজনীয় সরঞ্জামের
+                            সীমাবদ্ধতার কারণে অনেক সুবিধাবঞ্চিত শিশু ও কিশোর-কিশোরী
+                            এসব দক্ষতা অর্জনের সুযোগ থেকে বঞ্চিত হয়।
+                        </p>
+                        <p>
+                            বিশেষ করে বড় শিশু ও কিশোর-কিশোরীদের জন্য কম্পিউটার
+                            পরিচালনা, ডিজিটাল প্রযুক্তি ব্যবহার, সেলাই এবং হস্তশিল্পের
+                            মতো ব্যবহারিক দক্ষতা ভবিষ্যতে স্বাবলম্বী হওয়ার পথ তৈরি
+                            করতে পারে। এসব দক্ষতা তাদের শিক্ষা, আত্মবিশ্বাস এবং
+                            কর্মসংস্থানের সম্ভাবনা বাড়াতে সহায়তা করে।
+                        </p>
+                        <p>
+                            এই বাস্তবতা বিবেচনায় “কারিগরি ও আইটি দক্ষতা উন্নয়ন”
+                            প্রকল্পটি গ্রহণের পরিকল্পনা করা হয়েছে। প্রকল্পের মাধ্যমে
+                            সুবিধাবঞ্চিত বড় শিশু ও কিশোর-কিশোরীদের হাতে-কলমে
+                            প্রশিক্ষণ প্রদান করা হবে, যাতে তারা ভবিষ্যতে নিজেদের
+                            দক্ষতা কাজে লাগিয়ে আয়মূলক কর্মকাণ্ডে অংশগ্রহণের সুযোগ পায়।
+                            প্রকল্পটি পরিচালনার ক্ষেত্রে দক্ষ স্বেচ্ছাসেবকদের গুরুত্বপূর্ণ
+                            ভূমিকা থাকবে—বিশেষ করে কম্পিউটার ও আইটি প্রশিক্ষণের জন্য
+                            প্রযুক্তিগত জ্ঞান এবং শিক্ষাদানের অভিজ্ঞতাসম্পন্ন স্বেচ্ছাসেবক
+                            যুক্ত করা হবে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 2: Objectives -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ২
+                        </span>
+                        প্রকল্পের মূল উদ্দেশ্য
+                    </h2>
+                    <p class="text-slate-700 mb-5">
+                        ব্যবহারিক প্রশিক্ষণ, সৃজনশীল চর্চা ও স্বেচ্ছাসেবক mentorship-এর
+                        মাধ্যমে কিশোর-কিশোরীদের আত্মনির্ভরশীলতার ভিত্তি গড়ে তোলাই এই
+                        প্রকল্পের মূল লক্ষ্য:
+                    </p>
+                    <ul class="space-y-3 text-slate-700">
+                        {[
+                            "সুবিধাবঞ্চিত বড় শিশু ও কিশোর-কিশোরীদের ব্যবহারিক ও কারিগরি দক্ষতা অর্জনের সুযোগ তৈরি করা।",
+                            "কম্পিউটার পরিচালনা ও মৌলিক আইটি বিষয়ে প্রশিক্ষণ প্রদান।",
+                            "সেলাই ও হস্তশিল্পের মতো হাতে-কলমে শেখার উপযোগী দক্ষতা গড়ে তোলা।",
+                            "প্রশিক্ষণার্থীদের আত্মবিশ্বাস, সৃজনশীলতা ও সমস্যা সমাধানের সক্ষমতা বৃদ্ধি করা।",
+                            "ভবিষ্যতে স্বনির্ভর কর্মসংস্থান বা আয়মূলক কর্মকাণ্ডে অংশগ্রহণের জন্য প্রস্তুত করা।",
+                            "দক্ষ স্বেচ্ছাসেবক ও স্থানীয় প্রশিক্ষকদের মাধ্যমে একটি সহযোগিতামূলক প্রশিক্ষণ পরিবেশ তৈরি করা।",
+                        ].map((item) => (
+                            <li class="flex items-start gap-3">
+                                <svg
+                                    class="w-5 h-5 text-emerald-600 shrink-0 mt-1"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M5 13l4 4L19 7"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 3: Main Activities -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৩
+                        </span>
+                        প্রকল্পের প্রধান কার্যক্রম
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ক. কম্পিউটার ও আইটি প্রশিক্ষণ
+                            </h3>
+                            <p class="text-xs text-slate-600 mb-3">
+                                প্রশিক্ষণার্থীদের প্রাথমিক কম্পিউটার জ্ঞান ও ডিজিটাল
+                                দক্ষতা বৃদ্ধির জন্য হাতে-কলমে প্রশিক্ষণ দেওয়া হবে
+                                (আইটি বিষয়ে অভিজ্ঞ স্বেচ্ছাসেবক বা প্রশিক্ষক যুক্ত করা
+                                হবে):
+                            </p>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+                                <li>কম্পিউটারের মৌলিক পরিচিতি ও ব্যবহার।</li>
+                                <li>কিবোর্ড, মাউস এবং ফাইল ব্যবস্থাপনা।</li>
+                                <li>বাংলা ও ইংরেজি টাইপিং অনুশীলন।</li>
+                                <li>
+                                    ওয়ার্ড প্রসেসিং ও স্প্রেডশিটের প্রাথমিক ব্যবহার।
+                                </li>
+                                <li>
+                                    ইন্টারনেট, ই-মেইল ও নিরাপদ অনলাইন ব্যবহারের
+                                    ধারণা।
+                                </li>
+                                <li>প্রাথমিক ডিজিটাল যোগাযোগ ও তথ্য অনুসন্ধান।</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                খ. সেলাই প্রশিক্ষণ
+                            </h3>
+                            <p class="text-xs text-slate-600 mb-3">
+                                সেলাইয়ের ব্যবহারিক দক্ষতা অর্জনের জন্য আগ্রহী
+                                প্রশিক্ষণার্থীদের হাতে-কলমে শেখানো হবে:
+                            </p>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+                                <li>সেলাই মেশিনের পরিচিতি ও নিরাপদ ব্যবহার।</li>
+                                <li>কাপড় মাপ নেওয়া ও কাটার প্রাথমিক ধারণা।</li>
+                                <li>সাধারণ সেলাই ও কাপড় মেরামত।</li>
+                                <li>সহজ পোশাক ও ব্যবহারিক সামগ্রী তৈরি।</li>
+                                <li>সেলাইয়ের সরঞ্জাম রক্ষণাবেক্ষণ।</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                গ. হস্তশিল্প প্রশিক্ষণ
+                            </h3>
+                            <p class="text-xs text-slate-600 mb-3">
+                                সৃজনশীল ও ব্যবহারিক কাজের মাধ্যমে প্রশিক্ষণার্থীদের
+                                নতুন দক্ষতা অর্জনের সুযোগ দেওয়া হবে:
+                            </p>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+                                <li>
+                                    কাগজ, কাপড় ও অন্যান্য সহজলভ্য উপকরণ দিয়ে
+                                    হস্তশিল্প তৈরি।
+                                </li>
+                                <li>
+                                    পুনর্ব্যবহারযোগ্য উপকরণ দিয়ে ব্যবহারিক পণ্য তৈরি।
+                                </li>
+                                <li>সাধারণ নকশা ও সাজসজ্জার কাজ।</li>
+                                <li>হাতে তৈরি পণ্যের মান ও সৌন্দর্য উন্নয়ন।</li>
+                                <li>
+                                    তৈরি পণ্য সংরক্ষণ ও প্রদর্শনের প্রাথমিক ধারণা।
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <h3 class="font-bold text-emerald-900 mb-2">
+                                ঘ. দক্ষতা মূল্যায়ন ও ভবিষ্যৎ দিকনির্দেশনা
+                            </h3>
+                            <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside mt-2">
+                                <li>
+                                    প্রশিক্ষণ শেষে ব্যবহারিক কাজের মাধ্যমে দক্ষতা
+                                    যাচাই।
+                                </li>
+                                <li>প্রশিক্ষণার্থীদের তৈরি কাজ প্রদর্শনের সুযোগ।</li>
+                                <li>
+                                    দক্ষতা অনুযায়ী ভবিষ্যৎ শিক্ষার ও প্রশিক্ষণের
+                                    দিকনির্দেশনা।
+                                </li>
+                                <li>
+                                    প্রাথমিক উদ্যোক্তা ধারণা ও ক্ষুদ্র আয়মূলক কাজ
+                                    সম্পর্কে আলোচনা।
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Beneficiaries -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৪
+                        </span>
+                        সম্ভাব্য উপকারভোগী
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের প্রধান উপকারভোগী হিসেবে নিম্নোক্ত গোষ্ঠীগুলোকে
+                        অগ্রাধিকার দেওয়া হবে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5 text-slate-700">
+                        {[
+                            "সুবিধাবঞ্চিত বড় শিশু ও কিশোর-কিশোরী।",
+                            "আর্থিকভাবে অসচ্ছল পরিবারের শিক্ষার্থী।",
+                            "বিদ্যালয়ের পড়াশোনার পাশাপাশি ব্যবহারিক দক্ষতা অর্জনে আগ্রহী কিশোর-কিশোরী।",
+                            "শিক্ষা বা প্রশিক্ষণের সুযোগ থেকে বঞ্চিত তরুণ বয়সী কিশোর-কিশোরী।",
+                        ].map((item) => (
+                            <li class="flex items-center gap-2.5 bg-emerald-50/70 border border-emerald-100 rounded-lg px-4 py-3 text-sm font-medium text-emerald-950">
+                                <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                {item}
+                            </li>
+                        ))}
+                    </ul>
+                    <p class="text-sm text-slate-700 bg-amber-50/80 border border-amber-200/70 rounded-lg p-3.5">
+                        <strong>নিরাপত্তা ও নীতিমালা:</strong> প্রশিক্ষণার্থীর বয়স,
+                        আগ্রহ ও উপযুক্ততা বিবেচনা করে চূড়ান্ত অংশগ্রহণকারী নির্বাচন করা
+                        হবে। শিশুদের ক্ষেত্রে বয়সোপযোগী প্রশিক্ষণ এবং নিরাপদ পরিবেশ
+                        নিশ্চিত করা হবে; প্রশিক্ষণকে শিশুশ্রম বা অল্পবয়সে উপার্জনের চাপ
+                        তৈরির মাধ্যম হিসেবে ব্যবহার করা হবে না।
+                    </p>
+                </section>
+
+                <!-- Section 5: Budget -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৫
+                        </span>
+                        প্রকল্পের প্রস্তাবিত বাজেট
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রকল্পের মোট অনুমোদিত বাজেট <strong>১,০০,০০০ টাকা</strong>
+                        । প্রশিক্ষণ সরঞ্জাম, উপকরণ, প্রশিক্ষণ কার্যক্রম এবং স্বেচ্ছাসেবক
+                        প্রশিক্ষকদের সহযোগিতায় এই অর্থ ব্যয় করার প্রস্তাব করা হয়েছে:
+                    </p>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-sm">
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200">
+                                        ব্যয়ের খাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-center">
+                                        অনুপাত
+                                    </th>
+                                    <th class="py-3.5 px-5 font-semibold border-b border-slate-200 text-right">
+                                        বরাদ্দ
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                {budgetItems.map((row) => (
+                                    <tr class="hover:bg-slate-50/80 transition-colors">
+                                        <td class="py-3.5 px-5">
+                                            {row.category}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-center text-sm text-slate-500">
+                                            {row.share}
+                                        </td>
+                                        <td class="py-3.5 px-5 text-right font-medium">
+                                            {row.amount}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                    <td class="py-4 px-5" colspan="2">
+                                        সর্বমোট
+                                    </td>
+                                    <td class="py-4 px-5 text-right text-lg">
+                                        ১,০০,০০০ টাকা
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-600 bg-amber-50/80 border border-amber-200/70 rounded-lg p-3.5">
+                        <strong>দ্রষ্টব্য:</strong> এটি প্রস্তাবিত বাজেট বিভাজন। আগে
+                        থেকে ব্যবহারযোগ্য কম্পিউটার বা সেলাই মেশিন পাওয়া গেলে সেই
+                        খাতের অর্থ প্রয়োজন অনুযায়ী অন্যান্য প্রশিক্ষণ কার্যক্রমে সমন্বয়
+                        করা যেতে পারে।
+                    </p>
+                </section>
+
+                <!-- Section 6: Implementation Plan -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৬
+                        </span>
+                        বাস্তবায়ন পরিকল্পনা
+                    </h2>
+                    <p class="text-slate-700 mb-6">
+                        প্রশিক্ষণের মান ও নিরাপত্তা নিশ্চিত করতে প্রকল্পটি চারটি
+                        পর্যায়ে বাস্তবায়নের পরিকল্পনা করা হয়েছে:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        {phases.map((phase) => (
+                            <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/70">
+                                <div class="flex items-center gap-3 mb-3">
+                                    <span class="shrink-0 w-9 h-9 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                                        {phase.step}
+                                    </span>
+                                    <h3 class="font-bold text-slate-900 text-base">
+                                        {phase.title}
+                                    </h3>
+                                </div>
+                                <ul class="space-y-1.5 text-sm text-slate-700 list-disc list-inside">
+                                    {phase.items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <!-- Section 7: Expected Outcomes -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৭
+                        </span>
+                        প্রত্যাশিত ফলাফল
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পটি সফলভাবে বাস্তবায়িত হলে অংশগ্রহণকারী ও স্থানীয়
+                        পর্যায়ে নিম্নোক্ত ইতিবাচক ফলাফল প্রত্যাশা করা হচ্ছে:
+                    </p>
+                    <ul class="space-y-2.5 text-slate-700 list-disc list-inside">
+                        <li>
+                            সুবিধাবঞ্চিত শিশু ও কিশোর-কিশোরীরা প্রাথমিক কম্পিউটার ও
+                            আইটি দক্ষতা অর্জন করতে পারবে।
+                        </li>
+                        <li>
+                            আগ্রহী প্রশিক্ষণার্থীরা সেলাই ও হস্তশিল্পের ব্যবহারিক কাজ
+                            শিখতে পারবে।
+                        </li>
+                        <li>
+                            অংশগ্রহণকারীদের আত্মবিশ্বাস, সৃজনশীলতা ও সমস্যা সমাধানের
+                            দক্ষতা বৃদ্ধি পাবে।
+                        </li>
+                        <li>
+                            ভবিষ্যতে উচ্চতর কারিগরি প্রশিক্ষণ গ্রহণের ভিত্তি তৈরি হবে।
+                        </li>
+                        <li>
+                            প্রশিক্ষণার্থীরা নিজেদের দক্ষতা কাজে লাগিয়ে ভবিষ্যতে
+                            স্বনির্ভর হওয়ার সুযোগ পাবে।
+                        </li>
+                        <li>
+                            দক্ষ স্বেচ্ছাসেবকদের অংশগ্রহণে স্থানীয় পর্যায়ে প্রশিক্ষণ
+                            কার্যক্রম পরিচালনার সক্ষমতা বৃদ্ধি পাবে।
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Section 8: Monitoring & Accountability -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৮
+                        </span>
+                        পর্যবেক্ষণ ও জবাবদিহিতা
+                    </h2>
+                    <p class="text-slate-700 mb-4">
+                        প্রকল্পের কার্যক্রম ও অর্থের যথাযথ ব্যবহার নিশ্চিত করতে নিচের
+                        ব্যবস্থাগুলো গ্রহণ করা হবে:
+                    </p>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-slate-700">
+                        {accountabilityItems.map((item) => (
+                            <li class="flex items-start gap-2.5 bg-slate-50 border border-slate-200/70 rounded-lg px-4 py-3 text-sm text-slate-800">
+                                <svg
+                                    class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M9 12l2 2 4-4"
+                                    />
+                                </svg>
+                                <span>{item}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
+                <!-- Section 9: Sustainability & Limitations -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            ৯
+                        </span>
+                        প্রকল্পের স্থায়িত্ব ও সীমাবদ্ধতা
+                    </h2>
+                    <div class="space-y-4 text-slate-700">
+                        <p>
+                            প্রকল্পটির দীর্ঘমেয়াদি লক্ষ্য হলো সুবিধাবঞ্চিত শিশু ও
+                            কিশোর-কিশোরীদের জন্য একটি ব্যবহারিক দক্ষতা উন্নয়নের সুযোগ
+                            তৈরি করা। তবে ১,০০,০০০ টাকার বাজেটে সব ধরনের
+                            প্রশিক্ষণের জন্য পূর্ণাঙ্গ ল্যাব বা বড় প্রশিক্ষণ কেন্দ্র স্থাপন
+                            করা সম্ভব নয়। তাই বিদ্যমান সরঞ্জাম ব্যবহার, স্বেচ্ছাসেবক
+                            প্রশিক্ষক সংগ্রহ এবং ছোট পরিসরে প্রশিক্ষণ পরিচালনাকে
+                            অগ্রাধিকার দেওয়া হবে।
+                        </p>
+                        <p>
+                            বিশেষ করে আইটি প্রশিক্ষণের ক্ষেত্রে কম্পিউটার সরঞ্জাম এবং
+                            প্রশিক্ষকের প্রাপ্যতা প্রকল্পের সফল বাস্তবায়নের জন্য অত্যন্ত
+                            গুরুত্বপূর্ণ। পর্যাপ্ত দক্ষ স্বেচ্ছাসেবক পাওয়া না গেলে আইটি
+                            প্রশিক্ষণ শুরু করার আগে বিকল্প প্রশিক্ষক বা সহযোগী প্রতিষ্ঠান
+                            খুঁজে নেওয়া হবে। ভবিষ্যতে প্রশিক্ষণপ্রাপ্ত স্বেচ্ছাসেবকদের
+                            সহায়তায় নতুন প্রশিক্ষণার্থী অন্তর্ভুক্ত করা এবং স্থানীয়
+                            কারিগরদের সঙ্গে সহযোগিতা বাড়ানোর মাধ্যমে প্রকল্পটির
+                            ধারাবাহিকতা বজায় রাখার চেষ্টা করা হবে।
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Section 10: Conclusion -->
+                <section class="bg-gradient-to-br from-emerald-900 to-teal-900 text-white rounded-2xl p-8 md:p-12 shadow-md">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-700 text-emerald-100 text-base font-bold">
+                            ১০
+                        </span>
+                        উপসংহার
+                    </h2>
+                    <div class="space-y-4 text-emerald-50/95 leading-relaxed">
+                        <p>
+                            শুধু প্রাতিষ্ঠানিক শিক্ষা নয়, বাস্তব জীবনে কাজে লাগানোর
+                            মতো দক্ষতাও একজন শিশুর ভবিষ্যৎ গঠনে গুরুত্বপূর্ণ ভূমিকা রাখে।
+                            বিশেষ করে সুবিধাবঞ্চিত শিশু ও কিশোর-কিশোরীদের জন্য
+                            কারিগরি ও প্রযুক্তিগত প্রশিক্ষণ নতুন সম্ভাবনার দরজা খুলে
+                            দিতে পারে।
+                        </p>
+                        <p>
+                            “কারিগরি ও আইটি দক্ষতা উন্নয়ন” প্রকল্পের মাধ্যমে তাদের
+                            কম্পিউটার, সেলাই ও হস্তশিল্পের মতো ব্যবহারিক দক্ষতা
+                            অর্জনের সুযোগ তৈরি করার পরিকল্পনা করা হয়েছে। দক্ষ
+                            স্বেচ্ছাসেবক, উপযুক্ত প্রশিক্ষণ সরঞ্জাম এবং নিয়মিত মূল্যায়নের
+                            মাধ্যমে এই উদ্যোগ অংশগ্রহণকারীদের ভবিষ্যৎ স্বনির্ভরতার পথে
+                            সহায়ক হতে পারে।
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </article>
+</ProjectLayout>

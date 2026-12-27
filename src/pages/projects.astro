@@ -2,6 +2,7 @@
 // src/pages/projects.astro
 import "../styles/global.css";
 import Header from "../components/Header.astro";
+import "../styles/global.css";
 
 export type ProjectCategory =
     | "all"
@@ -34,144 +35,156 @@ const projects: ProjectItem[] = [
         title: "সুবিধাবঞ্চিত শিশুদের শিক্ষা সহায়তা",
         category: "education",
         categoryLabel: "শিক্ষা",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ১)",
         summary:
             "পথশিশু ও দরিদ্র শিক্ষার্থীদের খাতা, কলম, স্কুল ব্যাগ, ইউনিফর্ম এবং মাসিক শিক্ষা উপবৃত্তি প্রদান।",
         gradient: "from-blue-700 to-sky-500",
         badgeClass: "bg-sky-100 text-blue-950 ring-sky-300/80",
+        href: "/docs/project1",
     },
     {
         id: "proj-02",
         title: "অবৈতনিক পাঠশালা ও কোচিং",
         category: "education",
         categoryLabel: "শিক্ষা",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ২)",
         summary:
             "ঝরে পড়া শিশুদের জন্য স্বেচ্ছাসেবকদের মাধ্যমে বিকেলে বা সপ্তাহান্তে বিনামূল্যে পাঠদান ও নৈতিক শিক্ষা প্রদান।",
         gradient: "from-blue-800 to-sky-500",
         badgeClass: "bg-sky-100 text-blue-950 ring-sky-300/80",
+        href: "/docs/project2",
     },
     {
         id: "proj-03",
         title: "পুষ্টি ও খাদ্য সহায়তা (এক বেলা খাবার)",
         category: "health",
         categoryLabel: "স্বাস্থ্য ও পুষ্টি",
-        status: "পরিকল্পনাধীন",
+        status: "চলমান",
         beneficiaries: "নির্ধারিত হবে (ধাপ ২)",
         summary:
             "সপ্তাহে অন্তত একদিন বা বিশেষ দিবসে সুবিধাবঞ্চিত শিশুদের মাঝে পুষ্টিকর রান্না করা খাবার ও ফলমূল বিতরণ।",
         gradient: "from-teal-700 to-blue-600",
         badgeClass: "bg-teal-100 text-teal-950 ring-teal-300/80",
+        href: "/docs/project3",
     },
     {
         id: "proj-04",
         title: "ফ্রি মেডিকেল ক্যাম্প ও ওষুধ বিতরণ",
         category: "health",
         categoryLabel: "স্বাস্থ্য ও পুষ্টি",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ২)",
         summary:
             "দরিদ্র শিশু ও পরিবারের জন্য সাধারণ চিকিৎসা, চোখের পরীক্ষা, কৃমিনাশক ওষুধ এবং বিনামূল্যে ঔষধ সরবরাহ।",
         gradient: "from-cyan-700 to-blue-500",
         badgeClass: "bg-cyan-100 text-cyan-950 ring-cyan-300/80",
+        href: "/docs/project4",
     },
     {
         id: "proj-05",
         title: "নিরাপদ পানি ও স্যানিটেশন (WASH)",
         category: "health",
         categoryLabel: "স্বাস্থ্য ও পুষ্টি",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ৩)",
         summary:
             "সুবিধাবঞ্চিত এলাকায় বিশুদ্ধ পানির টিউবওয়েল স্থাপন, হাত ধোয়ার অভ্যাস গঠন এবং স্যানিটারি ন্যাপকিন বিতরণ।",
         gradient: "from-indigo-800 to-cyan-500",
         badgeClass: "bg-indigo-100 text-indigo-950 ring-indigo-300/80",
+        href: "/docs/project5",
     },
     {
         id: "proj-06",
         title: "শীতবস্ত্র ও ঈদ উপহার বিতরণ",
         category: "relief",
         categoryLabel: "মৌসুমি ও ত্রাণ",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ১)",
         summary:
             "শীতকালে শিশুদের মাঝে গরম কাপড়/কম্বল এবং ঈদে নতুন জামা ও সেমাই-চিনি বিতরণ।",
         gradient: "from-sky-700 to-indigo-600",
         badgeClass: "bg-blue-100 text-blue-950 ring-blue-300/80",
+        href: "/docs/project6",
     },
     {
         id: "proj-07",
         title: "জরুরি দুর্যোগ ও ত্রাণ সহায়তা",
         category: "relief",
         categoryLabel: "মৌসুমি ও ত্রাণ",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ৩)",
         summary:
             "বন্যা, ঘূর্ণিঝড় বা অগ্নিকাণ্ডের মতো দুর্যোগে শুকনো খাবার, বিশুদ্ধ পানি ও জরুরি চিকিৎসা সামগ্রী পৌঁছে দেওয়া।",
         gradient: "from-blue-700 to-sky-400",
         badgeClass: "bg-cyan-100 text-cyan-950 ring-cyan-300/80",
+        href: "/docs/project7",
     },
     {
         id: "proj-08",
         title: "শিশু সুরক্ষা ও সচেতনতা ক্যাম্পেইন",
         category: "protection",
         categoryLabel: "শিশু সুরক্ষা",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ১)",
         summary:
             "বাল্যবিবাহ রোধ, শিশুশ্রম বন্ধ এবং শিশুদের নিরাপদ স্পর্শ (Good Touch/Bad Touch) বিষয়ে অভিভাবক ও শিশুদের সচেতন করা।",
         gradient: "from-indigo-700 to-cyan-400",
         badgeClass: "bg-indigo-100 text-indigo-950 ring-indigo-300/80",
+        href: "/docs/project8",
     },
     {
         id: "proj-09",
         title: "কারিগরি ও আইটি দক্ষতা উন্নয়ন",
         category: "skills",
         categoryLabel: "দক্ষতা ও কর্মসংস্থান",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ৩)",
         summary:
             "বড় শিশু ও কিশোর-কিশোরীদের কম্পিউটার প্রশিক্ষণ, সেলাই কাজ বা হস্তশিল্পের প্রশিক্ষণ দিয়ে স্বাবলম্বী করা।",
         gradient: "from-blue-600 to-cyan-500",
         badgeClass: "bg-sky-100 text-sky-950 ring-sky-300/80",
+        href: "/docs/project9",
     },
     {
         id: "proj-10",
         title: "মানসিক স্বাস্থ্য ও কাউন্সেলিং",
         category: "protection",
         categoryLabel: "শিশু সুরক্ষা",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ২)",
         summary:
             "আর্থিক বা পারিবারিক কারণে মানসিক চাপে থাকা শিশুদের জন্য খেলাধুলা, আর্ট থেরাপি ও কাউন্সেলিং সেশন আয়োজন।",
         gradient: "from-sky-800 to-blue-500",
         badgeClass: "bg-sky-100 text-sky-950 ring-sky-300/80",
+        href: "/docs/project10",
     },
     {
         id: "proj-11",
         title: "বৃক্ষরোপণ ও পরিবেশ সচেতনতা",
         category: "environment",
         categoryLabel: "পরিবেশ",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ১)",
         summary:
             "শিক্ষাপ্রতিষ্ঠান ও রাস্তার পাশে ফলদ ও বনজ গাছ লাগানো এবং শিশুদের মাঝে পরিবেশ রক্ষার অভ্যাস গড়ে তোলা।",
         gradient: "from-blue-900 to-teal-500",
         badgeClass: "bg-blue-100 text-blue-950 ring-blue-300/80",
+        href: "/docs/project11",
     },
     {
         id: "proj-12",
         title: "পাঠাগার স্থাপন ও বই পড়া কর্মসূচি",
         category: "education",
         categoryLabel: "শিক্ষা ও সংস্কৃতি",
-        status: "পরিকল্পনাধীন",
+        status: "সম্পন্ন",
         beneficiaries: "নির্ধারিত হবে (ধাপ ৩)",
         summary:
             "সুবিধাবঞ্চিত এলাকায় ছোট পাঠাগার তৈরি করে গল্পের বই, সাধারণ জ্ঞান ও চিত্রাঙ্কন প্রতিযোগিতার আয়োজন করা।",
         gradient: "from-indigo-800 to-sky-400",
         badgeClass: "bg-blue-100 text-blue-950 ring-blue-300/80",
+        href: "/docs/project12",
     },
 ];
 
@@ -213,7 +226,7 @@ const filters: { key: ProjectCategory; label: string }[] = [
 
 const pageTitle = "আমাদের প্রকল্পসমূহ | Children &s Organization";
 const pageDescription =
-    "Children &s Organization-এর সম্ভাব্য প্রজেক্টসমূহের পূর্ণাঙ্গ তালিকা ও বাস্তবায়ন গাইড।";
+    "Children &s Organization-এর প্রজেক্টসমূহের পূর্ণাঙ্গ তালিকা ও বাস্তবায়ন গাইড।";
 ---
 
 <!doctype html>
@@ -232,10 +245,6 @@ const pageDescription =
                 <h1 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">
                     আমাদের প্রকল্পসমূহ
                 </h1>
-                <p class="mt-3 max-w-2xl text-base text-blue-100 sm:text-lg">
-                    শিক্ষা, স্বাস্থ্য ও পুষ্টি, শিশু সুরক্ষা, ত্রাণ ও দক্ষতা উন্নয়নে
-                    {toBengaliDigits(projects.length)}টি সম্ভাব্য প্রকল্পের তালিকা।
-                </p>
 
                 <!-- Filter Pills -->
                 <div
@@ -268,73 +277,119 @@ const pageDescription =
             >
                 সব প্রকল্প দেখানো হচ্ছে।
             </p>
-
             <div
                 class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
                 data-projects-grid
             >
-                {projects.map((project, index) => (
-                    <article
-                        data-project-card
-                        data-category={project.category}
-                        class:list={[
-                            "project-card group flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br text-white shadow-lg shadow-blue-950/15 ring-1 ring-white/25",
-                            project.gradient,
-                        ]}
-                    >
-                        <div class="p-6">
-                            <div class="flex items-center justify-between gap-2">
-                                <span
-                                    class:list={[
-                                        "inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ring-1",
-                                        project.badgeClass,
-                                    ]}
-                                >
-                                    {project.categoryLabel}
-                                </span>
-                                <span class="rounded-full bg-blue-950/40 px-3 py-1 text-xs font-semibold text-sky-100 ring-1 ring-white/20">
-                                    {project.status}
-                                </span>
+                {projects.map((project, index) => {
+                    const cardClasses = [
+                        "project-card group flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br text-white shadow-lg shadow-blue-950/15 ring-1 ring-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
+                        project.gradient,
+                    ];
+                    const href = project.href
+                        ? withBase(project.href)
+                        : undefined;
+
+                    return href ? (
+                        <a
+                            href={href}
+                            data-astro-prefetch
+                            data-project-card
+                            data-category={project.category}
+                            class:list={cardClasses}
+                        >
+                            <div class="p-6">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span
+                                        class:list={[
+                                            "inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ring-1",
+                                            project.badgeClass,
+                                        ]}
+                                    >
+                                        {project.categoryLabel}
+                                    </span>
+                                    <span class="rounded-full bg-blue-950/40 px-3 py-1 text-xs font-semibold text-sky-100 ring-1 ring-white/20">
+                                        {project.status}
+                                    </span>
+                                </div>
+
+                                <p class="mt-4 text-xs font-semibold tracking-wider text-sky-100/90 uppercase">
+                                    #
+                                    {toBengaliDigits(index + 1).padStart(
+                                        2,
+                                        "০",
+                                    )}
+                                </p>
+
+                                <h2 class="mt-1.5 text-xl font-bold leading-snug text-white">
+                                    {project.title}
+                                </h2>
+
+                                <p class="mt-3 text-sm leading-relaxed text-blue-50/95">
+                                    {project.summary}
+                                </p>
                             </div>
 
-                            <p class="mt-4 text-xs font-semibold tracking-wider text-sky-100/90 uppercase">
-                                #{toBengaliDigits(index + 1).padStart(2, "০")}
-                            </p>
-
-                            <h2 class="mt-1.5 text-xl font-bold leading-snug text-white">
-                                {project.title}
-                            </h2>
-
-                            <p class="mt-3 text-sm leading-relaxed text-blue-50/95">
-                                {project.summary}
-                            </p>
-                        </div>
-
-                        <div class="flex items-center justify-between border-t border-white/15 bg-blue-950/35 px-6 py-4">
-                            <span class="text-xs font-medium text-sky-100">
-                                {project.beneficiaries}
-                            </span>
-
-                            {project.href ? (
-                                <a
-                                    href={project.href}
-                                    data-astro-prefetch
-                                    class="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white ring-1 ring-white/30 transition-colors hover:bg-white hover:text-blue-950"
+                            <div class="flex items-center justify-between border-t border-white/15 bg-blue-950/35 px-6 py-4">
+                                <span class="text-xs font-medium text-sky-100">
+                                    {project.beneficiaries}
+                                </span>
+                                <span
+                                    aria-hidden="true"
+                                    class="inline-flex items-center gap-1 text-xs font-bold text-white"
                                 >
-                                    বিস্তারিত
-                                    <span
-                                        aria-hidden="true"
-                                        class="transition-transform duration-150 group-hover:translate-x-0.5"
-                                    >
+                                    <span class="transition-transform duration-150 group-hover:translate-x-0.5">
                                         →
                                     </span>
-                                </a>
-                            ) : (
-                                <span class="text-xs font-medium text-sky-200/80"></span>
-                            )}
-                        </div>
-                    </article>
-                ))}
+                                </span>
+                            </div>
+                        </a>
+                    ) : (
+                        <article
+                            data-project-card
+                            data-category={project.category}
+                            class:list={cardClasses}
+                        >
+                            <div class="p-6">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span
+                                        class:list={[
+                                            "inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ring-1",
+                                            project.badgeClass,
+                                        ]}
+                                    >
+                                        {project.categoryLabel}
+                                    </span>
+                                    <span class="rounded-full bg-blue-950/40 px-3 py-1 text-xs font-semibold text-sky-100 ring-1 ring-white/20">
+                                        {project.status}
+                                    </span>
+                                </div>
+
+                                <p class="mt-4 text-xs font-semibold tracking-wider text-sky-100/90 uppercase">
+                                    #
+                                    {toBengaliDigits(index + 1).padStart(
+                                        2,
+                                        "০",
+                                    )}
+                                </p>
+
+                                <h2 class="mt-1.5 text-xl font-bold leading-snug text-white">
+                                    {project.title}
+                                </h2>
+
+                                <p class="mt-3 text-sm leading-relaxed text-blue-50/95">
+                                    {project.summary}
+                                </p>
+                            </div>
+
+                            <div class="flex items-center justify-between border-t border-white/15 bg-blue-950/35 px-6 py-4">
+                                <span class="text-xs font-medium text-sky-100">
+                                    {project.beneficiaries}
+                                </span>
+                            </div>
+                        </article>
+                    );
+                })}
             </div>
         </main>
 

@@ -1,0 +1,633 @@
+---
+// src/pages/projects/library-program/article.astro
+import ProjectLayout from "../../layouts/ProjectLayout.astro";
+
+const metaItems = [
+    { label: "বিভাগ", value: "শিক্ষা ও সংস্কৃতি" },
+    { label: "প্রকল্পের অবস্থা", value: "সম্পন্ন" },
+    { label: "প্রস্তাবিত বাজেট", value: "৩,০০,০০০ টাকা" },
+    { label: "উপকারভোগী", value: "নির্ধারিত হবে (ধাপ ৩)" },
+];
+
+const budgetItems = [
+    { category: "বই ও শিক্ষামূলক প্রকাশনা সংগ্রহ", amount: "৮০,০০০ টাকা" },
+    { category: "বইয়ের তাক, টেবিল, চেয়ার ও আসবাবপত্র", amount: "৫৫,০০০ টাকা" },
+    { category: "পাঠাগারের স্থান প্রস্তুত ও সংস্কার", amount: "৪০,০০০ টাকা" },
+    { category: "খাতা, পেন্সিল, রং ও সৃজনশীল উপকরণ", amount: "২০,০০০ টাকা" },
+    { category: "কুইজ ও চিত্রাঙ্কন প্রতিযোগিতা আয়োজন", amount: "২৫,০০০ টাকা" },
+    { category: "পাঠাগার পরিচালনা ও স্বেচ্ছাসেবক সহায়তা", amount: "৩০,০০০ টাকা" },
+    { category: "বিদ্যুৎ, পরিচ্ছন্নতা ও রক্ষণাবেক্ষণ", amount: "১৫,০০০ টাকা" },
+    { category: "উদ্বোধন ও সচেতনতামূলক কার্যক্রম", amount: "১০,০০০ টাকা" },
+    { category: "পর্যবেক্ষণ, মূল্যায়ন ও প্রতিবেদন", amount: "১০,০০০ টাকা" },
+    { category: "অন্যান্য ও আপৎকালীন ব্যয়", amount: "১৫,০০০ টাকা" },
+];
+
+const schedulePhases = [
+    {
+        phase: "প্রথম পর্যায়",
+        activities: "প্রয়োজন নিরূপণ, স্থান নির্বাচন ও পরিকল্পনা",
+        timeline: "১ম মাস",
+    },
+    {
+        phase: "দ্বিতীয় পর্যায়",
+        activities: "স্থান প্রস্তুত, আসবাবপত্র ও বই সংগ্রহ",
+        timeline: "২য় মাস",
+    },
+    {
+        phase: "তৃতীয় পর্যায়",
+        activities: "পাঠাগার উদ্বোধন ও কার্যক্রম শুরু",
+        timeline: "৩য় মাস",
+    },
+    {
+        phase: "চতুর্থ পর্যায়",
+        activities: "নিয়মিত বই পড়া ও পাঠচক্র",
+        timeline: "৪র্থ মাস",
+    },
+    {
+        phase: "পঞ্চম পর্যায়",
+        activities: "কুইজ, চিত্রাঙ্কন ও সৃজনশীল প্রতিযোগিতা",
+        timeline: "৫ম মাস",
+    },
+    {
+        phase: "ষষ্ঠ পর্যায়",
+        activities: "মূল্যায়ন, প্রতিবেদন ও ভবিষ্যৎ পরিকল্পনা",
+        timeline: "৬ষ্ঠ মাস",
+    },
+];
+
+const specificObjectives = [
+    "সুবিধাবঞ্চিত এলাকায় শিশুদের জন্য একটি সহজলভ্য ও শিশুবান্ধব পাঠাগার প্রতিষ্ঠা করা।",
+    "গল্প, সাহিত্য, বিজ্ঞান, ইতিহাস, সাধারণ জ্ঞান ও শিক্ষামূলক বইয়ের সংগ্রহ তৈরি করা।",
+    "শিশুদের মধ্যে নিয়মিত বই পড়ার অভ্যাস গড়ে তোলা।",
+    "বই পড়ার পাশাপাশি শিশুদের মধ্যে চিন্তাভাবনা, বিশ্লেষণ ও মতামত প্রকাশের দক্ষতা বিকাশে সহায়তা করা।",
+    "চিত্রাঙ্কন, গল্প বলা, সাধারণ জ্ঞান ও বইভিত্তিক প্রতিযোগিতার আয়োজন করা।",
+    "শিশুদের জন্য নিরাপদ, আনন্দদায়ক ও সহযোগিতামূলক শিক্ষার পরিবেশ তৈরি করা।",
+    "স্থানীয় জনগোষ্ঠী, অভিভাবক ও স্বেচ্ছাসেবীদের পাঠাগার কার্যক্রমে সম্পৃক্ত করা।",
+];
+
+const targetBeneficiaries = [
+    "গ্রামীণ ও প্রত্যন্ত এলাকার শিক্ষার্থী।",
+    "নিম্ন আয়ের পরিবারের শিশু এবং বই ও শিক্ষামূলক উপকরণ কেনার সামর্থ্য সীমিত এমন পরিবারের শিশু।",
+    "প্রাতিষ্ঠানিক শিক্ষার পাশাপাশি অতিরিক্ত জ্ঞান অর্জনে আগ্রহী শিক্ষার্থী।",
+    "বিদ্যালয় থেকে ঝরে পড়ার ঝুঁকিতে থাকা শিশু।",
+    "বই পড়া, চিত্রাঙ্কন ও সৃজনশীল কার্যক্রমে আগ্রহী শিশু।",
+];
+
+const expectedOutcomes = [
+    "সুবিধাবঞ্চিত এলাকার শিশুরা বই পড়ার জন্য একটি নিরাপদ ও সহজলভ্য স্থান পাবে।",
+    "শিশুদের মধ্যে নিয়মিত বই পড়ার অভ্যাস গড়ে উঠবে।",
+    "গল্প, সাহিত্য, বিজ্ঞান ও সাধারণ জ্ঞান বিষয়ে শিশুদের জ্ঞান বৃদ্ধি পাবে।",
+    "শিশুদের ভাষাগত দক্ষতা, কল্পনাশক্তি ও সৃজনশীল চিন্তাভাবনার বিকাশে সহায়তা করবে।",
+    "শিশুদের মধ্যে আত্মবিশ্বাস, মতামত প্রকাশ এবং দলগতভাবে কাজ করার দক্ষতা বৃদ্ধি পাবে।",
+    "চিত্রাঙ্কন, কুইজ ও অন্যান্য প্রতিযোগিতার মাধ্যমে শিশুদের প্রতিভা বিকাশের সুযোগ তৈরি হবে।",
+    "স্থানীয় জনগোষ্ঠী ও অভিভাবকদের মধ্যে শিশুদের পাঠাভ্যাস গড়ে তোলার বিষয়ে সচেতনতা বৃদ্ধি পাবে।",
+];
+
+const evaluationIndicators = [
+    "প্রতিষ্ঠিত পাঠাগারের সংখ্যা।",
+    "সংগ্রহ করা বইয়ের সংখ্যা ও বিভাগ।",
+    "পাঠাগারে নিবন্ধিত শিশুদের সংখ্যা।",
+    "নিয়মিত পাঠাগারে আসা শিশুদের সংখ্যা।",
+    "আয়োজিত বই পড়া ও পাঠচক্রের সংখ্যা।",
+    "সাধারণ জ্ঞান ও চিত্রাঙ্কন প্রতিযোগিতার সংখ্যা।",
+    "শিশুদের অংশগ্রহণ ও পাঠাভ্যাসের পরিবর্তন।",
+    "স্থানীয় স্বেচ্ছাসেবক ও অভিভাবকদের অংশগ্রহণ।",
+];
+---
+
+<ProjectLayout
+    title="পাঠাগার স্থাপন ও বই পড়া কর্মসূচি"
+    description="সুবিধাবঞ্চিত শিশুদের জন্য সহজলভ্য পাঠাগার স্থাপন এবং নিয়মিত বই পড়া, পাঠচক্র ও সৃজনশীল কার্যক্রমের প্রস্তাবনা।"
+>
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+        <!-- Header / Overview -->
+        <header class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-10">
+            <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200/70 px-3.5 py-1 text-xs sm:text-sm font-semibold text-emerald-800 mb-4">
+                <span
+                    class="w-2 h-2 rounded-full bg-emerald-600"
+                    aria-hidden="true"
+                ></span>
+                প্রকল্প প্রস্তাবনা
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+                পাঠাগার স্থাপন ও বই পড়া কর্মসূচি
+            </h1>
+
+            <dl class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {metaItems.map((item) => (
+                    <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-4">
+                        <dt class="text-xs font-medium text-slate-500">
+                            {item.label}
+                        </dt>
+                        <dd class="mt-1 text-base font-semibold text-slate-900">
+                            {item.value}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </header>
+
+        <!-- ১. প্রকল্পের পটভূমি ও যৌক্তিকতা -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ১. প্রকল্পের পটভূমি ও যৌক্তিকতা
+            </h2>
+            <div class="space-y-4 text-slate-700 leading-relaxed">
+                <p>
+                    শিক্ষা একটি শিশুর ব্যক্তিগত, সামাজিক ও বুদ্ধিবৃত্তিক বিকাশের অন্যতম
+                    প্রধান ভিত্তি। প্রাতিষ্ঠানিক শিক্ষার পাশাপাশি পাঠ্যবইয়ের বাইরের
+                    জ্ঞান অর্জন, সৃজনশীল চিন্তাভাবনা এবং কল্পনাশক্তির বিকাশের জন্য
+                    নিয়মিত বই পড়ার অভ্যাস অত্যন্ত গুরুত্বপূর্ণ।
+                </p>
+                <p>
+                    কিন্তু দেশের অনেক সুবিধাবঞ্চিত এলাকায় শিশুদের জন্য পর্যাপ্ত বই,
+                    পাঠাগার কিংবা পড়াশোনার উপযোগী পরিবেশ নেই। অনেক পরিবারের পক্ষে
+                    পাঠ্যবইয়ের বাইরে গল্পের বই, বিজ্ঞানবিষয়ক বই, সাধারণ জ্ঞানের বই
+                    কিংবা অন্যান্য শিক্ষামূলক উপকরণ কেনা সম্ভব হয় না। ফলে শিশুদের জ্ঞান
+                    অর্জনের সুযোগ অনেকাংশে শ্রেণিকক্ষের পাঠ্যক্রমের মধ্যে সীমাবদ্ধ থেকে
+                    যায়।
+                </p>
+                <p>
+                    বিশেষ করে গ্রামীণ ও নিম্ন আয়ের জনগোষ্ঠীর শিশুদের মধ্যে বই পড়ার
+                    আগ্রহ থাকা সত্ত্বেও উপযুক্ত পাঠাগার ও বইয়ের অভাবে সেই আগ্রহ বিকশিত
+                    হওয়ার সুযোগ পায় না।
+                </p>
+                <p>
+                    এই পরিস্থিতি বিবেচনায় নিয়ে সুবিধাবঞ্চিত এলাকায় শিশুদের জন্য ছোট
+                    পরিসরে পাঠাগার স্থাপন এবং নিয়মিত বই পড়ার কর্মসূচি চালুর প্রস্তাব
+                    করা হচ্ছে।
+                </p>
+                <p>
+                    এই প্রকল্পের মাধ্যমে শিশুদের জন্য সহজলভ্য ও আকর্ষণীয় বইয়ের সংগ্রহ
+                    তৈরি করা হবে। পাশাপাশি গল্পপাঠ, বই আলোচনা, সাধারণ জ্ঞান
+                    প্রতিযোগিতা, চিত্রাঙ্কন প্রতিযোগিতা এবং অন্যান্য সৃজনশীল কার্যক্রমের
+                    আয়োজন করা হবে। এর মাধ্যমে শিশুদের মধ্যে বই পড়ার অভ্যাস গড়ে তোলা
+                    এবং একটি জ্ঞানভিত্তিক ও সৃজনশীল পরিবেশ তৈরি করা হবে।
+                </p>
+            </div>
+        </section>
+
+        <!-- ২. প্রকল্পের মূল উদ্দেশ্য ও ৩. নির্দিষ্ট উদ্দেশ্যসমূহ -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+            <div class="space-y-3">
+                <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                    ২. প্রকল্পের মূল উদ্দেশ্য
+                </h2>
+                <p class="text-slate-700 leading-relaxed">
+                    সুবিধাবঞ্চিত এলাকার শিশুদের জন্য সহজলভ্য পাঠাগার ও নিয়মিত বই পড়ার
+                    সুযোগ তৈরি করে তাদের জ্ঞান, ভাষাগত দক্ষতা, কল্পনাশক্তি এবং সৃজনশীল
+                    চিন্তাভাবনার বিকাশে সহায়তা করা।
+                </p>
+            </div>
+
+            <div class="space-y-3 pt-2">
+                <h3 class="text-xl font-bold text-emerald-900">
+                    ৩. নির্দিষ্ট উদ্দেশ্যসমূহ
+                </h3>
+                <ol class="space-y-2.5 text-slate-700 leading-relaxed list-decimal list-inside marker:font-semibold marker:text-emerald-700">
+                    {specificObjectives.map((obj) => (
+                        <li>{obj}</li>
+                    ))}
+                </ol>
+            </div>
+        </section>
+
+        <!-- ৪. লক্ষ্য উপকারভোগী -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ৪. লক্ষ্য উপকারভোগী
+            </h2>
+            <p class="text-slate-700 leading-relaxed">
+                প্রকল্পের প্রধান উপকারভোগী হবে সুবিধাবঞ্চিত এলাকার শিশু ও
+                কিশোর-কিশোরীরা। সম্ভাব্য উপকারভোগীদের মধ্যে থাকবে:
+            </p>
+            <ul class="space-y-2 text-slate-700 leading-relaxed list-disc list-inside marker:text-emerald-600">
+                {targetBeneficiaries.map((beneficiary) => (
+                    <li>{beneficiary}</li>
+                ))}
+            </ul>
+            <p class="text-sm text-slate-600 bg-slate-50 rounded-lg p-3.5 border border-slate-200/60 leading-relaxed">
+                <strong class="text-slate-800">
+                    উপকারভোগী নির্বাচনের প্রক্রিয়া:
+                </strong>{" "}
+                প্রকল্পের তৃতীয় ধাপে স্থানীয় পর্যায়ে প্রয়োজন নিরূপণ, শিক্ষাপ্রতিষ্ঠানের
+                সঙ্গে আলোচনা এবং স্থানীয় জনগোষ্ঠীর মতামতের ভিত্তিতে পাঠাগারের স্থান ও
+                সম্ভাব্য উপকারভোগী নির্ধারণ করা হবে।
+            </p>
+        </section>
+
+        <!-- ৫. প্রকল্পের প্রধান কার্যক্রম -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-6">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ৫. প্রকল্পের প্রধান কার্যক্রম
+            </h2>
+
+            <div class="space-y-6">
+                <!-- ক -->
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/60 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        ক. পাঠাগারের স্থান নির্বাচন ও অবকাঠামো প্রস্তুতকরণ
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        প্রকল্পের প্রথম পর্যায়ে সুবিধাবঞ্চিত এলাকার শিশুদের জন্য সহজে
+                        যাতায়াতযোগ্য এবং নিরাপদ একটি স্থান নির্বাচন করা হবে।
+                        এক্ষেত্রে:
+                    </p>
+                    <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>
+                            স্থানীয়ভাবে উপযুক্ত স্থান নির্বাচন ও পাঠাগারের জন্য
+                            প্রয়োজনীয় কক্ষ বা জায়গা প্রস্তুত।
+                        </li>
+                        <li>শিশুদের উপযোগী বসার ব্যবস্থা তৈরি।</li>
+                        <li>বই রাখার জন্য তাক ও অন্যান্য আসবাবপত্র স্থাপন।</li>
+                        <li>পর্যাপ্ত আলো-বাতাস ও পরিচ্ছন্নতা নিশ্চিত করা।</li>
+                        <li>
+                            বই পড়া ও দলীয় কার্যক্রমের জন্য আলাদা জায়গার ব্যবস্থা করা।
+                        </li>
+                    </ul>
+                    <p class="text-sm text-slate-600">
+                        সম্ভব হলে স্থানীয় শিক্ষাপ্রতিষ্ঠান, সামাজিক প্রতিষ্ঠান অথবা
+                        কমিউনিটি সেন্টারের সঙ্গে সমন্বয় করে পাঠাগার পরিচালনার
+                        ব্যবস্থা করা হবে।
+                    </p>
+                </div>
+
+                <!-- খ -->
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/60 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        খ. বই ও শিক্ষামূলক উপকরণ সংগ্রহ
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        পাঠাগারের অন্যতম প্রধান সম্পদ হবে শিশুদের বয়স ও আগ্রহ অনুযায়ী
+                        নির্বাচিত বইয়ের সংগ্রহ। প্রস্তাবিত বইয়ের বিভাগ:
+                    </p>
+                    <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>
+                            <strong>গল্প ও শিশু সাহিত্য:</strong> রূপকথা, ছোটগল্প,
+                            উপন্যাস ও নীতিশিক্ষামূলক বই।
+                        </li>
+                        <li>
+                            <strong>বিজ্ঞান ও প্রযুক্তি:</strong> সহজ বিজ্ঞান, প্রকৃতি,
+                            পরিবেশ ও প্রযুক্তিবিষয়ক বই।
+                        </li>
+                        <li>
+                            <strong>সাধারণ জ্ঞান:</strong> বাংলাদেশ, বিশ্বপরিচয়,
+                            ইতিহাস ও ভূগোল।
+                        </li>
+                        <li>
+                            <strong>জীবনী ও অনুপ্রেরণা:</strong> মনীষী, বিজ্ঞানী,
+                            সাহিত্যিক ও বিশিষ্ট ব্যক্তিদের জীবনী।
+                        </li>
+                        <li>
+                            <strong>ভাষা ও সাহিত্য:</strong> বাংলা সাহিত্য, কবিতা
+                            ও ভাষা শিক্ষার বই।
+                        </li>
+                        <li>
+                            <strong>চিত্রভিত্তিক বই:</strong> ছোট শিশুদের জন্য ছবি ও
+                            সহজ ভাষায় লেখা বই।
+                        </li>
+                    </ul>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        বই নির্বাচনের ক্ষেত্রে শিশুদের বয়স, ভাষাগত দক্ষতা, শিক্ষার স্তর
+                        এবং স্থানীয় সংস্কৃতির প্রতি গুরুত্ব দেওয়া হবে। এছাড়া প্রয়োজন
+                        অনুযায়ী খাতা, পেন্সিল, রং, চার্ট পেপার ও অন্যান্য শিক্ষামূলক
+                        উপকরণ সংগ্রহ করা হবে।
+                    </p>
+                </div>
+
+                <!-- গ -->
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/60 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        গ. নিয়মিত বই পড়ার কর্মসূচি
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        শুধু পাঠাগার প্রতিষ্ঠা করাই এই প্রকল্পের উদ্দেশ্য নয়। শিশুদের
+                        মধ্যে নিয়মিত বই পড়ার অভ্যাস গড়ে তোলার জন্য ধারাবাহিক কর্মসূচি
+                        পরিচালনা করা হবে। এ কার্যক্রমের আওতায়:
+                    </p>
+                    <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>
+                            নির্দিষ্ট দিনে দলীয় বই পড়া ও শিশুদের পছন্দ অনুযায়ী বই
+                            নির্বাচনের সুযোগ।
+                        </li>
+                        <li>গল্পপাঠ ও গল্প শোনার আয়োজন।</li>
+                        <li>পড়া বই নিয়ে দলীয় আলোচনা।</li>
+                        <li>বইয়ের বিষয়বস্তু নিজের ভাষায় তুলে ধরার অনুশীলন।</li>
+                        <li>
+                            নিয়মিত পাঠাভ্যাস উৎসাহিত করতে পাঠ-অগ্রগতি নথিভুক্ত করা।
+                        </li>
+                    </ul>
+                    <p class="text-sm text-slate-600">
+                        শিশুদের ওপর কোনো ধরনের পড়ার চাপ তৈরি না করে আনন্দের মাধ্যমে
+                        বই পড়ায় উৎসাহিত করা হবে।
+                    </p>
+                </div>
+
+                <!-- ঘ -->
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/60 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        ঘ. সাধারণ জ্ঞান ও কুইজ প্রতিযোগিতা
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        শিশুদের অর্জিত জ্ঞান যাচাই এবং নতুন বিষয় জানার আগ্রহ বাড়ানোর
+                        জন্য নিয়মিত সাধারণ জ্ঞান ও কুইজ প্রতিযোগিতার আয়োজন করা হবে।
+                        প্রতিযোগিতার সম্ভাব্য বিষয়:
+                    </p>
+                    <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>বাংলাদেশ ও মুক্তিযুদ্ধের ইতিহাস।</li>
+                        <li>বিজ্ঞান ও আবিষ্কার।</li>
+                        <li>প্রকৃতি ও পরিবেশ।</li>
+                        <li>আন্তর্জাতিক সাধারণ জ্ঞান।</li>
+                        <li>সাহিত্য ও সংস্কৃতি।</li>
+                        <li>দৈনন্দিন জীবন ও সামাজিক সচেতনতা।</li>
+                    </ul>
+                    <p class="text-sm text-slate-600">
+                        প্রতিযোগিতাগুলো বয়স ও শিক্ষার স্তর অনুযায়ী পরিচালিত হবে।
+                        অংশগ্রহণকে পুরস্কারের চেয়ে বেশি গুরুত্ব দেওয়া হবে।
+                    </p>
+                </div>
+
+                <!-- ঙ -->
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/60 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        ঙ. চিত্রাঙ্কন ও সৃজনশীল প্রতিযোগিতা
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        শিশুদের কল্পনাশক্তি ও সৃজনশীলতা বিকাশের জন্য চিত্রাঙ্কন এবং
+                        অন্যান্য সৃজনশীল কার্যক্রমের আয়োজন করা হবে। সম্ভাব্য আয়োজন:
+                    </p>
+                    <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>
+                            প্রকৃতি ও পরিবেশ বিষয়ক চিত্রাঙ্কন ও “আমার স্বপ্নের পৃথিবী”
+                            শীর্ষক ছবি আঁকা।
+                        </li>
+                        <li>
+                            জাতীয় ইতিহাস ও সংস্কৃতি বিষয়ক চিত্রাঙ্কন ও গল্পের চরিত্র
+                            নিয়ে ছবি তৈরি।
+                        </li>
+                        <li>কবিতা লেখা ও গল্প বলার প্রতিযোগিতা।</li>
+                    </ul>
+                    <p class="text-sm text-slate-600">
+                        প্রয়োজনীয় কাগজ, রং, পেন্সিল এবং অন্যান্য উপকরণ প্রকল্প থেকে
+                        সরবরাহ করা হবে।
+                    </p>
+                </div>
+
+                <!-- চ -->
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/60 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        চ. পাঠচক্র ও বই আলোচনা
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        শিশুদের মধ্যে নিজেদের মতামত প্রকাশ, অন্যের কথা শোনা এবং
+                        বিশ্লেষণ করার দক্ষতা গড়ে তুলতে পাঠচক্র পরিচালনা করা হবে।
+                        এক্ষেত্রে:
+                    </p>
+                    <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>
+                            নির্দিষ্ট বই বা গল্প নিয়ে আলোচনা ও শিশুদের পছন্দের চরিত্র
+                            ও ঘটনার ব্যাখ্যা।
+                        </li>
+                        <li>গল্পের শিক্ষা ও বাস্তব জীবনের সম্পর্ক নিয়ে আলোচনা।</li>
+                        <li>দলীয়ভাবে গল্পের নতুন সমাপ্তি তৈরি।</li>
+                        <li>বই থেকে শেখা বিষয় অন্যদের সামনে উপস্থাপন।</li>
+                    </ul>
+                    <p class="text-sm text-slate-600">
+                        এই কার্যক্রম শিশুদের যোগাযোগ দক্ষতা ও আত্মবিশ্বাস বিকাশে
+                        সহায়তা করবে।
+                    </p>
+                </div>
+
+                <!-- ছ -->
+                <div class="rounded-xl border border-slate-200/70 bg-slate-50/60 p-5 space-y-3">
+                    <h3 class="text-lg font-bold text-emerald-900">
+                        ছ. স্থানীয় স্বেচ্ছাসেবক ও পাঠাগার পরিচালনা
+                    </h3>
+                    <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                        পাঠাগারের কার্যক্রম নিয়মিত ও সুশৃঙ্খল রাখতে স্থানীয় স্বেচ্ছাসেবক
+                        এবং দায়িত্বপ্রাপ্ত ব্যক্তিদের সম্পৃক্ত করা হবে। তাদের দায়িত্ব
+                        হবে:
+                    </p>
+                    <ul class="space-y-1.5 text-sm sm:text-base text-slate-700 list-disc list-inside marker:text-emerald-600">
+                        <li>পাঠাগারের দৈনন্দিন কার্যক্রম পরিচালনা।</li>
+                        <li>
+                            বই ধার দেওয়া ও ফেরত নেওয়ার হিসাব রাখা ও শিশুদের বই
+                            নির্বাচন করতে সহায়তা করা।
+                        </li>
+                        <li>নিয়মিত পাঠচক্র ও প্রতিযোগিতা আয়োজন।</li>
+                        <li>বই ও অন্যান্য উপকরণের রক্ষণাবেক্ষণ।</li>
+                        <li>কার্যক্রমের উপস্থিতি ও অগ্রগতি নথিভুক্ত করা।</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ৬. বাস্তবায়ন পদ্ধতি ও সময়সূচি -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+                <h2 class="text-2xl font-bold text-emerald-950">
+                    ৬. বাস্তবায়ন পদ্ধতি ও সময়সূচি
+                </h2>
+                <p class="mt-2 text-slate-700">
+                    প্রকল্পটি প্রাথমিকভাবে ছয় মাসের একটি উদ্যোগ হিসেবে বাস্তবায়নের
+                    প্রস্তাব করা হচ্ছে।
+                </p>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-emerald-900 text-white">
+                        <tr>
+                            <th
+                                scope="col"
+                                class="px-5 py-3.5 text-sm font-semibold"
+                            >
+                                পর্যায়
+                            </th>
+                            <th
+                                scope="col"
+                                class="px-5 py-3.5 text-sm font-semibold"
+                            >
+                                প্রধান কার্যক্রম
+                            </th>
+                            <th
+                                scope="col"
+                                class="px-5 py-3.5 text-sm font-semibold text-right"
+                            >
+                                সময়
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                        {schedulePhases.map((row) => (
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="px-5 py-3.5 font-semibold text-slate-900 whitespace-nowrap">
+                                    {row.phase}
+                                </td>
+                                <td class="px-5 py-3.5 text-slate-700">
+                                    {row.activities}
+                                </td>
+                                <td class="px-5 py-3.5 font-medium text-emerald-900 text-right whitespace-nowrap">
+                                    {row.timeline}
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ৭. প্রত্যাশিত ফলাফল -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ৭. প্রত্যাশিত ফলাফল
+            </h2>
+            <p class="text-slate-700">
+                প্রকল্প বাস্তবায়নের মাধ্যমে নিম্নলিখিত ইতিবাচক পরিবর্তন প্রত্যাশা করা
+                হচ্ছে:
+            </p>
+            <ol class="space-y-2.5 text-slate-700 leading-relaxed list-decimal list-inside marker:font-semibold marker:text-emerald-700">
+                {expectedOutcomes.map((outcome) => (
+                    <li>{outcome}</li>
+                ))}
+            </ol>
+        </section>
+
+        <!-- ৮. পর্যবেক্ষণ ও মূল্যায়ন -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ৮. পর্যবেক্ষণ ও মূল্যায়ন
+            </h2>
+            <p class="text-slate-700 leading-relaxed">
+                প্রকল্পের কার্যকারিতা ও অগ্রগতি যাচাইয়ের জন্য নিয়মিত পর্যবেক্ষণ করা
+                হবে। মূল্যায়নের সম্ভাব্য সূচক:
+            </p>
+            <ul class="space-y-2 text-slate-700 leading-relaxed list-disc list-inside marker:text-emerald-600">
+                {evaluationIndicators.map((indicator) => (
+                    <li>{indicator}</li>
+                ))}
+            </ul>
+            <p class="text-sm text-slate-600 bg-slate-50 rounded-lg p-3.5 border border-slate-200/60 leading-relaxed">
+                প্রকল্পের শুরুতে একটি প্রাথমিক মূল্যায়ন এবং শেষে একটি সমাপনী মূল্যায়ন করা
+                হবে। এর মাধ্যমে শিশুদের পাঠাভ্যাস ও অংশগ্রহণের পরিবর্তন পর্যবেক্ষণ করা
+                সম্ভব হবে।
+            </p>
+        </section>
+
+        <!-- ৯. প্রস্তাবিত বাজেট -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+                <h2 class="text-2xl font-bold text-emerald-950">
+                    ৯. প্রস্তাবিত বাজেট
+                </h2>
+                <p class="mt-2 text-slate-700 leading-relaxed">
+                    পাঠাগার স্থাপন, বই সংগ্রহ এবং ছয় মাসের কার্যক্রম পরিচালনার জন্য
+                    মোট ৩,০০,০০০ টাকা বরাদ্দ প্রস্তাব করা হচ্ছে।
+                </p>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-emerald-900 text-white">
+                        <tr>
+                            <th
+                                scope="col"
+                                class="px-5 py-3.5 text-sm font-semibold"
+                            >
+                                ব্যয়ের খাত
+                            </th>
+                            <th
+                                scope="col"
+                                class="px-5 py-3.5 text-sm font-semibold text-right"
+                            >
+                                প্রস্তাবিত বরাদ্দ
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white">
+                        {budgetItems.map((item) => (
+                            <tr class="hover:bg-slate-50/80 transition-colors">
+                                <td class="px-5 py-3.5 text-slate-700">
+                                    {item.category}
+                                </td>
+                                <td class="px-5 py-3.5 text-slate-900 font-medium text-right whitespace-nowrap">
+                                    {item.amount}
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                    <tfoot class="bg-emerald-50 border-t-2 border-emerald-200">
+                        <tr>
+                            <td class="px-5 py-3.5 font-bold text-emerald-950">
+                                সর্বমোট
+                            </td>
+                            <td class="px-5 py-3.5 font-bold text-emerald-950 text-right whitespace-nowrap">
+                                ৩,০০,০০০ টাকা
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <p class="text-sm text-slate-600 bg-amber-50/70 border border-amber-200/70 rounded-lg p-3.5 leading-relaxed">
+                <strong class="text-amber-900">দ্রষ্টব্য:</strong> এটি একটি প্রাথমিক
+                আনুমানিক বাজেট। পাঠাগারের অবস্থান, জায়গার প্রাপ্যতা, বইয়ের সংখ্যা এবং
+                উপকারভোগীর পরিমাণ অনুযায়ী খাতভিত্তিক ব্যয় সমন্বয় করা যেতে পারে।
+                বিদ্যমান কোনো কমিউনিটি স্পেস ব্যবহার করা সম্ভব হলে অবকাঠামোগত ব্যয়
+                কমিয়ে বই ও শিক্ষামূলক উপকরণে বরাদ্দ বাড়ানো যেতে পারে।
+            </p>
+        </section>
+
+        <!-- ১০. স্থায়িত্ব ও ভবিষ্যৎ পরিকল্পনা -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                ১০. স্থায়িত্ব ও ভবিষ্যৎ পরিকল্পনা
+            </h2>
+            <p class="text-slate-700 leading-relaxed">
+                প্রকল্পের অন্যতম লক্ষ্য হবে প্রাথমিক অর্থায়ন শেষ হওয়ার পরও পাঠাগারটি
+                যেন নিয়মিত পরিচালিত হতে পারে, তা নিশ্চিত করা। এ লক্ষ্যে:
+            </p>
+            <ul class="space-y-2 text-slate-700 leading-relaxed list-disc list-inside marker:text-emerald-600">
+                <li>স্থানীয় স্বেচ্ছাসেবকদের মাধ্যমে পাঠাগারের কার্যক্রম পরিচালনা।</li>
+                <li>
+                    স্থানীয় শিক্ষাপ্রতিষ্ঠান ও সামাজিক সংগঠনের সঙ্গে সহযোগিতা তৈরি।
+                </li>
+                <li>বই দান ও বই সংগ্রহ কর্মসূচি চালু করা।</li>
+                <li>নিয়মিত পাঠচক্র ও শিশুদের সৃজনশীল কার্যক্রম অব্যাহত রাখা।</li>
+                <li>
+                    স্থানীয় জনগোষ্ঠীর অংশগ্রহণে পাঠাগার রক্ষণাবেক্ষণের ব্যবস্থা করা।
+                </li>
+                <li>
+                    ভবিষ্যতে প্রয়োজন অনুযায়ী নতুন বই ও শিক্ষামূলক উপকরণ সংযোজন করা।
+                </li>
+            </ul>
+        </section>
+
+        <!-- ১১. উপসংহার -->
+        <section class="rounded-2xl bg-emerald-900 text-emerald-50 p-6 sm:p-10 space-y-4 shadow-sm">
+            <h2 class="text-2xl font-bold text-white">১১. উপসংহার</h2>
+            <p class="leading-relaxed text-emerald-100">
+                বই পড়ার অভ্যাস একটি শিশুর চিন্তাভাবনা, জ্ঞান এবং ব্যক্তিত্ব বিকাশের
+                অন্যতম গুরুত্বপূর্ণ ভিত্তি। কিন্তু সুযোগের অভাবে অনেক সুবিধাবঞ্চিত শিশু এই
+                অভ্যাস গড়ে তোলার পরিবেশ থেকে বঞ্চিত হয়।
+            </p>
+            <p class="leading-relaxed text-emerald-100">
+                এই প্রকল্পের মাধ্যমে তাদের জন্য একটি সহজলভ্য ও শিশুবান্ধব পাঠাগার তৈরি
+                করার পাশাপাশি নিয়মিত বই পড়া, পাঠচক্র, সাধারণ জ্ঞান এবং সৃজনশীল
+                প্রতিযোগিতার আয়োজন করা হবে।
+            </p>
+            <p class="leading-relaxed text-emerald-100">
+                ৩,০০,০০০ টাকার প্রস্তাবিত বিনিয়োগের মাধ্যমে একটি কার্যকর পাঠাগার
+                প্রতিষ্ঠা এবং ছয় মাসের নিয়মিত কার্যক্রম পরিচালনার সুযোগ তৈরি হবে। একই
+                সঙ্গে স্থানীয় জনগোষ্ঠীকে সম্পৃক্ত করার মাধ্যমে প্রকল্পটির দীর্ঘমেয়াদি
+                স্থায়িত্ব নিশ্চিত করার চেষ্টা করা হবে।
+            </p>
+            <p class="leading-relaxed text-emerald-100">
+                আমাদের লক্ষ্য শুধু শিশুদের হাতে বই তুলে দেওয়া নয়, বরং তাদের মধ্যে এমন
+                একটি অভ্যাস ও আগ্রহ তৈরি করা, যা তাদের সারাজীবন জ্ঞান অর্জন, নতুন কিছু
+                শেখা এবং নিজেদের সম্ভাবনা বিকাশে অনুপ্রাণিত করবে।
+            </p>
+        </section>
+    </article>
+</ProjectLayout>
