@@ -12,6 +12,7 @@
     gh
     git
     nil
+    antigravity-cli
   ];
 
   # https://devenv.sh/languages/

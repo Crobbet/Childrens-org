@@ -38,6 +38,14 @@ import proj1Banner from "../assets/Proj1/banner.jpg";
 import proj2Banner from "../assets/Proj2/banner.webp";
 import proj3Banner from "../assets/Proj3/banner.jpg";
 import proj4Banner from "../assets/Proj4/banner.jpg";
+import proj5Banner from "../assets/Proj5/banner.jpg";
+import proj6Banner from "../assets/Proj6/banner.jpg";
+import proj7Banner from "../assets/Proj7/banner.jpg";
+import proj8Banner from "../assets/Proj8/banner.jpg";
+import proj9Banner from "../assets/Proj9/banner.jpg";
+import proj10Banner from "../assets/Proj10/banner.jpg";
+import proj11Banner from "../assets/Proj11/banner.jpg";
+import proj12Banner from "../assets/Proj12/banner.jpg";
 
 const projects: ProjectItem[] = [
     {
@@ -107,6 +115,7 @@ const projects: ProjectItem[] = [
             "সুবিধাবঞ্চিত এলাকায় বিশুদ্ধ পানির টিউবওয়েল স্থাপন, হাত ধোয়ার অভ্যাস গঠন এবং স্যানিটারি ন্যাপকিন বিতরণ।",
         gradient: "from-indigo-800 to-cyan-500",
         badgeClass: "bg-indigo-100 text-indigo-950 ring-indigo-300/80",
+        banner: proj5Banner,
         href: "/docs/project5",
     },
     {
@@ -120,6 +129,7 @@ const projects: ProjectItem[] = [
             "শীতকালে শিশুদের মাঝে গরম কাপড়/কম্বল এবং ঈদে নতুন জামা ও সেমাই-চিনি বিতরণ।",
         gradient: "from-sky-700 to-indigo-600",
         badgeClass: "bg-blue-100 text-blue-950 ring-blue-300/80",
+        banner: proj6Banner,
         href: "/docs/project6",
     },
     {
@@ -133,6 +143,7 @@ const projects: ProjectItem[] = [
             "বন্যা, ঘূর্ণিঝড় বা অগ্নিকাণ্ডের মতো দুর্যোগে শুকনো খাবার, বিশুদ্ধ পানি ও জরুরি চিকিৎসা সামগ্রী পৌঁছে দেওয়া।",
         gradient: "from-blue-700 to-sky-400",
         badgeClass: "bg-cyan-100 text-cyan-950 ring-cyan-300/80",
+        banner: proj7Banner,
         href: "/docs/project7",
     },
     {
@@ -146,6 +157,7 @@ const projects: ProjectItem[] = [
             "বাল্যবিবাহ রোধ, শিশুশ্রম বন্ধ এবং শিশুদের নিরাপদ স্পর্শ (Good Touch/Bad Touch) বিষয়ে অভিভাবক ও শিশুদের সচেতন করা।",
         gradient: "from-indigo-700 to-cyan-400",
         badgeClass: "bg-indigo-100 text-indigo-950 ring-indigo-300/80",
+        banner: proj8Banner,
         href: "/docs/project8",
     },
     {
@@ -159,6 +171,7 @@ const projects: ProjectItem[] = [
             "বড় শিশু ও কিশোর-কিশোরীদের কম্পিউটার প্রশিক্ষণ, সেলাই কাজ বা হস্তশিল্পের প্রশিক্ষণ দিয়ে স্বাবলম্বী করা।",
         gradient: "from-blue-600 to-cyan-500",
         badgeClass: "bg-sky-100 text-sky-950 ring-sky-300/80",
+        banner: proj9Banner,
         href: "/docs/project9",
     },
     {
@@ -172,6 +185,7 @@ const projects: ProjectItem[] = [
             "আর্থিক বা পারিবারিক কারণে মানসিক চাপে থাকা শিশুদের জন্য খেলাধুলা, আর্ট থেরাপি ও কাউন্সেলিং সেশন আয়োজন।",
         gradient: "from-sky-800 to-blue-500",
         badgeClass: "bg-sky-100 text-sky-950 ring-sky-300/80",
+        banner: proj10Banner,
         href: "/docs/project10",
     },
     {
@@ -185,6 +199,7 @@ const projects: ProjectItem[] = [
             "শিক্ষাপ্রতিষ্ঠান ও রাস্তার পাশে ফলদ ও বনজ গাছ লাগানো এবং শিশুদের মাঝে পরিবেশ রক্ষার অভ্যাস গড়ে তোলা।",
         gradient: "from-blue-900 to-teal-500",
         badgeClass: "bg-blue-100 text-blue-950 ring-blue-300/80",
+        banner: proj11Banner,
         href: "/docs/project11",
     },
     {
@@ -198,6 +213,7 @@ const projects: ProjectItem[] = [
             "সুবিধাবঞ্চিত এলাকায় ছোট পাঠাগার তৈরি করে গল্পের বই, সাধারণ জ্ঞান ও চিত্রাঙ্কন প্রতিযোগিতার আয়োজন করা।",
         gradient: "from-indigo-800 to-sky-400",
         badgeClass: "bg-blue-100 text-blue-950 ring-blue-300/80",
+        banner: proj12Banner,
         href: "/docs/project12",
     },
     // ১. শিক্ষা ও সাক্ষরতা উন্নয়ন (০১ – ১৫)
@@ -1536,20 +1552,6 @@ const pageDescription =
                                 <p class="mt-3 text-sm leading-relaxed text-blue-50/95">
                                     {project.summary}
                                 </p>
-                            </div>
-
-                            <div class="flex items-center justify-between border-t border-white/15 bg-blue-950/35 px-6 py-4">
-                                <span class="text-xs font-medium text-sky-100">
-                                    {project.beneficiaries}
-                                </span>
-                                <span
-                                    aria-hidden="true"
-                                    class="inline-flex items-center gap-1 text-xs font-bold text-white"
-                                >
-                                    <span class="transition-transform duration-150 group-hover:translate-x-0.5">
-                                        →
-                                    </span>
-                                </span>
                             </div>
                         </a>
                     ) : (
