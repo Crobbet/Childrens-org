@@ -1,6 +1,18 @@
 ---
 // src/pages/projects/tree-plantation/article.astro
 import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import { Image } from "astro:assets";
+import proj11Img1 from "../../assets/Proj11/Proj11-1.jpg";
+import proj11Img2 from "../../assets/Proj11/Proj11-2.jpg";
+import proj11Img3 from "../../assets/Proj11/Proj11-3.jpg";
+import proj11Img4 from "../../assets/Proj11/Proj11-4.jpg";
+
+const projectImages = [
+    { src: proj11Img1, alt: "বৃক্ষরোপণ ও পরিবেশ সচেতনতা কার্যক্রমের স্থিরচিত্র ১" },
+    { src: proj11Img2, alt: "বৃক্ষরোপণ ও পরিবেশ সচেতনতা কার্যক্রমের স্থিরচিত্র ২" },
+    { src: proj11Img3, alt: "বৃক্ষরোপণ ও পরিবেশ সচেতনতা কার্যক্রমের স্থিরচিত্র ৩" },
+    { src: proj11Img4, alt: "বৃক্ষরোপণ ও পরিবেশ সচেতনতা কার্যক্রমের স্থিরচিত্র ৪" },
+];
 
 const metaItems = [
     { label: "প্রকল্পের ধরন", value: "পরিবেশ" },
@@ -92,6 +104,25 @@ const phases = [
                 সংস্থা ও স্থানীয় স্বেচ্ছাসেবক সংগঠন
             </div>
         </header>
+
+        <!-- প্রকল্পের স্থিরচিত্র -->
+        <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-5">
+            <h2 class="text-2xl font-bold text-emerald-950 border-b border-slate-100 pb-3">
+                প্রকল্পের স্থিরচিত্র
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {projectImages.map((img) => (
+                    <figure class="overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
+                        <Image
+                            src={img.src}
+                            alt={img.alt}
+                            class="w-full aspect-[16/10] object-cover"
+                            loading="lazy"
+                        />
+                    </figure>
+                ))}
+            </div>
+        </section>
 
         <!-- ১. প্রকল্পের পটভূমি -->
         <section class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-8 space-y-4">

@@ -1,5 +1,17 @@
 ---
 import ProjectLayout from "../../layouts/ProjectLayout.astro";
+import { Image } from "astro:assets";
+import proj3Img1 from "../../assets/Proj3/Proj3-1.png";
+import proj3Img2 from "../../assets/Proj3/Proj3-2.webp";
+import proj3Img3 from "../../assets/Proj3/Proj3-3.jpg";
+import proj3Img4 from "../../assets/Proj3/Proj3-4.jpg";
+
+const projectImages = [
+    { src: proj3Img1, alt: "পুষ্টি ও খাদ্য সহায়তা কার্যক্রমের স্থিরচিত্র ১" },
+    { src: proj3Img2, alt: "পুষ্টি ও খাদ্য সহায়তা কার্যক্রমের স্থিরচিত্র ২" },
+    { src: proj3Img3, alt: "পুষ্টি ও খাদ্য সহায়তা কার্যক্রমের স্থিরচিত্র ৩" },
+    { src: proj3Img4, alt: "পুষ্টি ও খাদ্য সহায়তা কার্যক্রমের স্থিরচিত্র ৪" },
+];
 
 const pageTitle = "প্রকল্প প্রস্তাবনা: পুষ্টি ও খাদ্য সহায়তা (এক বেলা খাবার)";
 const pageDescription =
@@ -113,6 +125,41 @@ const phases = [
 
             <!-- Article Body -->
             <div class="space-y-12 leading-relaxed text-[1.0625rem]">
+                <!-- Project Gallery -->
+                <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
+                    <h2 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-100 text-emerald-800 text-base font-bold">
+                            <svg
+                                class="w-4 h-4"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                />
+                            </svg>
+                        </span>
+                        প্রকল্পের স্থিরচিত্র
+                    </h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {projectImages.map((img) => (
+                            <figure class="overflow-hidden rounded-xl border border-slate-200/80 bg-slate-100">
+                                <Image
+                                    src={img.src}
+                                    alt={img.alt}
+                                    class="w-full aspect-[4/3] object-cover"
+                                    loading="lazy"
+                                />
+                            </figure>
+                        ))}
+                    </div>
+                </section>
+
                 <!-- Section 1: Background -->
                 <section class="bg-white rounded-2xl p-6 md:p-10 shadow-sm border border-slate-200/60">
                     <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
